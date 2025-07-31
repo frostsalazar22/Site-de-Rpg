@@ -84,23 +84,24 @@ seu-projeto/
 ├── app/
 │   ├── Http/
 │   │   └── Controllers/
+│   │       ├── CenarioController.php
 │   │       ├── Controller.php
 │   │       ├── CriaturaController.php
 │   │       ├── EquipamentoController.php
-│   │       ├── PlayerController.php
-│   │       ├── MagiaController.php
-│   │       ├── HabilidadeController.php
-│   │       ├── CenarioController.php
 │   │       ├── ExportSeederController.php
+│   │       ├── HabilidadeController.php
+│   │       ├── HomeController.php
+│   │       ├── MagiaController.php
+│   │       ├── PlayerController.php
 │   │       ├── SeederExecController.php
-│   │       └── HomeController.php
+│   │       ├── SidebarDireitaController.php
 │   └── Models/
+│       └── Cenario.php
 │       ├── Criatura.php
 │       ├── Equipamento.php
-│       ├── Player.php
-│       ├── Magia.php
 │       ├── Habilidade.php
-│       └── Cenario.php
+│       ├── Magia.php
+│       ├── Player.php
 ├── database/
 │   ├── migrations/
 │   │   ├── xxxx_xx_xx_xxxxxx_create_criaturas_table.php
@@ -112,22 +113,22 @@ seu-projeto/
 │   └── seeders/
 │       └── GuiaRPGSeeder.php
 ├── public/
-│   └── Assets/
-│       ├── character.png
-│       ├── magia.png
 │   └── css/
 │       ├── buttons.css
 │       ├── ficha.create.css
 │       ├── ficha.view.css
 │       ├── home.css
-│       ├── sidebar.css
+│       ├── sidebar-direita.css
+│       ├── sidebar-esquerda.css
 │   └── js/
 │       └── home.js
 ├── resources/
 │   └── views/
-│       ├── home.blade.php
-│       └── layouts/
-│           └── app.blade.php
+│       └── cenarios/
+│           ├── index.blade.php
+│           ├── create.blade.php
+│           ├── edit.blade.php
+│           └── show.blade.php
 │       └── criaturas/
 │           ├── index.blade.php
 │           ├── create.blade.php
@@ -138,26 +139,26 @@ seu-projeto/
 │           ├── create.blade.php
 │           ├── edit.blade.php
 │           └── show.blade.php
-│       └── players/
-│           ├── index.blade.php
-│           ├── create.blade.php
-│           ├── edit.blade.php
-│           └── show.blade.php
-│       └── magias/
-│           ├── index.blade.php
-│           ├── create.blade.php
-│           ├── edit.blade.php
-│           └── show.blade.php
 │       └── habilidades/
 │           ├── index.blade.php
 │           ├── create.blade.php
 │           ├── edit.blade.php
 │           └── show.blade.php
-│       └── cenarios/
+│       └── layouts/
+│           └── app.blade.php
+│       └── magias/
 │           ├── index.blade.php
 │           ├── create.blade.php
 │           ├── edit.blade.php
 │           └── show.blade.php
+│       └── players/
+│           ├── index.blade.php
+│           ├── create.blade.php
+│           ├── edit.blade.php
+│           └── show.blade.php
+│       └── sidebar/
+│           ├── right.blade.php
+│       ├── home.blade.php
 ├── routes/
 │   └── web.php
 ```

@@ -1,0 +1,120 @@
+.sidebar-right {
+  position: fixed;
+  top: 0;
+  right: 0;
+  height: 100vh;
+  width: 280px;
+  background-color: #3e2c1c; /* igual à esquerda */
+  border-left: 2px solid #2c1b12;
+  color: #f0e9dd;
+  display: flex;
+  flex-direction: column;
+  z-index: 999;
+  box-shadow: -2px 0 6px rgba(0, 0, 0, 0.4);
+}
+
+.sidebar-right .sidebar-icons {
+  background: #5a3e2d; /* igual aos botões da esquerda */
+  border-bottom: 1px solid #8c6344;
+}
+
+.sidebar-right .sidebar-icons button {
+  font-size: 20px;
+  background: none;
+  border: none;
+  color: #f0e9dd;
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+.sidebar-right .sidebar-icons button:hover {
+  color: #fff;
+}
+
+.sidebar-right .sidebar-content {
+  padding: 15px;
+  background-color: #3e2c1c;
+  color: #f0e9dd;
+}
+
+@media (max-width: 768px) {
+  .sidebar-right {
+    display: none;
+  }
+
+  body {
+    padding-right: 0 !important;
+  }
+}
+
+
+/* Chat em modo coluna com input fixo no rodapé */
+/* Estilo personalizado para a aba de chat */
+.tab.chat-tab {
+  display: flex;
+  flex-direction: column;
+  height: calc(100vh - 50px); /* garante altura total menos ícones do topo */
+  padding: 0;
+  background-color: #fdfcf8;
+  color: #333;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+  overflow: hidden;
+}
+
+/* Área de mensagens expansível */
+#chat-display {
+  height: 750px; /* ou outro valor maior */
+  padding: 10px;
+  overflow-y: auto;
+  font-size: 14px;
+  background-color: #fdfcf8;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  box-sizing: border-box;
+}
+
+
+/* Área de entrada fixa no rodapé */
+#chat-input {
+  background-color: #f0ece2;
+  padding: 10px;
+  border-top: 1px solid #ccc;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+#chat-input label {
+  font-weight: bold;
+}
+
+#chat-input select,
+#chat-input textarea {
+  width: 100%;
+  padding: 6px;
+  font-size: 14px;
+  border-radius: 4px;
+  border: 1px solid #bbb;
+  box-sizing: border-box;
+}
+
+#chat-input textarea {
+  resize: none;
+}
+
+#chat-input button {
+  align-self: flex-end;
+  background-color: #5a3e2d;
+  color: white;
+  border: none;
+  padding: 6px 14px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+#chat-input button:hover {
+  background-color: #764d36;
+}

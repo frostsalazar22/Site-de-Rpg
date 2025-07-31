@@ -2,7 +2,7 @@
 
 @section('content')
 <link rel="stylesheet" href="{{ asset('css/ficha.create.css') }}">
-<link rel="stylesheet" href="{{ asset('css/sidebar.css') }}">
+<link rel="stylesheet" href="{{ asset('css/sidebar-esquerda.css') }}">
 
 <div class="ficha-wrapper">
   <div class="ficha-container">

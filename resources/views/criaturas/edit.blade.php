@@ -2,7 +2,7 @@
 
 @section('content')
 <link rel="stylesheet" href="{{ asset('css/ficha.create.css') }}">
-<link rel="stylesheet" href="{{ asset('css/sidebar.css') }}">
+<link rel="stylesheet" href="{{ asset('css/sidebar-esquerda.css') }}">
 
 <div class="ficha-wrapper">
   <div class="ficha-container">
@@ -295,7 +295,7 @@
 
     <a href="{{ route('criaturas.show', $criatura->id) }}" class="sidebar-btn btn-visualizar">Visualizar Criatura</a>
 
-    <form action="{{ route('criaturas.destroy', $criatura->id) }}" method="POST" onsubmit="return confirm('Tem certeza que deseja excluir este equipamento?')">
+    <form action="{{ route('criaturas.destroy', $criatura->id) }}" method="POST" onsubmit="return confirm('Tem certeza que deseja excluir esta criatura?')">
         @csrf
         @method('DELETE')
         <button type="submit" class="sidebar-btn btn-excluir">Excluir Criatura</button>

@@ -5,9 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Guia RPG</title>
   <link rel="stylesheet" href="{{ asset('css/home.css') }}">
+  <link rel="stylesheet" href="{{ asset('css/sidebar-direita.css?v=2') }}">
 </head>
 
 <body>
+  {{-- Sidebar Esquerda --}}
   <div class="sidebar">
     <div class="sidebar-content">
       <h2>Guia RPG</h2>
@@ -26,14 +28,12 @@
       <label class="filter-label" for="search-input">Buscar por nome:</label>
       <input type="text" id="search-input" class="search-input" placeholder="Ex: Espada" oninput="filtrar()">
 
-
       <a href="{{ route('players.index') }}" class="nav-link">Personagem</a>
       <a href="{{ route('equipamentos.index') }}" class="nav-link">Equipamentos</a>
       <a href="{{ route('magias.index') }}" class="nav-link">Magias</a>
       <a href="{{ route('criaturas.index') }}" class="nav-link">Criaturas</a>
       <a href="{{ route('habilidades.index') }}" class="nav-link">Habilidades</a>
       <a href="{{ route('cenarios.index') }}" class="nav-link">Cenário</a>
-
     </div>
     
     @if(session('success'))
@@ -52,9 +52,14 @@
     </div>
   </div>
 
+  {{-- Sidebar Direita Interativa --}}
+  @include('sidebar.right')
+
+  {{-- Conteúdo Principal --}}
   <div class="main">
     <div class="title">Itens Criados</div>
     <div class="cards" id="cards-container">
+   
       {{-- Criaturas --}}
       @foreach ($criaturas as $criatura)
         <a href="{{ route('criaturas.show', $criatura->id) }}" class="card"
@@ -63,7 +68,7 @@
           @if ($criatura->imagem)
             <img src="{{ asset('storage/' . $criatura->imagem) }}" alt="Imagem de {{ $criatura->nome }}">
           @else
-            <img src="{{ asset('Assets/character.png') }}" alt="Imagem padrão do item">
+            <img src="{{ asset('Assets/character.png') }}" alt="Imagem padrão">
           @endif
           <p>Tipo: {{ $criatura->tipo ?? 'Criatura' }}</p>
         </a>
@@ -96,8 +101,6 @@
           <p>Classe: {{ $player->classe ?? 'Player' }}</p>
         </a>
       @endforeach
-
-
 
       {{-- Magias --}}
       @foreach ($magias as $magia)
@@ -141,11 +144,16 @@
         </a>
       @endforeach
 
-
-
     </div>
   </div>
 
+
   <script src="{{ asset('js/home.js') }}"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      openTab('chat');
+    });
+  </script>
 </body>
 </html>
+

@@ -24,3 +24,6 @@ Route::resource('cenarios', CenarioController::class);
 // Rota para exportar Seeder de criaturas
 Route::get('/exportar-seeder', [ExportSeederController::class, 'exportar'])->name('criaturas.exportarSeeder');
 Route::get('/importar-seeder', [SeederExecController::class, 'importarSeeder'])->name('importar.seeder');
+
+// Rota para as iamgens
+Route::get('/home', [SidebarDireitaController::class, 'carregar'])->name('home');
