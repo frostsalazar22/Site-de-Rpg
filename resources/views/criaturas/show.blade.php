@@ -136,6 +136,10 @@
         <button type="submit" class="sidebar-btn btn-excluir">Excluir Criatura</button>
     </form>
 
+    <a href="{{ route('criaturas.exportar.pdf', $criatura) }}" class="btn btn-primary">Exportar PDF</a>
+    
+    <a href="{{ route('criaturas.exportar.imagem', $criatura) }}" target="_blank" class="btn btn-primary">Exportar Imagem</a>
+
     </div>
 
 </div>

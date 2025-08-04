@@ -27,3 +27,7 @@ Route::get('/importar-seeder', [SeederExecController::class, 'importarSeeder'])-
 
 // Rota para as iamgens
 Route::get('/home', [SidebarDireitaController::class, 'carregar'])->name('home');
+
+// Rota para exportar em pdf ou imagens
+Route::get('/criaturas/{criatura}/pdf', [CriaturaController::class, 'exportarPDF'])->name('criaturas.exportar.pdf');
+Route::get('/criaturas/{criatura}/imagem', [CriaturaController::class, 'exportarImagem'])->name('criaturas.exportar.imagem');

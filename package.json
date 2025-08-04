@@ -10,5 +10,26 @@
         "lodash": "^4.17.19",
         "postcss": "^8.1.14",
         "vite": "^4.0.0"
-    }
+    },
+    "dependencies": {
+        "puppeteer": "^24.15.0"
+    },
+    "name": "projeto-de-rpg",
+    "version": "1.0.0",
+    "description": "Este é um site privado de RPG desenvolvido com **Laravel** e **XAMPP**, com o objetivo de funcionar como um guia interativo para campanhas e sessões. Nele, os usuários podem **criar, visualizar, editar e excluir** diversos tipos de elementos do mundo de RPG.",
+    "main": "vite.config.js",
+    "directories": {
+        "test": "tests"
+    },
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/frostsalazar22/Site-de-Rpg.git"
+    },
+    "keywords": [],
+    "author": "",
+    "license": "ISC",
+    "bugs": {
+        "url": "https://github.com/frostsalazar22/Site-de-Rpg/issues"
+    },
+    "homepage": "https://github.com/frostsalazar22/Site-de-Rpg#readme"
 }
