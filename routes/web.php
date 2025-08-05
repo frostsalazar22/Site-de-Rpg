@@ -28,6 +28,10 @@ Route::get('/importar-seeder', [SeederExecController::class, 'importarSeeder'])-
 // Rota para as iamgens
 Route::get('/home', [SidebarDireitaController::class, 'carregar'])->name('home');
 
-// Rota para exportar em pdf ou imagens
+// Rotas para exportar PDF de entidades
 Route::get('/criaturas/{criatura}/pdf', [CriaturaController::class, 'exportarPDF'])->name('criaturas.exportar.pdf');
-Route::get('/criaturas/{criatura}/imagem', [CriaturaController::class, 'exportarImagem'])->name('criaturas.exportar.imagem');
+Route::get('/players/{player}/pdf', [PlayerController::class, 'exportarPDF'])->name('players.exportar.pdf');
+Route::get('/magias/{magia}/pdf', [MagiaController::class, 'exportarPDF'])->name('magias.exportar.pdf');
+Route::get('/equipamentos/{equipamento}/pdf', [EquipamentoController::class, 'exportarPDF'])->name('equipamentos.exportar.pdf');
+Route::get('/habilidades/{habilidade}/pdf', [HabilidadeController::class, 'exportarPDF'])->name('habilidades.exportar.pdf');
+Route::get('/cenarios/{cenario}/pdf', [CenarioController::class, 'exportarPDF'])->name('cenarios.exportar.pdf');

@@ -5,6 +5,9 @@ namespace App\Http\Controllers;
 use App\Models\Equipamento;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
+use Barryvdh\DomPDF\Facade\Pdf;
+use Illuminate\Support\Str;
+use Spatie\Browsershot\Browsershot;
 
 class EquipamentoController extends Controller
 {
@@ -111,5 +114,11 @@ class EquipamentoController extends Controller
         $equipamento->delete();
 
         return redirect()->route('equipamentos.index')->with('success', 'Equipamento excluído com sucesso!');
+    }
+
+    public function exportarPDF(Equipamento $equipamento)
+    {
+        $pdf = \PDF::loadView('equipamentos.show-pdf', compact('equipamento'));
+        return $pdf->download('ficha_' . $equipamento->nome . '.pdf');
     }
 }

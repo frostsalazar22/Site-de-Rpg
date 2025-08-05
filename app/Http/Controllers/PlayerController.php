@@ -5,6 +5,9 @@ namespace App\Http\Controllers;
 use App\Models\Player;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
+use Barryvdh\DomPDF\Facade\Pdf;
+use Illuminate\Support\Str;
+use Spatie\Browsershot\Browsershot;
 
 class PlayerController extends Controller
 {
@@ -166,5 +169,13 @@ class PlayerController extends Controller
         $player->delete();
 
         return redirect()->route('players.index')->with('success', 'Player excluído!');
+    }
+
+
+
+    public function exportarPDF(Player $player)
+    {
+        $pdf = \PDF::loadView('players.show-pdf', compact('player'));
+        return $pdf->download('ficha_' . $player->nome . '.pdf');
     }
 }

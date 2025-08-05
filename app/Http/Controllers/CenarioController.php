@@ -5,6 +5,9 @@ namespace App\Http\Controllers;
 use App\Models\Cenario;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
+use Barryvdh\DomPDF\Facade\Pdf;
+use Illuminate\Support\Str;
+use Spatie\Browsershot\Browsershot;
 
 class CenarioController extends Controller
 {
@@ -147,5 +150,11 @@ class CenarioController extends Controller
         $cenario->delete();
 
         return redirect()->route('cenarios.index')->with('success', 'Cenário excluído com sucesso!');
+    }
+
+    public function exportarPDF(Cenario $cenario)
+    {
+        $pdf = \PDF::loadView('cenarios.show-pdf', compact('cenario'));
+        return $pdf->download('ficha_' . $cenario->nome . '.pdf');
     }
 }

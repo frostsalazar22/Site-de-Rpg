@@ -44,7 +44,7 @@
           <button type="submit" class="sidebar-btn btn-excluir">Excluir</button>
         </form>
 
-        @if ($entidade === 'criaturas' && Route::has($entidade . '.exportar.pdf'))
+        @if (Route::has($entidade . '.exportar.pdf'))
           <a href="{{ route($entidade . '.exportar.pdf', $objeto?->id) }}" class="sidebar-btn btn-pdf">
             Exportar PDF
           </a>

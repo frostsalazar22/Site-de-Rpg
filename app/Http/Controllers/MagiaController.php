@@ -5,6 +5,9 @@ namespace App\Http\Controllers;
 use App\Models\Magia;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
+use Barryvdh\DomPDF\Facade\Pdf;
+use Illuminate\Support\Str;
+use Spatie\Browsershot\Browsershot;
 
 class MagiaController extends Controller
 {
@@ -122,4 +125,12 @@ class MagiaController extends Controller
 
         return redirect()->route('magias.index')->with('success', 'Magia excluída!');
     }
+
+    
+    public function exportarPDF(Magia $magia)
+    {
+        $pdf = \PDF::loadView('magias.show-pdf', compact('magia'));
+        return $pdf->download('ficha_' . $magia->nome . '.pdf');
+    }
+
 }

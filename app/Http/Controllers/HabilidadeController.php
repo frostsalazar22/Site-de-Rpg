@@ -5,6 +5,9 @@ namespace App\Http\Controllers;
 use App\Models\Habilidade;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
+use Barryvdh\DomPDF\Facade\Pdf;
+use Illuminate\Support\Str;
+use Spatie\Browsershot\Browsershot;
 
 class HabilidadeController extends Controller
 {
@@ -100,5 +103,12 @@ class HabilidadeController extends Controller
         $habilidade->delete();
 
         return redirect()->route('habilidades.index')->with('success', 'Habilidade excluída!');
+    }
+
+
+    public function exportarPDF(Habilidade $habilidade)
+    {
+        $pdf = \PDF::loadView('habilidades.show-pdf', compact('habilidade'));
+        return $pdf->download('ficha_' . $habilidade->nome . '.pdf');
     }
 }
