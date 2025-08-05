@@ -9,18 +9,17 @@
     <div class="ficha">
       <h1 class="ficha-titulo">Registrar Novo Cenário</h1>
 
-        @if ($errors->any())
-            <div style="color: red; margin-bottom: 20px;">
-                <ul>
-                    @foreach ($errors->all() as $error)
-                        <li>{{ $error }}</li>
-                    @endforeach
-                </ul>
-            </div>
-        @endif
+      @if ($errors->any())
+        <div style="color: red; margin-bottom: 20px;">
+          <ul>
+            @foreach ($errors->all() as $error)
+              <li>{{ $error }}</li>
+            @endforeach
+          </ul>
+        </div>
+      @endif
 
-
-      <form id="form-criar-cenario" action="{{ route('cenarios.store') }}" method="POST" enctype="multipart/form-data">
+      <form id="form-criar-cenarios" action="{{ route('cenarios.store') }}" method="POST" enctype="multipart/form-data">
         @csrf
 
         <div class="ficha-section">
@@ -38,7 +37,7 @@
             <input type="text" name="tipo">
           </label>
 
-          <label data-label="Ambientacão:">
+          <label data-label="Ambientação:">
             <input type="text" name="ambientacao">
           </label>
 
@@ -166,11 +165,9 @@
     </div>
   </div>
 
-  <div class="sidebar-direita">
-    <h3>Ações</h3>
-    <a href="{{ url('/') }}" class="sidebar-btn btn-menu">Voltar ao Menu</a>
-    <a href="{{ route('cenarios.index') }}" class="sidebar-btn btn-lista">Voltar à Lista</a>
-    <button type="submit" form="form-criar-cenario" class="sidebar-btn btn-atualizar">Salvar Cenário</button>
-  </div>
+  {{-- Sidebar genérica com identificação da entidade --}}
+  @include('sidebar.entidade', ['entidade' => 'cenarios', 'objeto' => null])
+
+
 </div>
 @endsection

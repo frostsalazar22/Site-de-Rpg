@@ -54,5 +54,3 @@ function enviarMensagem() {
   document.getElementById('chat-message').value = '';
   chatDisplay.scrollTop = chatDisplay.scrollHeight;
 }
-
-

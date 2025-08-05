@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Guia RPG</title>
   <link rel="stylesheet" href="{{ asset('css/home.css') }}">
-  <link rel="stylesheet" href="{{ asset('css/sidebar-direita.css?v=2') }}">
+  <link rel="stylesheet" href="{{ asset('css/sidebar-home.css?v=2') }}">
 </head>
 
 <body>

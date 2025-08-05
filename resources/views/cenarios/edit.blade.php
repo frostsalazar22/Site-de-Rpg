@@ -19,7 +19,7 @@
         </div>
       @endif
 
-      <form id="form-editar-cenario" action="{{ route('cenarios.update', $cenario->id) }}" method="POST" enctype="multipart/form-data">
+      <form id="form-editar-cenarios" action="{{ route('cenarios.update', $cenario->id) }}" method="POST" enctype="multipart/form-data">
         @csrf
         @method('PUT')
 
@@ -46,7 +46,7 @@
             <input type="text" name="tipo" value="{{ old('tipo', $cenario->tipo) }}">
           </label>
 
-          <label data-label="Ambientacão:">
+          <label data-label="Ambientação:">
             <input type="text" name="ambientacao" value="{{ old('ambientacao', $cenario->ambientacao) }}">
           </label>
 
@@ -80,20 +80,7 @@
     </div>
   </div>
 
-  <div class="sidebar-direita">
-    <h3>Ações</h3>
-
-    <a href="{{ url('/') }}" class="sidebar-btn btn-menu">Voltar ao Menu</a>
-    <a href="{{ route('cenarios.index') }}" class="sidebar-btn btn-lista">Voltar à Lista</a>
-    <a href="{{ route('cenarios.show', $cenario->id) }}" class="sidebar-btn btn-visualizar">Visualizar Cenário</a>
-
-    <form action="{{ route('cenarios.destroy', $cenario->id) }}" method="POST" onsubmit="return confirm('Tem certeza que deseja excluir este cenário?')">
-      @csrf
-      @method('DELETE')
-      <button type="submit" class="sidebar-btn btn-excluir">Excluir Cenário</button>
-    </form>
-
-    <button type="submit" form="form-editar-cenario" class="sidebar-btn btn-atualizar">Atualizar Cenário</button>
-  </div>
+  {{-- Botões laterais dinâmicos --}}
+  @include('sidebar.entidade', ['entidade' => 'cenarios', 'objeto' => $cenario])
 </div>
 @endsection

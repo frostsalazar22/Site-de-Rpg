@@ -157,5 +157,7 @@
 
   </div>
 
+@include('sidebar.entidade', ['entidade' => 'equipamentos', 'objeto' => $equipamento])
+
 </div>
 @endsection

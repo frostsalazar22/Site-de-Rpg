@@ -238,5 +238,11 @@
 
     <button type="submit" form="form-criar-player" class="sidebar-btn btn-atualizar">Salvar Player</button>
   </div>
+
+
+@include('sidebar.entidade', ['entidade' => 'players', 'objeto' => null])
+
+
+
 </div>
 @endsection

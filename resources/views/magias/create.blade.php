@@ -143,5 +143,10 @@
 
     <button type="submit" form="form-criar-magia" class="sidebar-btn btn-atualizar">Salvar Magia</button>
   </div>
+
+
+@include('sidebar.entidade', ['entidade' => 'magias', 'objeto' => null])
+
+  
 </div>
 @endsection

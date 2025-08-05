@@ -128,15 +128,10 @@
     </div>
   </div>
 
-    <div class="sidebar-direita">
-    <h3>Ações</h3>
 
-    <a href="{{ url('/') }}" class="sidebar-btn btn-menu">Voltar ao Menu</a>
 
-    <a href="{{ route('equipamentos.index') }}" class="sidebar-btn btn-lista">Voltar à Lista</a>
+@include('sidebar.entidade', ['entidade' => 'equipamentos', 'objeto' => null])
 
-    <button type="submit" form="form-criar-equipamento" class="sidebar-btn btn-atualizar">Atualizar Equipamento</button>
-    </div>
 
 </div>
 @endsection

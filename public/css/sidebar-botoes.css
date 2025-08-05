@@ -1,0 +1,74 @@
+.sidebar-direita-box {
+all: initial; /* reset geral para evitar heranças de outros estilos */
+font-family: sans-serif;
+}
+
+.sidebar-direita-box .sidebar-direita {
+position: fixed;
+top: 60px;
+right: 100px;
+width: 240px;
+background-color: #fdfdfd;
+border: 1px solid #ccc;
+border-radius: 12px;
+padding: 15px;
+box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+z-index: 999;
+display: flex;
+flex-direction: column;
+gap: 10px;
+overflow: hidden;
+}
+
+.sidebar-direita-box .sidebar-direita h3 {
+margin: 0 0 15px 0;
+font-size: 16px;
+text-align: center;
+color: #333;
+}
+
+.sidebar-direita-box .sidebar-botoes {
+display: flex;
+flex-direction: column;
+gap: 10px;
+}
+
+/* Formulário dentro da sidebar */
+.sidebar-direita-box .sidebar-direita form {
+margin: 0;
+padding: 0;
+display: flex;
+flex-direction: column;
+}
+
+/* Botões: links ou dentro de forms */
+.sidebar-direita-box .sidebar-btn,
+.sidebar-direita-box .sidebar-direita form button.sidebar-btn {
+all: unset;
+background-color: #007BFF;
+color: white;
+padding: 8px 12px;
+font-size: 13px;
+border-radius: 6px;
+text-align: center;
+transition: all 0.3s ease;
+cursor: pointer;
+display: block;
+width: 100%;
+box-sizing: border-box;
+}
+
+/* Hover padrão */
+.sidebar-direita-box .sidebar-btn:hover,
+.sidebar-direita-box .sidebar-direita form button.sidebar-btn:hover {
+transform: translateY(-1px);
+box-shadow: 0 0 5px rgba(0, 0, 0, 0.2);
+}
+
+/* Cores de hover específicas por tipo */
+.sidebar-direita-box .btn-menu:hover { background-color: #031264; }
+.sidebar-direita-box .btn-lista:hover { background-color: #218838; }
+.sidebar-direita-box .btn-visualizar:hover { background-color: #17a2b8; }
+.sidebar-direita-box .btn-atualizar:hover { background-color: #fd7e14; }
+.sidebar-direita-box .btn-excluir:hover { background-color: #c82333; }
+.sidebar-direita-box .btn-pdf:hover { background-color: #6f42c1; }

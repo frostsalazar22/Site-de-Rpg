@@ -90,22 +90,7 @@
         </div>
     </div>
 
-    <div class="sidebar-direita">
-        <h3>Ações</h3>
+@include('sidebar.entidade', ['entidade' => 'players', 'objeto' => $player])
 
-        <a href="{{ url('/') }}" class="sidebar-btn btn-menu">Voltar ao Menu</a>
-
-        <a href="{{ route('players.index') }}" class="sidebar-btn btn-lista">Voltar à Lista</a>
-
-        <form action="{{ route('players.edit', $player->id) }}" method="GET">
-            <button type="submit" class="sidebar-btn btn-atualizar">Editar Player</button>
-        </form>
-
-        <form action="{{ route('players.destroy', $player->id) }}" method="POST" onsubmit="return confirm('Tem certeza que deseja excluir este player?')">
-            @csrf
-            @method('DELETE')
-            <button type="submit" class="sidebar-btn btn-excluir">Excluir Player</button>
-        </form>
-    </div>
 </div>
 @endsection

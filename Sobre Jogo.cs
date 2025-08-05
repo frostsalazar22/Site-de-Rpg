@@ -33,6 +33,7 @@ seu-projeto/
 ├── public/
 │   └── css/
 │       ├── buttons.css
+│       ├── ficha-criatura-pdf.css
 │       ├── ficha.create.css
 │       ├── ficha.view.css
 │       ├── home.css
@@ -257,13 +258,17 @@ class Controller extends BaseController
 }
 )
 
-CriaturaController.php(<?php
+CriaturaController.php(
+<?php
 
 namespace App\Http\Controllers;
 
 use App\Models\Criatura;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
+use Barryvdh\DomPDF\Facade\Pdf;
+use Illuminate\Support\Str;
+use Spatie\Browsershot\Browsershot;
 
 class CriaturaController extends Controller
 {
@@ -447,6 +452,13 @@ class CriaturaController extends Controller
 
         return redirect()->route('criaturas.index')->with('success', 'Criatura excluída!');
     }
+
+    public function exportarPDF(Criatura $criatura)
+    {
+        $pdf = Pdf::loadView('criaturas.show-pdf', compact('criatura'));
+        return $pdf->download('ficha_' . $criatura->nome . '.pdf');
+    }
+
 }
 )
 
@@ -1833,6 +1845,94 @@ border: 1px solid #333;
 color: #333;
 })
 
+
+
+
+
+
+
+ficha-criatura-pdf.css(body {
+  font-family: DejaVu Sans, sans-serif;
+  font-size: 9.5px;
+  color: #1a1a1a;
+  margin: 5px;
+}
+
+.ficha-titulo {
+  text-align: center;
+  font-size: 20px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: #6c0000;
+  border-bottom: 1px dashed #6c0000;
+  padding: 0;
+  margin: 0 0 4px 0;
+  line-height: 1.2;
+}
+
+.ficha-section {
+  margin-bottom: 4px;
+}
+
+.titulo-centralizado {
+  font-size: 10px;
+  color: #6c0000;
+  text-transform: uppercase;
+  border-bottom: 1px dashed #6c0000;
+  margin-bottom: 2px;
+}
+
+.atributos-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 4px;
+}
+
+.atributos-grid div {
+  background-color: #eee;
+  border: 1px solid #999;
+  padding: 3px;
+  flex: 0 1 30%;
+  text-align: center;
+  font-size: 9px;
+}
+
+p {
+  margin: 1px 0;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+.tabela-atributos {
+  border-collapse: collapse;
+  text-align: center;
+  margin: 5px 0;
+  width: 100%;
+}
+
+.tabela-atributos th,
+.tabela-atributos td {
+  padding: 4px 2px;
+  font-size: 10px;
+  color: #1a1a1a;
+}
+
+.tabela-atributos th {
+  font-weight: bold;
+  border-bottom: 1px solid #999;
+  color: #6c0000;
+}
+
+.tabela-atributos td {
+  font-weight: normal;
+  border-bottom: 1px solid #ddd;
+}
+)
+
 ficha.create.css(
 /* ficha.create.css */
 /* Container geral */
@@ -2886,8 +2986,8 @@ cenarios.edit.blade.php(
 )
 
 
-cenarios.index.blade.php(
-@extends('layouts.app')
+
+cenarios.index.blade.php(@extends('layouts.app')
 
 @section('content')
     <div class="container">
@@ -2935,12 +3035,288 @@ cenarios.index.blade.php(
         </table>
     </div>
 @endsection
-
 )
 
+cenarios.create.blade.php(@extends('layouts.app')
 
-cenarios.show.blade.php(
-@extends('layouts.app')
+@section('content')
+<link rel="stylesheet" href="{{ asset('css/ficha.create.css') }}">
+<link rel="stylesheet" href="{{ asset('css/sidebar-esquerda.css') }}">
+
+<div class="ficha-wrapper">
+  <div class="ficha-container">
+    <div class="ficha">
+      <h1 class="ficha-titulo">Registrar Novo Cenário</h1>
+
+        @if ($errors->any())
+            <div style="color: red; margin-bottom: 20px;">
+                <ul>
+                    @foreach ($errors->all() as $error)
+                        <li>{{ $error }}</li>
+                    @endforeach
+                </ul>
+            </div>
+        @endif
+
+
+      <form id="form-criar-cenario" action="{{ route('cenarios.store') }}" method="POST" enctype="multipart/form-data">
+        @csrf
+
+        <div class="ficha-section">
+          <h2 class="titulo-centralizado">Identificação</h2>
+
+          <label data-label="Imagem:">
+            <input type="file" name="imagem">
+          </label>
+
+          <label data-label="Nome:">
+            <input type="text" name="nome" required>
+          </label>
+
+          <label data-label="Tipo:">
+            <input type="text" name="tipo">
+          </label>
+
+          <label data-label="Ambientacão:">
+            <input type="text" name="ambientacao">
+          </label>
+
+          <label data-label="Período Temporal:">
+            <input type="text" name="periodo_temporal">
+          </label>
+        </div>
+
+        <div class="ficha-section">
+          <h2 class="titulo-centralizado">Geografia e Ambiente</h2>
+
+          <label data-label="Descrição Física:">
+            <textarea name="descricao_fisica"></textarea>
+          </label>
+
+          <label data-label="Clima:">
+            <input type="text" name="clima">
+          </label>
+
+          <label data-label="Recursos Naturais:">
+            <textarea name="recursos_naturais"></textarea>
+          </label>
+
+          <label data-label="Locais Importantes:">
+            <textarea name="locais_importantes"></textarea>
+          </label>
+        </div>
+
+        <div class="ficha-section">
+          <h2 class="titulo-centralizado">População e Cultura</h2>
+
+          <label data-label="Raças e Espécies:">
+            <textarea name="racas_especies"></textarea>
+          </label>
+
+          <label data-label="Sociedade:">
+            <textarea name="sociedade"></textarea>
+          </label>
+
+          <label data-label="Crenças e Religião:">
+            <textarea name="crencas_religiao"></textarea>
+          </label>
+
+          <label data-label="Línguas e Costumes:">
+            <textarea name="linguas_costumes"></textarea>
+          </label>
+        </div>
+
+        <div class="ficha-section">
+          <h2 class="titulo-centralizado">História e Política</h2>
+
+          <label data-label="Eventos Importantes:">
+            <textarea name="eventos_importantes"></textarea>
+          </label>
+
+          <label data-label="Conflitos Atuais:">
+            <textarea name="conflitos_atuais"></textarea>
+          </label>
+
+          <label data-label="Líderes e Personagens:">
+            <textarea name="lideres_personagens"></textarea>
+          </label>
+
+          <label data-label="Alianças e Inimizades:">
+            <textarea name="aliancas_inimizades"></textarea>
+          </label>
+        </div>
+
+        <div class="ficha-section">
+          <h2 class="titulo-centralizado">Magia e Tecnologia</h2>
+
+          <label data-label="Nível Tecnológico:">
+            <input type="text" name="nivel_tecnologico">
+          </label>
+
+          <label data-label="Presença de Magia:">
+            <input type="text" name="presenca_magia">
+          </label>
+
+          <label data-label="Instituições Mágicas/Científicas:">
+            <textarea name="instituicoes_magicas_cientificas"></textarea>
+          </label>
+        </div>
+
+        <div class="ficha-section">
+          <h2 class="titulo-centralizado">Ameaças e Desafios</h2>
+
+          <label data-label="Inimigos Comuns:">
+            <textarea name="inimigos_comuns"></textarea>
+          </label>
+
+          <label data-label="Perigos Naturais:">
+            <textarea name="perigos_naturais"></textarea>
+          </label>
+
+          <label data-label="Conflitos Internos:">
+            <textarea name="conflitos_internos"></textarea>
+          </label>
+
+          <label data-label="Mistérios e Segredos:">
+            <textarea name="misterios_segredos"></textarea>
+          </label>
+        </div>
+
+        <div class="ficha-section">
+          <h2 class="titulo-centralizado">Exploração e Interação</h2>
+
+          <label data-label="Locais para Aventuras:">
+            <textarea name="locais_aventuras"></textarea>
+          </label>
+
+          <label data-label="NPCs Importantes:">
+            <textarea name="npcs_importantes"></textarea>
+          </label>
+
+          <label data-label="Recursos para Jogadores:">
+            <textarea name="recursos_jogadores"></textarea>
+          </label>
+
+          <label data-label="Recompensas e Tesouros:">
+            <textarea name="recompensas_tesouros"></textarea>
+          </label>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="sidebar-direita">
+    <h3>Ações</h3>
+    <a href="{{ url('/') }}" class="sidebar-btn btn-menu">Voltar ao Menu</a>
+    <a href="{{ route('cenarios.index') }}" class="sidebar-btn btn-lista">Voltar à Lista</a>
+    <button type="submit" form="form-criar-cenario" class="sidebar-btn btn-atualizar">Salvar Cenário</button>
+  </div>
+</div>
+@endsection
+)
+
+cenarios.edit.blade.php(@extends('layouts.app')
+
+@section('content')
+<link rel="stylesheet" href="{{ asset('css/ficha.create.css') }}">
+<link rel="stylesheet" href="{{ asset('css/sidebar-esquerda.css') }}">
+
+<div class="ficha-wrapper">
+  <div class="ficha-container">
+    <div class="ficha">
+      <h1 class="ficha-titulo">Editar Cenário: {{ $cenario->nome }}</h1>
+
+      @if ($errors->any())
+        <div style="color: red; margin-bottom: 20px;">
+          <ul>
+            @foreach ($errors->all() as $error)
+              <li>{{ $error }}</li>
+            @endforeach
+          </ul>
+        </div>
+      @endif
+
+      <form id="form-editar-cenario" action="{{ route('cenarios.update', $cenario->id) }}" method="POST" enctype="multipart/form-data">
+        @csrf
+        @method('PUT')
+
+        <div class="ficha-section">
+          <h2 class="titulo-centralizado">Identificação</h2>
+
+          <label data-label="Imagem Atual:">
+            @if($cenario->imagem)
+              <img src="{{ asset('storage/' . $cenario->imagem) }}" alt="Imagem Atual" style="max-width: 150px; display: block; margin-bottom: 10px;">
+            @else
+              <p>Sem imagem</p>
+            @endif
+          </label>
+
+          <label data-label="Nova Imagem (opcional):">
+            <input type="file" name="imagem">
+          </label>
+
+          <label data-label="Nome:">
+            <input type="text" name="nome" value="{{ old('nome', $cenario->nome) }}" required>
+          </label>
+
+          <label data-label="Tipo:">
+            <input type="text" name="tipo" value="{{ old('tipo', $cenario->tipo) }}">
+          </label>
+
+          <label data-label="Ambientacão:">
+            <input type="text" name="ambientacao" value="{{ old('ambientacao', $cenario->ambientacao) }}">
+          </label>
+
+          <label data-label="Período Temporal:">
+            <input type="text" name="periodo_temporal" value="{{ old('periodo_temporal', $cenario->periodo_temporal) }}">
+          </label>
+        </div>
+
+        @foreach ([
+          'Geografia e Ambiente' => ['descricao_fisica', 'clima', 'recursos_naturais', 'locais_importantes'],
+          'População e Cultura' => ['racas_especies', 'sociedade', 'crencas_religiao', 'linguas_costumes'],
+          'História e Política' => ['eventos_importantes', 'conflitos_atuais', 'lideres_personagens', 'aliancas_inimizades'],
+          'Magia e Tecnologia' => ['nivel_tecnologico', 'presenca_magia', 'instituicoes_magicas_cientificas'],
+          'Ameaças e Desafios' => ['inimigos_comuns', 'perigos_naturais', 'conflitos_internos', 'misterios_segredos'],
+          'Exploração e Interação' => ['locais_aventuras', 'npcs_importantes', 'recursos_jogadores', 'recompensas_tesouros']
+        ] as $secao => $campos)
+          <div class="ficha-section">
+            <h2 class="titulo-centralizado">{{ $secao }}</h2>
+            @foreach ($campos as $campo)
+              <label data-label="{{ ucwords(str_replace('_', ' ', $campo)) }}:">
+                @if (in_array($campo, ['clima', 'nivel_tecnologico', 'presenca_magia']))
+                  <input type="text" name="{{ $campo }}" value="{{ old($campo, $cenario->$campo) }}">
+                @else
+                  <textarea name="{{ $campo }}">{{ old($campo, $cenario->$campo) }}</textarea>
+                @endif
+              </label>
+            @endforeach
+          </div>
+        @endforeach
+      </form>
+    </div>
+  </div>
+
+  <div class="sidebar-direita">
+    <h3>Ações</h3>
+
+    <a href="{{ url('/') }}" class="sidebar-btn btn-menu">Voltar ao Menu</a>
+    <a href="{{ route('cenarios.index') }}" class="sidebar-btn btn-lista">Voltar à Lista</a>
+    <a href="{{ route('cenarios.show', $cenario->id) }}" class="sidebar-btn btn-visualizar">Visualizar Cenário</a>
+
+    <form action="{{ route('cenarios.destroy', $cenario->id) }}" method="POST" onsubmit="return confirm('Tem certeza que deseja excluir este cenário?')">
+      @csrf
+      @method('DELETE')
+      <button type="submit" class="sidebar-btn btn-excluir">Excluir Cenário</button>
+    </form>
+
+    <button type="submit" form="form-editar-cenario" class="sidebar-btn btn-atualizar">Atualizar Cenário</button>
+  </div>
+</div>
+@endsection
+)
+
+cenarios.show.blade.php(@extends('layouts.app')
 
 @section('content')
 <link rel="stylesheet" href="{{ asset('css/ficha.view.css') }}">
@@ -3031,12 +3407,54 @@ cenarios.show.blade.php(
 
 </div>
 @endsection
-
 )
 
+criaturas.index.blade.php(@extends('layouts.app')
 
-criaturas.create.blade.php(
-@extends('layouts.app')
+@section('content')
+    <div class="container">
+        <h1>Lista de Criaturas</h1>
+
+        @if(session('success'))
+            <div style="color: green;">{{ session('success') }}</div>
+        @endif
+
+        <a href="{{ route('criaturas.create') }}">Cadastrar Nova Criatura</a>
+
+        <table border="1" cellpadding="8" cellspacing="0" style="width: 100%; margin-top: 20px;">
+            <thead>
+                <tr>
+                    <th>Nome</th>
+                    <th>Tipo</th>
+                    <th>Ações</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach ($criaturas as $criatura)
+                    <tr>
+                        <td>{{ $criatura->nome }}</td>
+                        <td>{{ $criatura->tipo }}</td>
+                        <td>
+                            <a href="{{ route('criaturas.show', $criatura->id) }}">Ver</a> |
+                            <a href="{{ route('criaturas.edit', $criatura->id) }}">Editar</a> |
+                            <form action="{{ route('criaturas.destroy', $criatura->id) }}" method="POST" style="display:inline;">
+                                @csrf
+                                @method('DELETE')
+                                <button type="submit" onclick="return confirm('Confirma a exclusão?')">Excluir</button>
+                            </form>
+                        </td>
+                    </tr>
+                @endforeach
+                @if($criaturas->isEmpty())
+                    <tr><td colspan="3" style="text-align: center;">Nenhuma criatura cadastrada.</td></tr>
+                @endif
+            </tbody>
+        </table>
+    </div>
+@endsection
+)
+
+criaturas.create.blade.php(@extends('layouts.app')
 
 @section('content')
 <link rel="stylesheet" href="{{ asset('css/ficha.create.css') }}">
@@ -3326,12 +3744,9 @@ criaturas.create.blade.php(
     </div>
 
 </div>
-@endsection
-)
+@endsection)
 
-
-criaturas.edit.blade.php(
-@extends('layouts.app')
+criaturas.edit.blade.php(@extends('layouts.app')
 
 @section('content')
 <link rel="stylesheet" href="{{ asset('css/ficha.create.css') }}">
@@ -3638,60 +4053,154 @@ criaturas.edit.blade.php(
     </div>
 
 </div>
-@endsection
-)
+@endsection)
 
+criaturas.show-pdf.blade.php(<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Ficha da Criatura - {{ $criatura->nome }}</title>
+    <link rel="stylesheet" href="{{ public_path('css/ficha-criatura-pdf.css') }}">
+</head>
 
-criaturas.index.blade.php(
-@extends('layouts.app')
+<body>
+    <h1 class="ficha-titulo">{{ $criatura->nome }}</h1>
+    <div class="page-wrapper">
+        <table width="100%" cellspacing="0" cellpadding="5">
+            <tr>
+                <!-- COLUNA ESQUERDA -->
+                <td style="width: 49%; vertical-align: top;">
+                    <div class="ficha-section">
+                        <h2 class="titulo-centralizado">Lore</h2>
+                        <p><strong>Origem:</strong> {!! nl2br(e($criatura->origem)) !!}</p>
+                        <p><strong>Motivações:</strong> {!! nl2br(e($criatura->motivacoes)) !!}</p>
+                        <p><strong>Hábito Social:</strong> {!! nl2br(e($criatura->habito_social)) !!}</p>
+                        <p><strong>Mistérios:</strong> {!! nl2br(e($criatura->misterios)) !!}</p>
+                        <p><strong>Rotina:</strong> {!! nl2br(e($criatura->rotina)) !!}</p>
+                        <p><strong>Impacto no Mundo:</strong> {!! nl2br(e($criatura->impacto_mundo)) !!}</p>
+                    </div>
 
-@section('content')
-    <div class="container">
-        <h1>Lista de Criaturas</h1>
+                    <div class="ficha-section">
+                        <h2 class="titulo-centralizado">Estágios</h2>
+                        <p><strong>Descrição:</strong> {!! nl2br(e($criatura->descricao_estagios)) !!}</p>
+                        <p><strong>Condições:</strong> {!! nl2br(e($criatura->condicoes_transicao)) !!}</p>
+                        <p><strong>Estágio 1:</strong> {!! nl2br(e($criatura->estagio_1)) !!}</p>
+                        <p><strong>Estágio 2:</strong> {!! nl2br(e($criatura->estagio_2)) !!}</p>
+                        <p><strong>Estágio 3:</strong> {!! nl2br(e($criatura->estagio_3)) !!}</p>
+                    </div>
 
-        @if(session('success'))
-            <div style="color: green;">{{ session('success') }}</div>
-        @endif
+                    <div class="ficha-section">
+                        <h2 class="titulo-centralizado">Interações</h2>
+                        <p><strong>Influência:</strong> {!! nl2br(e($criatura->influencia_jogo)) !!}</p>
+                        <p><strong>Conexões:</strong> {!! nl2br(e($criatura->conexoes)) !!}</p>
+                        <p><strong>Cinemáticos:</strong> {!! nl2br(e($criatura->detalhes_cinematicos)) !!}</p>
+                    </div>
 
-        <a href="{{ route('criaturas.create') }}">Cadastrar Nova Criatura</a>
+                    <div class="ficha-section">
+                        <h2 class="titulo-centralizado">Recompensas</h2>
+                        <p><strong>Tesouro:</strong> {!! nl2br(e($criatura->tesouro)) !!}</p>
+                        <p><strong>Alquimia:</strong> {!! nl2br(e($criatura->componentes_alquimia)) !!}</p>
+                        <p><strong>Conhecimento:</strong> {!! nl2br(e($criatura->conhecimento)) !!}</p>
+                        <p><strong>Benefícios:</strong> {!! nl2br(e($criatura->beneficios_temporarios)) !!}</p>
+                    </div>
 
-        <table border="1" cellpadding="8" cellspacing="0" style="width: 100%; margin-top: 20px;">
-            <thead>
-                <tr>
-                    <th>Nome</th>
-                    <th>Tipo</th>
-                    <th>Ações</th>
-                </tr>
-            </thead>
-            <tbody>
-                @foreach ($criaturas as $criatura)
-                    <tr>
-                        <td>{{ $criatura->nome }}</td>
-                        <td>{{ $criatura->tipo }}</td>
-                        <td>
-                            <a href="{{ route('criaturas.show', $criatura->id) }}">Ver</a> |
-                            <a href="{{ route('criaturas.edit', $criatura->id) }}">Editar</a> |
-                            <form action="{{ route('criaturas.destroy', $criatura->id) }}" method="POST" style="display:inline;">
-                                @csrf
-                                @method('DELETE')
-                                <button type="submit" onclick="return confirm('Confirma a exclusão?')">Excluir</button>
-                            </form>
-                        </td>
-                    </tr>
-                @endforeach
-                @if($criaturas->isEmpty())
-                    <tr><td colspan="3" style="text-align: center;">Nenhuma criatura cadastrada.</td></tr>
-                @endif
-            </tbody>
+                    <div class="ficha-section">
+                        <h2 class="titulo-centralizado">Notas</h2>
+                        <p><strong>Notas:</strong> {!! nl2br(e($criatura->notas_opcionais)) !!}</p>
+                        <p><strong>Variantes:</strong> {!! nl2br(e($criatura->habilidades_variantes)) !!}</p>
+                        <p><strong>Evolução:</strong> {!! nl2br(e($criatura->evolucao)) !!}</p>
+                        <p><strong>Impacto Ambiental:</strong> {!! nl2br(e($criatura->impacto_ambiente)) !!}</p>
+                    </div>
+                </td>
+
+                <!-- COLUNA DIREITA -->
+                <td style="width: 49%; vertical-align: top;">
+                    @if($criatura->imagem)
+                        <div class="imagem-criatura">
+                            <img src="{{ public_path('storage/' . $criatura->imagem) }}" alt="Imagem da criatura">
+                        </div>
+                    @endif
+
+                    <div class="ficha-section">
+                        <h2 class="titulo-centralizado">Identificação</h2>
+                        <p><strong>Tipo:</strong> {{ $criatura->tipo }}</p>
+                        <p><strong>Subtipo:</strong> {{ $criatura->subtipo }}</p>
+                        <p><strong>Alinhamento:</strong> {{ $criatura->alinhamento }}</p>
+                        <p><strong>Classe de Desafio:</strong> {{ $criatura->classe_desafio }}</p>
+                        <p><strong>Categoria de Perigo:</strong> {{ $criatura->categoria_perigo }}</p>
+                    </div>
+
+                    <div class="ficha-section">
+                        <h2 class="titulo-centralizado">Características</h2>
+                        <p><strong>Tamanho:</strong> {{ $criatura->tamanho }}</p>
+                        <p><strong>Velocidade:</strong> {{ $criatura->velocidade }}</p>
+                        <p><strong>Aparência:</strong> {!! nl2br(e($criatura->aparencia)) !!}</p>
+                        <p><strong>Peso e Altura:</strong> {{ $criatura->peso_altura }}</p>
+                        <p><strong>Localização:</strong> {{ $criatura->localizacao_preferida }}</p>
+                        <p><strong>Presença:</strong> {!! nl2br(e($criatura->presenca_ambiental)) !!}</p>
+                    </div>
+
+                    <div class="ficha-section">
+                        <h2 class="titulo-centralizado">Atributos</h2>
+                        <table class="tabela-atributos" width="100%">
+                            <tr>
+                                <th>FOR:</th>
+                                <th>DES:</th>
+                                <th>CON:</th>
+                                <th>INT:</th>
+                                <th>SAB:</th>
+                                <th>CAR:</th>
+                            </tr>
+                            <tr>
+                                <td>{{ $criatura->for }}</td>
+                                <td>{{ $criatura->des }}</td>
+                                <td>{{ $criatura->con }}</td>
+                                <td>{{ $criatura->int }}</td>
+                                <td>{{ $criatura->sab }}</td>
+                                <td>{{ $criatura->car }}</td>
+                            </tr>
+                        </table>
+                    </div>
+
+                    <div class="ficha-section">
+                        <h2 class="titulo-centralizado">Resistências</h2>
+                        <p><strong>Resistências:</strong> {!! nl2br(e($criatura->resistencias)) !!}</p>
+                        <p><strong>Imunidades:</strong> {!! nl2br(e($criatura->imunidades)) !!}</p>
+                        <p><strong>Vulnerabilidades:</strong> {!! nl2br(e($criatura->vulnerabilidades)) !!}</p>
+                        <p><strong>Condicionais:</strong> {!! nl2br(e($criatura->resistencias_condicionais)) !!}</p>
+                    </div>
+
+                    <div class="ficha-section">
+                        <h2 class="titulo-centralizado">Combate</h2>
+                        <p><strong>PV:</strong> {{ $criatura->pv }}</p>
+                        <p><strong>CA:</strong> {{ $criatura->ca }}</p>
+                        <p><strong>Reações:</strong> {!! nl2br(e($criatura->reacoes)) !!}</p>
+                        <p><strong>Condições:</strong> {!! nl2br(e($criatura->condicoes_infligidas)) !!}</p>
+                    </div>
+
+                    <div class="ficha-section">
+                        <h2 class="titulo-centralizado">Ações</h2>
+                        <p><strong>Comuns:</strong> {!! nl2br(e($criatura->ataques_comuns)) !!}</p>
+                        <p><strong>Especiais:</strong> {!! nl2br(e($criatura->acoes_especiais)) !!}</p>
+                        <p><strong>Lendárias:</strong> {!! nl2br(e($criatura->acoes_lendarias)) !!}</p>
+                    </div>
+
+                    <div class="ficha-section">
+                        <h2 class="titulo-centralizado">Habilidades</h2>
+                        <p><strong>Passivas:</strong> {!! nl2br(e($criatura->habilidades_passivas)) !!}</p>
+                        <p><strong>Ativas:</strong> {!! nl2br(e($criatura->habilidades_ativas)) !!}</p>
+                    </div>
+                </td>
+            </tr>
         </table>
     </div>
-@endsection
+</body>
 
+
+</html>
 )
 
-
-criaturas.show.blade.php(
-@extends('layouts.app')
+criaturas.show.blade.php(@extends('layouts.app')
 
 @section('content')
 <link rel="stylesheet" href="{{ asset('css/ficha.view.css') }}">
@@ -3816,9 +4325,8 @@ criaturas.show.blade.php(
     <h3>Ações</h3>
 
     <a href="{{ url('/') }}" class="sidebar-btn btn-menu">Voltar ao Menu</a>
-
     <a href="{{ route('criaturas.index') }}" class="sidebar-btn btn-lista">Voltar à Lista</a>
-    
+
     <form action="{{ route('criaturas.edit', $criatura->id) }}" method="GET">
         <button type="submit" class="sidebar-btn btn-atualizar">Editar Criatura</button>
     </form>
@@ -3829,17 +4337,64 @@ criaturas.show.blade.php(
         <button type="submit" class="sidebar-btn btn-excluir">Excluir Criatura</button>
     </form>
 
+    <a href="{{ route('criaturas.exportar.pdf', $criatura) }}" class="sidebar-btn btn-pdf">Exportar PDF</a>
+
     </div>
 
 </div>
 @endsection
 
-
 )
 
+equipamentos.index.blade.php(@extends('layouts.app')
 
-equipamentos.create.blade.php(
-@extends('layouts.app')
+@section('content')
+<div class="container">
+    <h1>Lista de Equipamentos</h1>
+
+    @if(session('success'))
+        <div style="color: green;">{{ session('success') }}</div>
+    @endif
+
+    <a href="{{ route('equipamentos.create') }}">Cadastrar Novo Equipamento</a>
+
+    <table border="1" cellpadding="8" cellspacing="0" style="width: 100%; margin-top: 20px;">
+        <thead>
+            <tr>
+                <th>Nome</th>
+                <th>Categoria</th>
+                <th>Tipo de Uso</th>
+                <th>Raridade</th>
+                <th>Ações</th>
+            </tr>
+        </thead>
+        <tbody>
+            @forelse ($equipamentos as $equipamento)
+                <tr>
+                    <td>{{ $equipamento->nome }}</td>
+                    <td>{{ $equipamento->categoria ?? '-' }}</td>
+                    <td>{{ $equipamento->tipo_uso ?? '-' }}</td>
+                    <td>{{ $equipamento->raridade ?? '-' }}</td>
+                    <td>
+                        <a href="{{ route('equipamentos.show', $equipamento->id) }}">Ver</a> |
+                        <a href="{{ route('equipamentos.edit', $equipamento->id) }}">Editar</a> |
+                        <form action="{{ route('equipamentos.destroy', $equipamento->id) }}" method="POST" style="display:inline;">
+                            @csrf
+                            @method('DELETE')
+                            <button type="submit" onclick="return confirm('Confirma a exclusão?')">Excluir</button>
+                        </form>
+                    </td>
+                </tr>
+            @empty
+                <tr><td colspan="7" style="text-align: center;">Nenhum equipamento cadastrado.</td></tr>
+            @endforelse
+        </tbody>
+    </table>
+</div>
+@endsection
+)
+
+equipamentos.create.blade.php(@extends('layouts.app')
 
 @section('content')
 <link rel="stylesheet" href="{{ asset('css/ficha.create.css') }}">
@@ -3981,12 +4536,9 @@ equipamentos.create.blade.php(
 
 </div>
 @endsection
-
 )
 
-
-equipamentos.edit.blade.php(
-@extends('layouts.app')
+equipamentos.edit.blade.php(@extends('layouts.app')
 
 @section('content')
 <link rel="stylesheet" href="{{ asset('css/ficha.create.css') }}">
@@ -4147,63 +4699,9 @@ equipamentos.edit.blade.php(
 
 </div>
 @endsection
-
 )
 
-
-equipamentos.index.blade.php(
-@extends('layouts.app')
-
-@section('content')
-<div class="container">
-    <h1>Lista de Equipamentos</h1>
-
-    @if(session('success'))
-        <div style="color: green;">{{ session('success') }}</div>
-    @endif
-
-    <a href="{{ route('equipamentos.create') }}">Cadastrar Novo Equipamento</a>
-
-    <table border="1" cellpadding="8" cellspacing="0" style="width: 100%; margin-top: 20px;">
-        <thead>
-            <tr>
-                <th>Nome</th>
-                <th>Categoria</th>
-                <th>Tipo de Uso</th>
-                <th>Raridade</th>
-                <th>Ações</th>
-            </tr>
-        </thead>
-        <tbody>
-            @forelse ($equipamentos as $equipamento)
-                <tr>
-                    <td>{{ $equipamento->nome }}</td>
-                    <td>{{ $equipamento->categoria ?? '-' }}</td>
-                    <td>{{ $equipamento->tipo_uso ?? '-' }}</td>
-                    <td>{{ $equipamento->raridade ?? '-' }}</td>
-                    <td>
-                        <a href="{{ route('equipamentos.show', $equipamento->id) }}">Ver</a> |
-                        <a href="{{ route('equipamentos.edit', $equipamento->id) }}">Editar</a> |
-                        <form action="{{ route('equipamentos.destroy', $equipamento->id) }}" method="POST" style="display:inline;">
-                            @csrf
-                            @method('DELETE')
-                            <button type="submit" onclick="return confirm('Confirma a exclusão?')">Excluir</button>
-                        </form>
-                    </td>
-                </tr>
-            @empty
-                <tr><td colspan="7" style="text-align: center;">Nenhum equipamento cadastrado.</td></tr>
-            @endforelse
-        </tbody>
-    </table>
-</div>
-@endsection
-
-)
-
-
-equipamentos.show.blade.php(
-@extends('layouts.app')
+equipamentos.show.blade.php(@extends('layouts.app')
 
 @section('content')
 <link rel="stylesheet" href="{{ asset('css/ficha.view.css') }}">
@@ -4277,12 +4775,57 @@ equipamentos.show.blade.php(
 
 </div>
 @endsection
-
 )
 
+habilidades.index.blade.php(@extends('layouts.app')
 
-habilidades.create.blade.php(
-@extends('layouts.app')
+@section('content')
+<div class="container">
+    <h1>Lista de Equipamentos</h1>
+
+    @if(session('success'))
+        <div style="color: green;">{{ session('success') }}</div>
+    @endif
+
+    <a href="{{ route('equipamentos.create') }}">Cadastrar Novo Equipamento</a>
+
+    <table border="1" cellpadding="8" cellspacing="0" style="width: 100%; margin-top: 20px;">
+        <thead>
+            <tr>
+                <th>Nome</th>
+                <th>Categoria</th>
+                <th>Tipo de Uso</th>
+                <th>Raridade</th>
+                <th>Ações</th>
+            </tr>
+        </thead>
+        <tbody>
+            @forelse ($equipamentos as $equipamento)
+                <tr>
+                    <td>{{ $equipamento->nome }}</td>
+                    <td>{{ $equipamento->categoria ?? '-' }}</td>
+                    <td>{{ $equipamento->tipo_uso ?? '-' }}</td>
+                    <td>{{ $equipamento->raridade ?? '-' }}</td>
+                    <td>
+                        <a href="{{ route('equipamentos.show', $equipamento->id) }}">Ver</a> |
+                        <a href="{{ route('equipamentos.edit', $equipamento->id) }}">Editar</a> |
+                        <form action="{{ route('equipamentos.destroy', $equipamento->id) }}" method="POST" style="display:inline;">
+                            @csrf
+                            @method('DELETE')
+                            <button type="submit" onclick="return confirm('Confirma a exclusão?')">Excluir</button>
+                        </form>
+                    </td>
+                </tr>
+            @empty
+                <tr><td colspan="7" style="text-align: center;">Nenhum equipamento cadastrado.</td></tr>
+            @endforelse
+        </tbody>
+    </table>
+</div>
+@endsection
+)
+
+habilidades.create.blade.php(@extends('layouts.app')
 
 @section('content')
 <link rel="stylesheet" href="{{ asset('css/ficha.create.css') }}">
@@ -4400,12 +4943,9 @@ habilidades.create.blade.php(
   </div>
 </div>
 @endsection
-
 )
 
-
-habilidades.edit.blade.php(
-@extends('layouts.app')
+habilidades.edit.blade.php(@extends('layouts.app')
 
 @section('content')
 <link rel="stylesheet" href="{{ asset('css/ficha.create.css') }}">
@@ -4529,64 +5069,9 @@ habilidades.edit.blade.php(
   </div>
 </div>
 @endsection
-
 )
 
-
-habilidades.index.blade.php(
-@extends('layouts.app')
-
-@section('content')
-    <div class="container">
-        <h1>Lista de Habilidades</h1>
-
-        @if(session('success'))
-            <div style="color: green;">{{ session('success') }}</div>
-        @endif
-
-        <a href="{{ route('habilidades.create') }}">Cadastrar Nova Habilidade</a>
-
-        <table border="1" cellpadding="8" cellspacing="0" style="width: 100%; margin-top: 20px;">
-            <thead>
-                <tr>
-                    <th>Nome</th>
-                    <th>Tipo</th>
-                    <th>Classe Usuário</th>
-                    <th>Nível Necessário</th>
-                    <th>Ações</th>
-                </tr>
-            </thead>
-            <tbody>
-                @foreach ($habilidades as $habilidade)
-                    <tr>
-                        <td>{{ $habilidade->nome }}</td>
-                        <td>{{ $habilidade->tipo ?? '-' }}</td>
-                        <td>{{ $habilidade->classe_usuario ?? '-' }}</td>
-                        <td>{{ $habilidade->nivel_necessario ?? '-' }}</td>
-                        <td>
-                            <a href="{{ route('habilidades.show', $habilidade->id) }}">Ver</a> |
-                            <a href="{{ route('habilidades.edit', $habilidade->id) }}">Editar</a> |
-                            <form action="{{ route('habilidades.destroy', $habilidade->id) }}" method="POST" style="display:inline;">
-                                @csrf
-                                @method('DELETE')
-                                <button type="submit" onclick="return confirm('Confirma a exclusão?')">Excluir</button>
-                            </form>
-                        </td>
-                    </tr>
-                @endforeach
-                @if($habilidades->isEmpty())
-                    <tr><td colspan="5" style="text-align: center;">Nenhuma habilidade cadastrada.</td></tr>
-                @endif
-            </tbody>
-        </table>
-    </div>
-@endsection
-
-)
-
-
-habilidades.show.blade.php(
-@extends('layouts.app')
+habilidades.show.blade.php(@extends('layouts.app')
 
 @section('content')
 <link rel="stylesheet" href="{{ asset('css/ficha.view.css') }}">
@@ -4652,12 +5137,63 @@ habilidades.show.blade.php(
     </div>
 </div>
 @endsection
-
 )
 
+magias.index.blade.php(@extends('layouts.app')
 
-magias.create.blade.php(
-@extends('layouts.app')
+@section('content')
+    <div class="container">
+        <h1>Lista de Magias</h1>
+
+        @if(session('success'))
+            <div style="color: green;">{{ session('success') }}</div>
+        @endif
+
+        <a href="{{ route('magias.create') }}">Cadastrar Nova Magia</a>
+
+        <table border="1" cellpadding="8" cellspacing="0" style="width: 100%; margin-top: 20px;">
+            <thead>
+                <tr>
+                    <th>Nome</th>
+                    <th>Escola</th>
+                    <th>Nível</th>
+                    <th>Classe Usuário</th>
+                    <th>Verbal</th>
+                    <th>Somático</th>
+                    <th>Ações</th>
+                </tr>
+            </thead>
+            <tbody>
+                @forelse ($magias as $magia)
+                    <tr>
+                        <td>{{ $magia->nome }}</td>
+                        <td>{{ $magia->escola }}</td>
+                        <td>{{ $magia->nivel }}</td>
+                        <td>{{ $magia->classe_usuario }}</td>
+                        <td>{{ $magia->verbais ? 'Sim' : 'Não' }}</td>
+                        <td>{{ $magia->somaticos ? 'Sim' : 'Não' }}</td>
+                        <td>
+                            <a href="{{ route('magias.show', $magia->id) }}">Ver</a> |
+                            <a href="{{ route('magias.edit', $magia->id) }}">Editar</a> |
+                            <form action="{{ route('magias.destroy', $magia->id) }}" method="POST" style="display:inline;">
+                                @csrf
+                                @method('DELETE')
+                                <button type="submit" onclick="return confirm('Confirma a exclusão?')">Excluir</button>
+                            </form>
+                        </td>
+                    </tr>
+                @empty
+                    <tr>
+                      <td colspan="7" style="text-align: center;">Nenhuma magia cadastrada.</td>
+                    </tr>
+                @endforelse
+            </tbody>
+        </table>
+    </div>
+@endsection
+)
+
+magias.create.blade.php(@extends('layouts.app')
 
 @section('content')
 <link rel="stylesheet" href="{{ asset('css/ficha.create.css') }}">
@@ -4804,12 +5340,9 @@ magias.create.blade.php(
   </div>
 </div>
 @endsection
-
 )
 
-
-magias.edit.blade.php(
-@extends('layouts.app')
+magias.edit.blade.php(@extends('layouts.app')
 
 @section('content')
 <link rel="stylesheet" href="{{ asset('css/ficha.create.css') }}">
@@ -4973,69 +5506,9 @@ magias.edit.blade.php(
   </div>
 </div>
 @endsection
-
 )
 
-
-magias.index.blade.php(
-@extends('layouts.app')
-
-@section('content')
-    <div class="container">
-        <h1>Lista de Magias</h1>
-
-        @if(session('success'))
-            <div style="color: green;">{{ session('success') }}</div>
-        @endif
-
-        <a href="{{ route('magias.create') }}">Cadastrar Nova Magia</a>
-
-        <table border="1" cellpadding="8" cellspacing="0" style="width: 100%; margin-top: 20px;">
-            <thead>
-                <tr>
-                    <th>Nome</th>
-                    <th>Escola</th>
-                    <th>Nível</th>
-                    <th>Classe Usuário</th>
-                    <th>Verbal</th>
-                    <th>Somático</th>
-                    <th>Ações</th>
-                </tr>
-            </thead>
-            <tbody>
-                @forelse ($magias as $magia)
-                    <tr>
-                        <td>{{ $magia->nome }}</td>
-                        <td>{{ $magia->escola }}</td>
-                        <td>{{ $magia->nivel }}</td>
-                        <td>{{ $magia->classe_usuario }}</td>
-                        <td>{{ $magia->verbais ? 'Sim' : 'Não' }}</td>
-                        <td>{{ $magia->somaticos ? 'Sim' : 'Não' }}</td>
-                        <td>
-                            <a href="{{ route('magias.show', $magia->id) }}">Ver</a> |
-                            <a href="{{ route('magias.edit', $magia->id) }}">Editar</a> |
-                            <form action="{{ route('magias.destroy', $magia->id) }}" method="POST" style="display:inline;">
-                                @csrf
-                                @method('DELETE')
-                                <button type="submit" onclick="return confirm('Confirma a exclusão?')">Excluir</button>
-                            </form>
-                        </td>
-                    </tr>
-                @empty
-                    <tr>
-                      <td colspan="7" style="text-align: center;">Nenhuma magia cadastrada.</td>
-                    </tr>
-                @endforelse
-            </tbody>
-        </table>
-    </div>
-@endsection
-
-)
-
-
-magias.show.blade.php(
-@extends('layouts.app')
+magias.show.blade.php(@extends('layouts.app')
 
 @section('content')
 <link rel="stylesheet" href="{{ asset('css/ficha.view.css') }}">
@@ -5106,12 +5579,66 @@ magias.show.blade.php(
     </div>
 </div>
 @endsection
-
 )
 
+players.index.blade.php(@extends('layouts.app')
 
-players.create.blade.php(
-@extends('layouts.app')
+@section('content')
+<div class="container">
+    <h1>Lista de Players</h1>
+
+    @if(session('success'))
+        <div style="color: green;">{{ session('success') }}</div>
+    @endif
+
+    <a href="{{ route('players.create') }}">Cadastrar Novo Player</a>
+
+    <table border="1" cellpadding="8" cellspacing="0" style="width: 100%; margin-top: 20px;">
+        <thead>
+            <tr>
+                <th>Nome</th>
+                <th>Raça</th>
+                <th>Classe</th>
+                <th>Alinhamento</th>
+                <th>Pontos de Vida</th>
+                <th>Ações</th>
+            </tr>
+        </thead>
+        <tbody>
+            @forelse ($players as $player)
+                <tr>
+                    <td>{{ $player->nome }}</td>
+                    <td>{{ $player->raca ?? '-' }}</td>
+                    <td>{{ $player->classe ?? '-' }}</td>
+                    <td>{{ $player->alinhamento ?? '-' }}</td>
+                    <td>
+                        {{ $player->pontos_vida_atual ?? 0 }} / {{ $player->pontos_vida_max ?? 0 }}
+                    </td>
+                    <td>
+                        <a href="{{ route('players.show', $player->id) }}">Ver</a> |
+                        <a href="{{ route('players.edit', $player->id) }}">Editar</a> |
+                        <form action="{{ route('players.destroy', $player->id) }}" method="POST" style="display:inline;">
+                            @csrf
+                            @method('DELETE')
+                            <button type="submit" onclick="return confirm('Confirma a exclusão?')">Excluir</button>
+                        </form>
+                    </td>
+                </tr>
+            @empty
+                <tr><td colspan="6" style="text-align: center;">Nenhum player cadastrado.</td></tr>
+            @endforelse
+        </tbody>
+    </table>
+
+    {{-- Paginação, se houver --}}
+    <div style="margin-top: 20px;">
+        {{ $players->links() }}
+    </div>
+</div>
+@endsection
+)
+
+players.create.blade.php(@extends('layouts.app')
 
 @section('content')
 <link rel="stylesheet" href="{{ asset('css/ficha.create.css') }}">
@@ -5353,12 +5880,9 @@ players.create.blade.php(
   </div>
 </div>
 @endsection
-
 )
 
-
-players.edit.blade.php(
-@extends('layouts.app')
+players.edit.blade.php(@extends('layouts.app')
 
 @section('content')
 <link rel="stylesheet" href="{{ asset('css/ficha.create.css') }}">
@@ -5532,72 +6056,9 @@ players.edit.blade.php(
   </div>
 </div>
 @endsection
-
 )
 
-
-players.index.blade.php(
-@extends('layouts.app')
-
-@section('content')
-<div class="container">
-    <h1>Lista de Players</h1>
-
-    @if(session('success'))
-        <div style="color: green;">{{ session('success') }}</div>
-    @endif
-
-    <a href="{{ route('players.create') }}">Cadastrar Novo Player</a>
-
-    <table border="1" cellpadding="8" cellspacing="0" style="width: 100%; margin-top: 20px;">
-        <thead>
-            <tr>
-                <th>Nome</th>
-                <th>Raça</th>
-                <th>Classe</th>
-                <th>Alinhamento</th>
-                <th>Pontos de Vida</th>
-                <th>Ações</th>
-            </tr>
-        </thead>
-        <tbody>
-            @forelse ($players as $player)
-                <tr>
-                    <td>{{ $player->nome }}</td>
-                    <td>{{ $player->raca ?? '-' }}</td>
-                    <td>{{ $player->classe ?? '-' }}</td>
-                    <td>{{ $player->alinhamento ?? '-' }}</td>
-                    <td>
-                        {{ $player->pontos_vida_atual ?? 0 }} / {{ $player->pontos_vida_max ?? 0 }}
-                    </td>
-                    <td>
-                        <a href="{{ route('players.show', $player->id) }}">Ver</a> |
-                        <a href="{{ route('players.edit', $player->id) }}">Editar</a> |
-                        <form action="{{ route('players.destroy', $player->id) }}" method="POST" style="display:inline;">
-                            @csrf
-                            @method('DELETE')
-                            <button type="submit" onclick="return confirm('Confirma a exclusão?')">Excluir</button>
-                        </form>
-                    </td>
-                </tr>
-            @empty
-                <tr><td colspan="6" style="text-align: center;">Nenhum player cadastrado.</td></tr>
-            @endforelse
-        </tbody>
-    </table>
-
-    {{-- Paginação, se houver --}}
-    <div style="margin-top: 20px;">
-        {{ $players->links() }}
-    </div>
-</div>
-@endsection
-
-)
-
-
-players.show.blade.php(
-@extends('layouts.app')
+players.show.blade.php(@extends('layouts.app')
 
 @section('content')
 <link rel="stylesheet" href="{{ asset('css/ficha.view.css') }}">
@@ -5708,112 +6169,9 @@ players.show.blade.php(
     </div>
 </div>
 @endsection
-
-)
-
-app.blade.php(
-<!DOCTYPE html>
-<html lang="pt-br">
-<head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Guia RPG - @yield('title')</title>
-    <style>
-        /* Coloque aqui seu CSS base (pode copiar do seu home) */
-        body {
-            margin: 0;
-            font-family: 'Georgia', serif;
-            background: #f0e9dd;
-            display: flex;
-            height: 100vh;
-            overflow: hidden;
-        }
-
-        .sidebar {
-            width: 220px;
-            background-color: #3e2c1c;
-            color: #fff;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            height: 100vh;
-            padding: 20px;
-            box-sizing: border-box;
-        }
-
-        .sidebar-content {
-            display: flex;
-            flex-direction: column;
-        }
-
-        .author {
-            font-size: 12px;
-            color: #ccc;
-            text-align: center;
-            margin-top: 20px;
-            border-top: 1px solid #fff3;
-            padding-top: 10px;
-        }
-
-        .nav-link {
-            color: #f0e9dd;
-            text-decoration: none;
-            margin: 10px 0;
-            padding: 8px 12px;
-            background-color: #5a3e2d;
-            border-radius: 5px;
-            transition: 0.3s;
-        }
-
-        .nav-link:hover {
-            background-color: #8c6344;
-        }
-
-        .main {
-            flex: 1;
-            padding: 20px;
-            overflow-y: auto;
-        }
-
-        .title {
-            font-size: 28px;
-            color: #3e2c1c;
-            margin-bottom: 10px;
-            text-align: center;
-        }
-
-        /* Outros estilos que quiser */
-    </style>
-</head>
-<body>
-    <div class="sidebar">
-        <div class="sidebar-content">
-            <h2>Guia RPG</h2>
-            <a href="{{ route('players.index') }}" class="nav-link">Personagem</a>
-            <a href="{{ route('equipamentos.index') }}" class="nav-link">Equipamentos</a>
-            <a href="{{ route('magias.index') }}" class="nav-link">Magias</a>
-            <a href="{{ route('criaturas.index') }}" class="nav-link">Criaturas</a>
-            <a href="{{ route('habilidades.index') }}" class="nav-link">Habilidades</a>
-            <a href="{{ route('cenarios.index') }}" class="nav-link">Cenário</a>
-
-            <!-- Adicione outras opções aqui -->
-        </div>
-        <div class="author">
-            Autor: <strong>Frost Salazar</strong>
-        </div>
-    </div>
-
-    <div class="main">
-        <h1 class="title">@yield('title')</h1>
-        @yield('content')
-    </div>
-</body>
-</html>
-
 )
 
 right.blade.php(
-
 <div id="sidebar-interativa" class="sidebar-right">
   <div class="sidebar-icons">
     <button onclick="openTab('chat')" data-tab="chat">💬</button>
@@ -5970,11 +6328,109 @@ right.blade.php(
     </div>
   </div>
 </div>
-
 )
 
-home.blade.php(
-<!DOCTYPE html>
+
+app.blade.php(<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Guia RPG - @yield('title')</title>
+    <style>
+        /* Coloque aqui seu CSS base (pode copiar do seu home) */
+        body {
+            margin: 0;
+            font-family: 'Georgia', serif;
+            background: #f0e9dd;
+            display: flex;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .sidebar {
+            width: 220px;
+            background-color: #3e2c1c;
+            color: #fff;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            height: 100vh;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        .sidebar-content {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .author {
+            font-size: 12px;
+            color: #ccc;
+            text-align: center;
+            margin-top: 20px;
+            border-top: 1px solid #fff3;
+            padding-top: 10px;
+        }
+
+        .nav-link {
+            color: #f0e9dd;
+            text-decoration: none;
+            margin: 10px 0;
+            padding: 8px 12px;
+            background-color: #5a3e2d;
+            border-radius: 5px;
+            transition: 0.3s;
+        }
+
+        .nav-link:hover {
+            background-color: #8c6344;
+        }
+
+        .main {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+        }
+
+        .title {
+            font-size: 28px;
+            color: #3e2c1c;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+
+        /* Outros estilos que quiser */
+    </style>
+</head>
+<body>
+    <div class="sidebar">
+        <div class="sidebar-content">
+            <h2>Guia RPG</h2>
+            <a href="{{ route('players.index') }}" class="nav-link">Personagem</a>
+            <a href="{{ route('equipamentos.index') }}" class="nav-link">Equipamentos</a>
+            <a href="{{ route('magias.index') }}" class="nav-link">Magias</a>
+            <a href="{{ route('criaturas.index') }}" class="nav-link">Criaturas</a>
+            <a href="{{ route('habilidades.index') }}" class="nav-link">Habilidades</a>
+            <a href="{{ route('cenarios.index') }}" class="nav-link">Cenário</a>
+
+            <!-- Adicione outras opções aqui -->
+        </div>
+        <div class="author">
+            Autor: <strong>Frost Salazar</strong>
+        </div>
+    </div>
+
+    <div class="main">
+        <h1 class="title">@yield('title')</h1>
+        @yield('content')
+    </div>
+</body>
+</html>
+)
+
+home.blade.php(<!DOCTYPE html>
 <html lang="pt-br">
 <head>
   <meta charset="UTF-8" />
@@ -6133,11 +6589,9 @@ home.blade.php(
 </body>
 </html>
 
-
 )
 
-web.php(
-<?php
+web.php(<?php
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\CriaturaController;
@@ -6167,4 +6621,9 @@ Route::get('/importar-seeder', [SeederExecController::class, 'importarSeeder'])-
 // Rota para as iamgens
 Route::get('/home', [SidebarDireitaController::class, 'carregar'])->name('home');
 
+// Rota para exportar em pdf ou imagens
+Route::get('/criaturas/{criatura}/pdf', [CriaturaController::class, 'exportarPDF'])->name('criaturas.exportar.pdf');
+Route::get('/criaturas/{criatura}/imagem', [CriaturaController::class, 'exportarImagem'])->name('criaturas.exportar.imagem');
 )
+
+

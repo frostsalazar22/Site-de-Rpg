@@ -143,22 +143,9 @@
     </div>
   </div>
 
-  <div class="sidebar-direita">
-    <h3>Ações</h3>
 
-    <a href="{{ url('/') }}" class="sidebar-btn btn-menu">Voltar ao Menu</a>
+@include('sidebar.entidade', ['entidade' => 'magias', 'objeto' => $magia])
 
-    <a href="{{ route('magias.index') }}" class="sidebar-btn btn-lista">Voltar à Lista</a>
 
-    <a href="{{ route('magias.show', $magia->id) }}" class="sidebar-btn btn-visualizar">Visualizar Magia</a>
-
-    <form action="{{ route('magias.destroy', $magia->id) }}" method="POST" onsubmit="return confirm('Tem certeza que deseja excluir esta magia?')">
-        @csrf
-        @method('DELETE')
-        <button type="submit" class="sidebar-btn btn-excluir">Excluir Magia</button>
-    </form>
-
-    <button type="submit" form="form-editar-magia" class="sidebar-btn btn-atualizar">Atualizar Magia</button>
-  </div>
 </div>
 @endsection

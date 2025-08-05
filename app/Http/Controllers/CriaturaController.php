@@ -198,31 +198,4 @@ class CriaturaController extends Controller
         return $pdf->download('ficha_' . $criatura->nome . '.pdf');
     }
 
-
-    public function exportarImagem(Criatura $criatura)
-    {
-        $url = route('criaturas.show', $criatura->id);
-        $nomeArquivo = 'ficha_' . Str::slug($criatura->nome) . '.png';
-        $caminho = storage_path("app/public/exportacoes/{$nomeArquivo}");
-
-        try {
-            if (!file_exists(dirname($caminho))) {
-                mkdir(dirname($caminho), 0775, true);
-            }
-
-            Browsershot::url($url)
-                ->windowSize(1200, 2000)
-                ->waitUntilNetworkIdle()
-                ->deviceScaleFactor(2)
-                ->fullPage()
-                ->save($caminho);
-
-            return redirect(asset("storage/exportacoes/{$nomeArquivo}"));
-        } catch (\Exception $e) {
-            return back()->with('error', 'Erro ao gerar imagem: ' . $e->getMessage());
-        }
-    }
-
-
-
 }

@@ -51,24 +51,8 @@
     </div>
 
 
-    <div class="sidebar-direita">
-    <h3>Ações</h3>
+@include('sidebar.entidade', ['entidade' => 'equipamentos', 'objeto' => $equipamento])
 
-    <a href="{{ url('/') }}" class="sidebar-btn btn-menu">Voltar ao Menu</a>
-
-    <a href="{{ route('equipamentos.index') }}" class="sidebar-btn btn-lista">Voltar à Lista</a>
-
-    <form action="{{ route('equipamentos.edit', $equipamento->id) }}" method="GET">
-        <button type="submit" class="sidebar-btn btn-atualizar">Editar Equipamento</button>
-    </form>
-
-    <form action="{{ route('equipamentos.destroy', $equipamento->id) }}" method="POST" onsubmit="return confirm('Tem certeza que deseja excluir este equipamento?')">
-        @csrf
-        @method('DELETE')
-        <button type="submit" class="sidebar-btn btn-excluir">Excluir Equipamento</button>
-    </form>
-
-    </div>
 
 </div>
 @endsection

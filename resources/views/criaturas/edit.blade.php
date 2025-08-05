@@ -286,23 +286,7 @@
     </div>
   </div>
 
-    <div class="sidebar-direita">
-    <h3>Ações</h3>
-
-    <a href="{{ url('/') }}" class="sidebar-btn btn-menu">Voltar ao Menu</a>
-
-    <a href="{{ route('criaturas.index') }}" class="sidebar-btn btn-lista">Voltar à Lista</a>
-
-    <a href="{{ route('criaturas.show', $criatura->id) }}" class="sidebar-btn btn-visualizar">Visualizar Criatura</a>
-
-    <form action="{{ route('criaturas.destroy', $criatura->id) }}" method="POST" onsubmit="return confirm('Tem certeza que deseja excluir esta criatura?')">
-        @csrf
-        @method('DELETE')
-        <button type="submit" class="sidebar-btn btn-excluir">Excluir Criatura</button>
-    </form>
-
-    <button type="submit" form="form-editar-criatura" class="sidebar-btn btn-atualizar">Atualizar Criatura</button>
-    </div>
+@include('sidebar.entidade', ['entidade' => 'criaturas', 'objeto' => $criatura])
 
 </div>
 @endsection

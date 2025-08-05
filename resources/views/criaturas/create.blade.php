@@ -277,6 +277,8 @@
     </div>
   </div>
 
+
+
     <div class="sidebar-direita">
     <h3>Ações</h3>
 
@@ -286,6 +288,12 @@
 
     <button type="submit" form="form-criar-criatura" class="sidebar-btn btn-atualizar">Salvar Criatura</button>
     </div>
+
+
+  {{-- Sidebar genérica com identificação da entidade --}}
+@include('sidebar.entidade', ['entidade' => 'criaturas', 'objeto' => null])
+
+
 
 </div>
 @endsection

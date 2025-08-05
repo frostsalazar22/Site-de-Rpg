@@ -105,14 +105,9 @@
     </div>
   </div>
 
-  <div class="sidebar-direita">
-    <h3>Ações</h3>
+@include('sidebar.entidade', ['entidade' => 'habilidades', 'objeto' => null])
 
-    <a href="{{ url('/') }}" class="sidebar-btn btn-menu">Voltar ao Menu</a>
 
-    <a href="{{ route('habilidades.index') }}" class="sidebar-btn btn-lista">Voltar à Lista</a>
 
-    <button type="submit" form="form-criar-habilidade" class="sidebar-btn btn-atualizar">Salvar Habilidade</button>
-  </div>
 </div>
 @endsection
