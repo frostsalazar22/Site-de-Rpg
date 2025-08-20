@@ -20,6 +20,6 @@ class HomeController extends Controller
         $habilidades = Habilidade::all(); // Singular
         $cenarios = Cenario::all();        // Singular
 
-        return view('home', compact('criaturas', 'equipamentos', 'players', 'magias', 'habilidades', 'cenarios'));
+        return view('biblioteca', compact('criaturas', 'equipamentos', 'players', 'magias', 'habilidades', 'cenarios'));
     }
 }

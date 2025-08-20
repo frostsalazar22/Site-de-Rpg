@@ -75,14 +75,6 @@
     </div>
 
 
-
-
-
-
-
-
-
-
     {{-- Biblioteca de Personagens --}}
     <div id="personagens" class="tab" style="display: none;">
       <h3>Biblioteca de Personagens</h3>

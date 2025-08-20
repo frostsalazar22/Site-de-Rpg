@@ -1,5 +1,7 @@
 <?php
 
+namespace App\Http\Controllers;
+
 use Illuminate\Support\Facades\Storage;
 
 class SidebarDireitaController extends Controller
@@ -16,7 +18,7 @@ class SidebarDireitaController extends Controller
             $listaFiltrada = collect($arquivos)
                 ->filter(fn($arquivo) => preg_match('/\.(png|jpe?g|gif|webp)$/i', $arquivo))
                 ->map(fn($arquivo) => [
-                    'path' => asset('storage/' . $arquivo),  // caminho acessível via browser
+                    'path' => asset('storage/' . $arquivo),
                     'nome' => basename($arquivo)
                 ]);
 
@@ -25,6 +27,6 @@ class SidebarDireitaController extends Controller
             }
         }
 
-        return view('home', compact('imagens'));
+        return view('biblioteca', compact('imagens'));
     }
 }
