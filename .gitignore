@@ -1,48 +1,15 @@
-# ========================
-# Laravel ignores
-# ========================
-/site_web_laravel/node_modules
-/site_web_laravel/public/build
-/site_web_laravel/public/hot
-/site_web_laravel/public/storage
-/site_web_laravel/storage/*.key
-/site_web_laravel/vendor
-/site_web_laravel/.env
-/site_web_laravel/.env.backup
-/site_web_laravel/.env.production
-/site_web_laravel/.phpunit.result.cache
-/site_web_laravel/Homestead.json
-/site_web_laravel/Homestead.yaml
-/site_web_laravel/auth.json
-/site_web_laravel/npm-debug.log
-/site_web_laravel/yarn-error.log
-
-# ========================
-# Flutter ignores
-# ========================
-/app_mobile_flutter/.dart_tool/
-/app_mobile_flutter/.packages
-/app_mobile_flutter/build/
-/app_mobile_flutter/ios/Pods/
-/app_mobile_flutter/ios/.symlinks/
-/app_mobile_flutter/ios/Flutter/Flutter.framework
-/app_mobile_flutter/ios/Flutter/Flutter.podspec
-/app_mobile_flutter/ios/ServiceDefinitions.json
-/app_mobile_flutter/pubspec.lock
-/app_mobile_flutter/android/.gradle/
-/app_mobile_flutter/android/app/debug/
-/app_mobile_flutter/android/app/profile/
-/app_mobile_flutter/android/app/release/
-
-# ========================
-# IDE / Editor ignores
-# ========================
-/.fleet
-/.idea
-/.vscode
-
-# ========================
-# OS Files
-# ========================
-.DS_Store
-Thumbs.db
+/node_modules
+/public/build
+/public/hot
+/public/storage
+/storage/*.key
+/vendor
+.env
+.env.backup
+.env.production
+.phpunit.result.cache
+Homestead.json
+Homestead.yaml
+auth.json
+npm-debug.log
+yarn-error.log
