@@ -291,32 +291,14 @@
       </section>
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
       <!-- === ABA: Fichas === -->
       <section class="conteudo-aba aba ficha" data-tab="sheets">
         <div class="fichas-header">
           <h3>Fichas das Entidades</h3>
           <div class="filtro-fichas">
-            <button class="ativo">Em Uso</button>
-            <button>Usuário</button>
-            <button>Manual</button>
+            <button class="ativo ativo-emuso">Em Uso</button>
+            <button class="ativo-usuario">Usuário</button>
+            <button class="ativo-manual">Manual</button>
           </div>
         </div>
 
@@ -327,20 +309,26 @@
           <div class="grupo-fichas">
             <h4 class="separador">Em Uso</h4>
 
-            <!-- Aragorn -->
+            <!-- Dragão de Fogo -->
             <div class="ficha-card emuso">
-              <div class="ficha-info">
-                <img src="aragorn.png" alt="Aragorn">
-                <div class="info">
-                  <h4>Aragorn</h4>
-                  <p>Ranger • Nível 5</p>
-                </div>
-              </div>
-              <div class="ficha-actions">
-                <span class="tag emuso"><i class="fas fa-check"></i> Em Uso</span>
-                <button class="btn">Ver Completo</button>
-                <button class="edit"><i class="fas fa-pen"></i></button>
-              </div>
+              <img src="goblin.png" alt="Dragão de Fogo" class="avatar">
+              <span class="nome">Dragão de Fogo</span>
+              <span class="classe">Criatura</span>
+              <span class="nivel">18</span>
+              <i class="ri-eye-line vermais" title="Ver mais"></i>
+              <i class="ri-map-pin-add-line addmap" title="Adicionar ao mapa"></i>
+              <span class="origem manual"><i class="ri-book-2-line"></i></span>
+            </div>
+
+            <!-- Frost -->
+            <div class="ficha-card emuso">
+              <img src="goblin.png" alt="Frost" class="avatar">
+              <span class="nome">Frost</span>
+              <span class="classe">Mago</span>
+              <span class="nivel">15</span>
+              <i class="ri-eye-line vermais" title="Ver mais"></i>
+              <i class="ri-map-pin-add-line addmap" title="Adicionar ao mapa"></i>
+              <span class="origem usuario"><i class="ri-user-line"></i></span>
             </div>
           </div>
 
@@ -348,18 +336,87 @@
           <div class="grupo-fichas">
             <h4 class="separador">Usuário</h4>
 
-            <div class="ficha-card usuario">
-              <div class="ficha-info">
-                <img src="legolas.png" alt="Legolas">
-                <div class="info">
-                  <h4>Legolas</h4>
-                  <p>Archer • Nível 5</p>
+            <!-- Personagens -->
+            <div class="ficha-categoria">
+              <div class="categoria-header" data-toggle="personagens-usuario">
+                <span><i class="ri-user-3-line"></i> Personagens</span>
+                <i class="ri-arrow-down-s-line toggle-icon"></i>
+              </div>
+              <div class="categoria-conteudo" id="personagens-usuario">
+                <div class="ficha-card usuario">
+                  <img src="goblin.png" alt="Frost" class="avatar">
+                  <span class="nome">Frost Salazar</span>
+                  <span class="classe">Mago</span>
+                  <span class="nivel">15</span>
+                  <i class="ri-eye-line vermais"></i>
+                  <i class="ri-map-pin-add-line addmap"></i>
+                  <span class="origem usuario"><i class="ri-user-line"></i></span>
+                </div>
+                <div class="ficha-card usuario">
+                  <img src="goblin.png" alt="King" class="avatar">
+                  <span class="nome">King Dremmon</span>
+                  <span class="classe">Ranger</span>
+                  <span class="nivel">14</span>
+                  <i class="ri-eye-line vermais"></i>
+                  <i class="ri-map-pin-add-line addmap"></i>
+                  <span class="origem usuario"><i class="ri-user-line"></i></span>
                 </div>
               </div>
-              <div class="ficha-actions">
-                <span class="tag usuario"><i class="fas fa-user"></i> Usuário</span>
-                <button class="btn">Ver Completo</button>
-                <button class="edit"><i class="fas fa-pen"></i></button>
+            </div>
+
+            <!-- Criaturas -->
+            <div class="ficha-categoria">
+              <div class="categoria-header" data-toggle="criaturas-usuario">
+                <span><i class="ri-bug-line"></i> Criaturas</span>
+                <i class="ri-arrow-down-s-line toggle-icon"></i>
+              </div>
+              <div class="categoria-conteudo" id="criaturas-usuario">
+                <div class="ficha-card usuario">
+                  <img src="goblin.png" alt="Slime de Ouro" class="avatar">
+                  <span class="nome">Slime de Ouro</span>
+                  <span class="classe">Criatura</span>
+                  <span class="nivel">5</span>
+                  <i class="ri-eye-line vermais"></i>
+                  <i class="ri-map-pin-add-line addmap"></i>
+                  <span class="origem usuario"><i class="ri-user-line"></i></span>
+                </div>
+                <div class="ficha-card usuario">
+                  <img src="goblin.png" alt="Dragão de Gelo" class="avatar">
+                  <span class="nome">Dragão de Gelo</span>
+                  <span class="classe">Criatura</span>
+                  <span class="nivel">20</span>
+                  <i class="ri-eye-line vermais"></i>
+                  <i class="ri-map-pin-add-line addmap"></i>
+                  <span class="origem usuario"><i class="ri-user-line"></i></span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Equipamentos -->
+            <div class="ficha-categoria">
+              <div class="categoria-header" data-toggle="equipamentos-usuario">
+                <span><i class="ri-sword-line"></i> Equipamentos</span>
+                <i class="ri-arrow-down-s-line toggle-icon"></i>
+              </div>
+              <div class="categoria-conteudo" id="equipamentos-usuario">
+                <div class="ficha-card usuario">
+                  <img src="goblin.png" alt="Armadura de Vinhas" class="avatar">
+                  <span class="nome">Armadura de Vinhas</span>
+                  <span class="classe">Item</span>
+                  <span class="nivel">Raro</span>
+                  <i class="ri-eye-line vermais"></i>
+                  <i class="ri-map-pin-add-line addmap"></i>
+                  <span class="origem usuario"><i class="ri-user-line"></i></span>
+                </div>
+                <div class="ficha-card usuario">
+                  <img src="goblin.png" alt="Espada de Netherite" class="avatar">
+                  <span class="nome">Espada de Netherite</span>
+                  <span class="classe">Item</span>
+                  <span class="nivel">Épico</span>
+                  <i class="ri-eye-line vermais"></i>
+                  <i class="ri-map-pin-add-line addmap"></i>
+                  <span class="origem usuario"><i class="ri-user-line"></i></span>
+                </div>
               </div>
             </div>
           </div>
@@ -368,64 +425,102 @@
           <div class="grupo-fichas">
             <h4 class="separador">Manual</h4>
 
-            <!-- === NPC === -->
-            <h5 class="sub-separador">NPC</h5>
-            <div class="ficha-card manual">
-              <div class="ficha-info">
-                <img src="tales.png" alt="Tales">
-                <div class="info">
-                  <h4>Tales</h4>
-                  <p>Warrior • Nível 4</p>
-                </div>
+            <!-- NPCs -->
+            <div class="ficha-categoria">
+              <div class="categoria-header" data-toggle="npc-manual">
+                <span><i class="ri-user-star-line"></i> NPCs</span>
+                <i class="ri-arrow-down-s-line toggle-icon"></i>
               </div>
-              <div class="ficha-actions">
-                <span class="tag manual"><i class="fas fa-book"></i> Manual</span>
-                <button class="btn">Ver Completo</button>
-                <button class="edit"><i class="fas fa-pen"></i></button>
+              <div class="categoria-conteudo" id="npc-manual">
+                <div class="ficha-card manual">
+                  <img src="goblin.png" alt="Tales" class="avatar">
+                  <span class="nome">Tales</span>
+                  <span class="classe">Guerreiro</span>
+                  <span class="nivel">4</span>
+                  <i class="ri-eye-line vermais"></i>
+                  <i class="ri-map-pin-add-line addmap"></i>
+                  <span class="origem manual"><i class="ri-book-2-line"></i></span>
+                </div>
+                <div class="ficha-card manual">
+                  <img src="goblin.png" alt="Henrique" class="avatar">
+                  <span class="nome">Henrique</span>
+                  <span class="classe">Guerreiro</span>
+                  <span class="nivel">4</span>
+                  <i class="ri-eye-line vermais"></i>
+                  <i class="ri-map-pin-add-line addmap"></i>
+                  <span class="origem manual"><i class="ri-book-2-line"></i></span>
+                </div>
+                <div class="ficha-card manual">
+                  <img src="goblin.png" alt="Leonardo" class="avatar">
+                  <span class="nome">Leonardo</span>
+                  <span class="classe">Guerreiro</span>
+                  <span class="nivel">4</span>
+                  <i class="ri-eye-line vermais"></i>
+                  <i class="ri-map-pin-add-line addmap"></i>
+                  <span class="origem manual"><i class="ri-book-2-line"></i></span>
+                </div>
+                <div class="ficha-card manual">
+                  <img src="goblin.png" alt="Robson" class="avatar">
+                  <span class="nome">Robson</span>
+                  <span class="classe">Guerreiro</span>
+                  <span class="nivel">4</span>
+                  <i class="ri-eye-line vermais"></i>
+                  <i class="ri-map-pin-add-line addmap"></i>
+                  <span class="origem manual"><i class="ri-book-2-line"></i></span>
+                </div>
+                <div class="ficha-card manual">
+                  <img src="goblin.png" alt="Gustavo" class="avatar">
+                  <span class="nome">Gustavo</span>
+                  <span class="classe">Guerreiro</span>
+                  <span class="nivel">4</span>
+                  <i class="ri-eye-line vermais"></i>
+                  <i class="ri-map-pin-add-line addmap"></i>
+                  <span class="origem manual"><i class="ri-book-2-line"></i></span>
+                </div>
+
               </div>
             </div>
 
-            <!-- === Equipamento === -->
-            <h5 class="sub-separador">Equipamento</h5>
-            <div class="ficha-card manual">
-              <div class="ficha-info">
-                <img src="espada.png" alt="Espada de Madeira">
-                <div class="info">
-                  <h4>Espada de Madeira</h4>
-                  <p>Item • Comum</p>
-                </div>
+            <!-- Criaturas -->
+            <div class="ficha-categoria">
+              <div class="categoria-header" data-toggle="criaturas-manual">
+                <span><i class="ri-bug-line"></i> Criaturas</span>
+                <i class="ri-arrow-down-s-line toggle-icon"></i>
               </div>
-              <div class="ficha-actions">
-                <span class="tag manual"><i class="fas fa-book"></i> Manual</span>
-                <button class="btn">Ver Completo</button>
-                <button class="edit"><i class="fas fa-pen"></i></button>
+              <div class="categoria-conteudo" id="criaturas-manual">
+                <div class="ficha-card manual">
+                  <img src="goblin.png" alt="Dragão de Fogo" class="avatar">
+                  <span class="nome">Dragão de Fogo</span>
+                  <span class="classe">Criatura</span>
+                  <span class="nivel">18</span>
+                  <i class="ri-eye-line vermais"></i>
+                  <i class="ri-map-pin-add-line addmap"></i>
+                  <span class="origem manual"><i class="ri-book-2-line"></i></span>
+                </div>
               </div>
             </div>
 
-            <!-- === Criatura === -->
-            <h5 class="sub-separador">Criatura</h5>
-            <div class="ficha-card manual">
-              <div class="ficha-info">
-                <img src="goblin.png" alt="Goblin">
-                <div class="info">
-                  <h4>Goblin</h4>
-                  <p>Monster • ND 1/2</p>
-                </div>
+            <!-- Equipamentos -->
+            <div class="ficha-categoria">
+              <div class="categoria-header" data-toggle="equipamentos-manual">
+                <span><i class="ri-sword-line"></i> Equipamentos</span>
+                <i class="ri-arrow-down-s-line toggle-icon"></i>
               </div>
-              <div class="ficha-actions">
-                <span class="tag manual"><i class="fas fa-book"></i> Manual</span>
-                <button class="btn">Ver Completo</button>
-                <button class="edit"><i class="fas fa-pen"></i></button>
+              <div class="categoria-conteudo" id="equipamentos-manual">
+                <div class="ficha-card manual">
+                  <img src="goblin.png" alt="Espada de Madeira" class="avatar">
+                  <span class="nome">Espada de Madeira</span>
+                  <span class="classe">Item</span>
+                  <span class="nivel">Comum</span>
+                  <i class="ri-eye-line vermais"></i>
+                  <i class="ri-map-pin-add-line addmap"></i>
+                  <span class="origem manual"><i class="ri-book-2-line"></i></span>
+                </div>
               </div>
             </div>
           </div>
         </div>
       </section>
-
-
-
-
-
 
 
 
@@ -530,7 +625,7 @@
 <script>
   document.addEventListener('DOMContentLoaded', () => {
     // =============================
-    // === SISTEMA DE ABAS (já existente)
+    // === SISTEMA DE ABAS
     // =============================
     const botoes = document.querySelectorAll('.abas .aba');
     const telas = document.querySelectorAll('.conteudo-aba');
@@ -608,7 +703,7 @@
     ativarAba('chat');
 
     // =============================
-    // === NOVO: FILTRO DE FICHAS ===
+    // === FILTRO DE FICHAS
     // =============================
     const filtroBotoes = document.querySelectorAll('.filtro-fichas button');
     const grupos = document.querySelectorAll('.lista-fichas .grupo-fichas');
@@ -632,7 +727,9 @@
     filtroBotoes.forEach((btn) => {
       btn.addEventListener('click', () => {
         // Remove estados antigos
-        filtroBotoes.forEach((b) => b.classList.remove('ativo', 'ativo-usuario', 'ativo-manual', 'ativo-emuso'));
+        filtroBotoes.forEach((b) =>
+          b.classList.remove('ativo', 'ativo-usuario', 'ativo-manual', 'ativo-emuso')
+        );
 
         // Marca o botão atual
         let filtro = btn.textContent.trim();
@@ -650,10 +747,23 @@
 
     // Inicia mostrando "Em Uso"
     aplicarFiltro('Em Uso');
+
+    // =============================
+    // === DROPDOWN DE CATEGORIAS
+    // =============================
+    const categoriaHeaders = document.querySelectorAll('.categoria-header');
+
+    categoriaHeaders.forEach((header) => {
+      header.addEventListener('click', () => {
+        const targetId = header.dataset.toggle;
+        const conteudo = document.getElementById(targetId);
+
+        header.classList.toggle('ativo');
+        conteudo.classList.toggle('ativo');
+      });
+    });
   });
 </script>
-
-
 
 </body>
 </html>

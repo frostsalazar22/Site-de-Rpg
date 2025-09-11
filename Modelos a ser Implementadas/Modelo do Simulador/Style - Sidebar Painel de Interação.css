@@ -136,53 +136,58 @@
 
 
 
-
-
 /* =============================== */
 /* === ABA: Fichas === */
 /* =============================== */
 .aba.ficha { color: #f9fafb; font-family: "Segoe UI", sans-serif; }
-
 /* Cabeçalho */
 .aba.ficha .fichas-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; }
 .aba.ficha .fichas-header h3 { font-size: 1.2rem; font-weight: 600; }
 .aba.ficha .filtro-fichas { display: flex; gap: 0.5rem; }
 .aba.ficha .filtro-fichas button { background: #1f2937; color: #e5e7eb; border: none; padding: 0.4rem 0.8rem; border-radius: 0.4rem; cursor: pointer; transition: 0.3s; }
 .aba.ficha .filtro-fichas button:hover { background: #374151; }
-.aba.ficha .filtro-fichas .ativo { background: #2563eb; }
-
+.filtro-fichas .ativo { background: #2563eb !important; color: #fff; }
+/* Botões ativos específicos */
+.filtro-fichas .ativo-emuso { background: #16a34a !important; /* Verde */ color: #fff; }
+.filtro-fichas .ativo-usuario { background: #2563eb !important; /* Azul */ color: #fff; }
+.filtro-fichas .ativo-manual { background: #a855f7 !important; /* Roxo */ color: #fff; }
 /* Listagem */
 .aba.ficha .lista-fichas { display: flex; flex-direction: column; gap: 1.2rem; }
-
 /* Grupo */
-.aba.ficha .grupo-fichas { display: flex; flex-direction: column; gap: 0.8rem; }
-
+.aba.ficha .grupo-fichas { display: flex; flex-direction: column; gap: 0.6rem; }
 /* Separadores */
 .aba.ficha .separador { font-size: 1rem; font-weight: 700; color: #e5e7eb; border-bottom: 2px solid #374151; margin-bottom: 0.5rem; padding-bottom: 0.2rem; }
 .aba.ficha .sub-separador { font-size: 0.9rem; font-weight: 600; color: #9ca3af; margin: 0.6rem 0 0.3rem 0.4rem; }
-
-/* Cards */
-.aba.ficha .ficha-card { border-radius: 0.6rem; padding: 0.8rem; display: flex; align-items: center; justify-content: space-between; background: #374151; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35); }
+/* Cards Compactos */
+.aba.ficha .ficha-card { display: grid; grid-template-columns: 40px 1fr 1fr 50px 30px 30px; align-items: center; gap: 0.5rem; padding: 0.6rem 0.8rem; border-radius: 0.6rem; background: #374151; box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35); font-size: 0.85rem; transition: transform 0.2s ease; }
+.aba.ficha .ficha-card:hover { transform: scale(1.01); }
+/* Variações de Card */
 .aba.ficha .ficha-card.usuario { background: #1e3a8a; }
 .aba.ficha .ficha-card.manual { background: #4b1d1d; }
 .aba.ficha .ficha-card.emuso { background: #065f46; border: 2px solid #10b981; }
-.aba.ficha .ficha-info { display: flex; align-items: center; gap: 0.8rem; }
-.aba.ficha .ficha-card img { width: 50px; height: 50px; border-radius: 50%; object-fit: cover; }
-.aba.ficha .info h4 { font-size: 1rem; font-weight: 600; margin: 0; }
-.aba.ficha .info p { font-size: 0.85rem; opacity: 0.9; margin: 0; }
-
-/* Tags */
-.aba.ficha .tag { padding: 0.3rem 0.6rem; border-radius: 0.4rem; font-size: 0.8rem; font-weight: 500; display: inline-flex; align-items: center; gap: 0.3rem; margin-bottom: 0.4rem; }
-.aba.ficha .tag.usuario { background: #10b981; color: #fff; }
-.aba.ficha .tag.manual { background: #a855f7; color: #fff; }
-.aba.ficha .tag.emuso { background: #16a34a; color: #fff; font-weight: 600; }
-
-/* Ações */
-.aba.ficha .ficha-actions { display: flex; flex-direction: column; align-items: flex-end; gap: 0.4rem; }
-.aba.ficha .btn { background: #6b7280; border: none; padding: 0.4rem 0.8rem; border-radius: 0.4rem; color: #fff; font-size: 0.85rem; cursor: pointer; transition: 0.3s; }
-.aba.ficha .btn:hover { background: #9ca3af; }
-.aba.ficha .edit { background: #2563eb; border: none; padding: 0.4rem; border-radius: 0.4rem; color: #fff; font-size: 0.85rem; cursor: pointer; transition: 0.3s; }
-.aba.ficha .edit:hover { background: #1d4ed8; }
+/* Avatar */
+.aba.ficha .ficha-card img.avatar { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; }
+/* Texto */
+.aba.ficha .ficha-card .nome { font-weight: 600; color: #fff; }
+.aba.ficha .ficha-card .classe { font-size: 0.8rem; color: #9ca3af; }
+.aba.ficha .ficha-card .nivel { font-weight: bold; text-align: center; font-size: 0.9rem; }
+/* Ação: Ver mais */
+.aba.ficha .ficha-card .vermais { font-size: 1.1rem; cursor: pointer; color: #e5e7eb; transition: color 0.2s ease; }
+.aba.ficha .ficha-card .vermais:hover { color: #3b82f6; }
+/* Origem */
+.aba.ficha .ficha-card .origem { display: flex; justify-content: center; font-size: 1rem; }
+.aba.ficha .ficha-card .origem.usuario { color: #10b981; /* Verde */ }
+.aba.ficha .ficha-card .origem.manual { color: #a855f7; /* Roxo */ }
+.ficha-categoria { border: 1px solid #374151; border-radius: 0.5rem; overflow: hidden; background: #1f2937; }
+.categoria-header { display: flex; justify-content: space-between; align-items: center; padding: 0.6rem 0.8rem; font-size: 0.9rem; font-weight: 600; color: #e5e7eb; cursor: pointer; background: #2d3748; transition: background 0.2s ease; }
+.categoria-header:hover { background: #374151; }
+.categoria-header .toggle-icon { font-size: 1.2rem; transition: transform 0.2s ease; }
+.categoria-header.ativo .toggle-icon { transform: rotate(180deg); }
+.categoria-conteudo { display: none; flex-direction: column; gap: 0.5rem; padding: 0.6rem; }
+.categoria-conteudo.ativo { display: flex; }
+/* Ícone extra "Adicionar ao mapa" */
+.aba.ficha .ficha-card .addmap { font-size: 1.1rem; cursor: pointer; color: #10b981; transition: color 0.2s ease; }
+.aba.ficha .ficha-card .addmap:hover { color: #34d399; }
 
 
 
