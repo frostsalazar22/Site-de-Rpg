@@ -1,0 +1,21 @@
+/* ==================== RESET ==================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Poppins", sans-serif;
+}
+
+body {
+  background: #1e1e2f;
+  height: 100vh;
+  overflow: hidden;
+  color: #fff;
+}
+
+/* ==================== GRID PRINCIPAL ==================== */
+.rpg-container {
+  display: grid;
+  grid-template-columns: 300px 1fr 350px;
+  height: 100vh;
+}
