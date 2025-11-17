@@ -22,6 +22,10 @@
     <link rel="stylesheet" href="{{ asset('css/includes/iniciativa.css') }}">
     <link rel="stylesheet" href="{{ asset('css/includes/mapa.css') }}">
 
+    <!-- CSS Totens -->
+    <link rel="stylesheet" href="{{ asset('css/includes/totens.css') }}">
+
+
     <!-- CSS Componentes -->
     <link rel="stylesheet" href="{{ asset('css/componentes/abas.css') }}">
     <link rel="stylesheet" href="{{ asset('css/componentes/aba_chat.css') }}">
