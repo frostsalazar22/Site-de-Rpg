@@ -1,50 +1,43 @@
-// =====================================================
-// 🎯 TOTENS — Sistema de Movimentação
-// =====================================================
+function createTotem(x, y) {
+  const map = document.getElementById('map-area');
+  const totem = document.createElement('div');
+  totem.className = 'totem';
 
-// Permite arrastar e mover totens no mapa
-document.addEventListener("DOMContentLoaded", () => {
-    const totens = document.querySelectorAll(".totem");
-    let activeTotem = null;
-    let offsetX = 0;
-    let offsetY = 0;
+  const pos = snapToGrid(x, y);
+  totem.style.left = pos.x + 'px';
+  totem.style.top  = pos.y + 'px';
 
-    totens.forEach(totem => {
-        totem.style.position = "absolute";
+  enableDrag(totem);
+  map.appendChild(totem);
+}
 
-        // Quando o usuário pressiona o totem
-        totem.addEventListener("mousedown", e => {
-            activeTotem = totem;
-            offsetX = e.clientX - totem.getBoundingClientRect().left;
-            offsetY = e.clientY - totem.getBoundingClientRect().top;
-            totem.style.cursor = "grabbing";
-        });
-    });
+function enableDrag(el) {
+  let dragging = false;
 
-    // Movimenta o totem enquanto o mouse se move
-    document.addEventListener("mousemove", e => {
-        if (!activeTotem) return;
+  el.addEventListener('mousedown', e => {
+    dragging = true;
+    el.style.cursor = 'grabbing';
+  });
 
-        const mapArea = document.querySelector(".map-area");
-        const mapRect = mapArea.getBoundingClientRect();
+  document.addEventListener('mousemove', e => {
+    if (!dragging) return;
+    const rect = document.getElementById('map-area').getBoundingClientRect();
+    const pos = snapToGrid(e.clientX - rect.left, e.clientY - rect.top);
+    el.style.left = pos.x + 'px';
+    el.style.top  = pos.y + 'px';
+  });
 
-        // Calcula posição relativa ao mapa
-        let left = e.clientX - mapRect.left - offsetX;
-        let top = e.clientY - mapRect.top - offsetY;
+  document.addEventListener('mouseup', () => {
+    dragging = false;
+    el.style.cursor = 'grab';
+  });
+}
 
-        // Limita o movimento dentro da área do mapa
-        left = Math.max(0, Math.min(left, mapRect.width - activeTotem.offsetWidth));
-        top = Math.max(0, Math.min(top, mapRect.height - activeTotem.offsetHeight));
-
-        activeTotem.style.left = `${left}px`;
-        activeTotem.style.top = `${top}px`;
-    });
-
-    // Solta o totem quando o mouse é liberado
-    document.addEventListener("mouseup", () => {
-        if (activeTotem) {
-            activeTotem.style.cursor = "grab";
-            activeTotem = null;
-        }
-    });
+// Clique para criar totem
+document.addEventListener('DOMContentLoaded', () => {
+  const map = document.getElementById('map-area');
+  map.addEventListener('dblclick', e => {
+    const rect = map.getBoundingClientRect();
+    createTotem(e.clientX - rect.left, e.clientY - rect.top);
+  });
 });

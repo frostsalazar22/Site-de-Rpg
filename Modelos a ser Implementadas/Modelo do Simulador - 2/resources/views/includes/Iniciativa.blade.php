@@ -26,7 +26,7 @@
 
   <!-- Lista de personagens -->
   <div class="character-list">
-    <div class="character-card active">
+    <div class="character-card active">0
       <img src="https://i.pinimg.com/736x/08/b8/40/08b8405eb30f5bfb2da0f0d6b6650be3.jpg" alt="Thorin Forjaferro">
       <div class="info">
         <h3>Thorin Forjaferro</h3>
@@ -91,53 +91,8 @@
     <span class="status-dot"></span>
   </div>
 
-  {{-- Popup de informações --}}
-  <div class="player-info" id="playerInfo" role="dialog" aria-hidden="true" aria-labelledby="playerName">
-    <div class="info-header">
-      <img src="https://i.pinimg.com/736x/fc/46/bf/fc46bf9e6787067c3cfd08d0bbca831a.jpg" alt="João Silva">
-      <div>
-        <h3 id="playerName">João Silva</h3>
-        <p><span class="online-dot" aria-hidden="true"></span> Online • Jogador</p>
-      </div>
-
-      <button class="close-info" id="closeInfo" aria-label="Fechar">✖</button>
-    </div>
-
-    <div class="info-body">
-      <p><strong>Personagem:</strong> Aragorn - Guerreiro Nível 5</p>
-
-      <div class="stats-summary">
-        <div class="stat hp"><strong>HP</strong><span>85/100</span></div>
-        <div class="stat ca"><strong>CA</strong><span>18</span></div>
-        <div class="stat nivel"><strong>Nível</strong><span>5</span></div>
-      </div>
-
-      <div class="attributes">
-        <div><strong>STR</strong><span>16 (+3)</span></div>
-        <div><strong>DEX</strong><span>13 (+1)</span></div>
-        <div><strong>CON</strong><span>14 (+2)</span></div>
-        <div><strong>INT</strong><span>12 (+1)</span></div>
-        <div><strong>WIS</strong><span>15 (+2)</span></div>
-        <div><strong>CHA</strong><span>10 (0)</span></div>
-      </div>
-
-      <div class="info-actions">
-        {{-- Link para a rota 'ficha' (certifique-se que exista -> name("ficha")) --}}
-        <a href="{{ route('ficha') }}" class="perfil-btn" id="openFicha">👤 Ficha</a>
-
-        {{-- Logout seguro: só usa route('logout') se existir (evita exceção) --}}
-        @if(Route::has('logout'))
-        <form id="logoutForm" method="POST" action="{{ route('logout') }}" style="display:none;">
-          @csrf
-        </form>
-        <button class="sair-btn" id="logoutBtn">🚪 Sair</button>
-        @else
-        {{-- fallback: rota logout não definida --}}
-        <button class="sair-btn" id="logoutBtn">🚪 Sair</button>
-        @endif
-      </div>
-    </div>
-  </div>
+  {{-- Importar Card Avatar com Popup de informações --}}
+  @include('includes.CardAvatar')
 
   {{-- Script (coloque antes do </body> ou no fim do template) --}}
   <script>
@@ -211,17 +166,5 @@
       avatar.style.zIndex = 1100;
     })();
   </script>
-
-  {{-- CSS necessário resumido (garanta que seu CSS atual tenha algo parecido) --}}
-  <style>
-    .player-info {
-      display: none;
-      /* ou use opacity/visibility */
-    }
-
-    .player-info.active {
-      display: block;
-    }
-  </style>
 
 </aside>

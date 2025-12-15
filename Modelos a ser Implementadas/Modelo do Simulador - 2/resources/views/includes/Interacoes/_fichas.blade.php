@@ -8,9 +8,6 @@
     <!-- ========================= -->
     <div class="fichas-header">
         <h2><i class="fa-solid fa-user-shield"></i> Fichas de Personagem</h2>
-        <button class="btn-nova-ficha">
-            <i class="fa-solid fa-plus"></i> Nova Ficha
-        </button>
     </div>
 
     <!-- ========================= -->
@@ -29,97 +26,152 @@
     </div>
 
     <!-- ========================= -->
+    <!-- 📝 DESCRIÇÃO DA ABA ATIVA   -->
+    <!-- ========================= -->
+    <div class="fichas-description active" id="fichas-description">
+        <strong>Em Uso:</strong> Personagens atualmente sendo utilizados na campanha.
+    </div>
+
+    <!-- ========================= -->
+    <!-- 🔍 BARRA DE BUSCA          -->
+    <!-- ========================= -->
+    <div class="fichas-search-bar">
+        <input type="text" id="fichas-search" placeholder="Buscar por nome..." />
+        <button class="fichas-clear-search" id="fichas-clear" style="display: none;">✕ Limpar</button>
+    </div>
+
+    <!-- ========================= -->
     <!-- 🧾 LISTA DE FICHAS         -->
     <!-- ========================= -->
     <div class="lista-fichas">
 
-        <!-- Ficha 1 -->
-        <div class="card-ficha em-uso" data-type="em-uso">
-            <div class="ficha-avatar">
-                <img src="https://via.placeholder.com/50" alt="Thorin Forjaferro">
+        <!-- ===== GRUPO: JOGADORES ===== -->
+        <div class="fichas-group" id="fichas-group-jogadores" data-group="jogadores">
+            <div class="fichas-group-header">
+                👥 Jogadores
             </div>
 
-            <div class="ficha-info">
-                <div class="ficha-nome">Thorin Forjaferro</div>
-                <div class="ficha-desc">Guerreiro • Nível 5</div>
+            <!-- Ficha 1 -->
+            <div class="card-ficha em-uso" data-type="em-uso" data-group="jogadores" data-name="thorin forjaferro">
+                <div class="ficha-avatar">
+                    <img src="https://i.pinimg.com/736x/08/b8/40/08b8405eb30f5bfb2da0f0d6b6650be3.jpg" alt="Thorin Forjaferro">
+                </div>
+
+                <div class="ficha-info">
+                    <div class="ficha-nome">Thorin Forjaferro</div>
+                    <div class="ficha-desc">Guerreiro • Nível 5</div>
+                </div>
+
+                <div class="ficha-status-led"></div>
+
+                <div class="ficha-acoes">
+                    <button class="btn-ver">
+                        <i class="fa-solid fa-eye"></i> Ver
+                    </button>
+                    <button class="btn-edit">
+                        <i class="fa-solid fa-pen"></i>
+                    </button>
+                </div>
             </div>
 
-            <div class="ficha-status em-uso">
-                <i class="fa-solid fa-bolt"></i> Em Uso
+            <!-- Ficha 2 -->
+            <div class="card-ficha em-uso" data-type="em-uso" data-group="jogadores" data-name="lyralei luaverde">
+                <div class="ficha-avatar">
+                    <img src="https://i.pinimg.com/736x/08/b8/40/08b8405eb30f5bfb2da0f0d6b6650be3.jpg" alt="Lyralei Luaverde">
+                </div>
+
+                <div class="ficha-info">
+                    <div class="ficha-nome">Lyralei Luaverde</div>
+                    <div class="ficha-desc">Mago • Nível 4</div>
+                </div>
+
+                <div class="ficha-status-led"></div>
+
+                <div class="ficha-acoes">
+                    <button class="btn-ver"><i class="fa-solid fa-eye"></i> Ver</button>
+                    <button class="btn-edit"><i class="fa-solid fa-pen"></i></button>
+                </div>
             </div>
 
-            <div class="ficha-acoes">
-                <button class="btn-ver">
-                    <i class="fa-solid fa-eye"></i> Ver
-                </button>
-                <button class="btn-edit">
-                    <i class="fa-solid fa-pen"></i>
-                </button>
+            <!-- Ficha 3 -->
+            <div class="card-ficha em-uso" data-type="em-uso" data-group="jogadores" data-name="pip dedosligeiros">
+                <div class="ficha-avatar">
+                    <img src="https://i.pinimg.com/736x/08/b8/40/08b8405eb30f5bfb2da0f0d6b6650be3.jpg" alt="Pip Dedosligeiros">
+                </div>
+
+                <div class="ficha-info">
+                    <div class="ficha-nome">Pip Dedosligeiros</div>
+                    <div class="ficha-desc">Ladino • Nível 4</div>
+                </div>
+
+                <div class="ficha-status-led"></div>
+
+                <div class="ficha-acoes">
+                    <button class="btn-ver"><i class="fa-solid fa-eye"></i> Ver</button>
+                    <button class="btn-edit"><i class="fa-solid fa-pen"></i></button>
+                </div>
             </div>
         </div>
 
-        <!-- Ficha 2 -->
-        <div class="card-ficha em-uso" data-type="em-uso">
-            <div class="ficha-avatar">
-                <img src="https://via.placeholder.com/50" alt="Lyralei Luaverde">
-            </div>
-
-            <div class="ficha-info">
-                <div class="ficha-nome">Lyralei Luaverde</div>
-                <div class="ficha-desc">Mago • Nível 4</div>
-            </div>
-
-            <div class="ficha-status em-uso">
-                <i class="fa-solid fa-bolt"></i> Em Uso
-            </div>
-
-            <div class="ficha-acoes">
-                <button class="btn-ver"><i class="fa-solid fa-eye"></i> Ver</button>
-                <button class="btn-edit"><i class="fa-solid fa-pen"></i></button>
+        <!-- ===== GRUPO: NPCS ===== -->
+        <div class="fichas-group empty" id="fichas-group-npcs" data-group="npcs">
+            <div class="fichas-group-header">
+                🤖 NPCs
             </div>
         </div>
 
-        <!-- Ficha 3 -->
-        <div class="card-ficha em-uso" data-type="em-uso">
-            <div class="ficha-avatar">
-                <img src="https://via.placeholder.com/50" alt="Pip Dedosligeiros">
+        <!-- ===== GRUPO: MONSTROS ===== -->
+        <div class="fichas-group" id="fichas-group-monstros" data-group="monstros">
+            <div class="fichas-group-header">
+                👹 Monstros
             </div>
 
-            <div class="ficha-info">
-                <div class="ficha-nome">Pip Dedosligeiros</div>
-                <div class="ficha-desc">Ladino • Nível 4</div>
-            </div>
+            <!-- Ficha 4 -->
+            <div class="card-ficha manual" data-type="manual" data-group="monstros" data-name="orc guerreiro">
+                <div class="ficha-avatar">
+                    <img src="https://i.pinimg.com/736x/87/ce/84/87ce8483cfeecd9c5365fdb75c2ff816.jpg" alt="Orc Guerreiro">
+                </div>
 
-            <div class="ficha-status em-uso">
-                <i class="fa-solid fa-bolt"></i> Em Uso
-            </div>
+                <div class="ficha-info">
+                    <div class="ficha-nome">Orc Guerreiro</div>
+                    <div class="ficha-desc">Monstro • ND 1/2</div>
+                </div>
 
-            <div class="ficha-acoes">
-                <button class="btn-ver"><i class="fa-solid fa-eye"></i> Ver</button>
-                <button class="btn-edit"><i class="fa-solid fa-pen"></i></button>
+                <div class="ficha-status-led inactive"></div>
+
+                <div class="ficha-acoes">
+                    <button class="btn-ver"><i class="fa-solid fa-eye"></i> Ver</button>
+                    <button class="btn-edit"><i class="fa-solid fa-pen"></i></button>
+                </div>
             </div>
         </div>
 
-        <!-- Ficha 4 -->
-        <div class="card-ficha manual" data-type="manual">
-            <div class="ficha-avatar">
-                <img src="https://via.placeholder.com/50" alt="Orc Guerreiro">
+        <!-- ===== GRUPO: ALIADOS ===== -->
+        <div class="fichas-group" id="fichas-group-aliados" data-group="aliados">
+            <div class="fichas-group-header">
+                🗡️ Aliados
             </div>
 
-            <div class="ficha-info">
-                <div class="ficha-nome">Orc Guerreiro</div>
-                <div class="ficha-desc">Monstro • ND 1/2</div>
-            </div>
+            <!-- Ficha 5 -->
+            <div class="card-ficha usuario" data-type="usuario" data-group="aliados" data-name="sung jinwoo">
+                <div class="ficha-avatar">
+                    <img src="https://static.wikia.nocookie.net/solo-leveling/images/8/8b/Jinwoo4.jpg" alt="Sung Jinwoo">
+                </div>
 
-            <div class="ficha-status manual">
-                <i class="fa-solid fa-scroll"></i> Manual
-            </div>
+                <div class="ficha-info">
+                    <div class="ficha-nome">Sung Jinwoo</div>
+                    <div class="ficha-desc">Monarch of Shadows</div>
+                </div>
 
-            <div class="ficha-acoes">
-                <button class="btn-ver"><i class="fa-solid fa-eye"></i> Ver</button>
-                <button class="btn-edit"><i class="fa-solid fa-pen"></i></button>
+                <div class="ficha-status-led"></div>
+
+                <div class="ficha-acoes">
+                    <button class="btn-ver"><i class="fa-solid fa-eye"></i> Ver</button>
+                    <button class="btn-edit"><i class="fa-solid fa-pen"></i></button>
+                </div>
             </div>
         </div>
+
     </div>
 
     <!-- ========================= -->

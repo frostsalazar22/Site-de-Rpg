@@ -20,9 +20,10 @@ a {
 }
 
 .container {
-  max-width: 1400px;
+  max-width: 1200px;
+  width: 100%;
   margin: 0 auto;
-  padding: 2rem;
+  padding: 1.5rem 1rem;
 }
 
 h1, h2, h3, h4 {
@@ -45,11 +46,11 @@ h1, h2, h3, h4 {
 
 .hero-overlay {
   background-color: rgba(16, 24, 32, 0.9);
-  padding: 2rem 3rem;
+  padding: clamp(1rem, 2.5vw, 2rem) clamp(1.2rem, 3vw, 3rem);
   border-radius: 20px;
   box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
-  max-width: 700px;
-  width: 90%;
+  max-width: 900px;
+  width: min(90%, 75ch);
 }
 
 .hero-overlay h1 {
@@ -70,7 +71,7 @@ h1, h2, h3, h4 {
   justify-content: space-between;
   align-items: center;
   background-color: #1a242f;
-  padding: 1.2rem 3rem;
+  padding: clamp(0.8rem, 1.5vw, 1.2rem) clamp(1rem, 4vw, 3rem);
   font-family: 'Segoe UI', sans-serif;
   position: sticky;
   top: 0;
@@ -199,7 +200,7 @@ section p, section li {
   align-items: center;
   justify-content: space-between;
   gap: 2rem;
-  max-width: 1200px;
+  max-width: 1100px;
   margin: 0 auto;
   flex-wrap: wrap;
 }
@@ -379,12 +380,24 @@ footer {
   .container,
   .about-content,
   .export-container {
-    max-width: 1400px;
+    max-width: 1600px;
     margin: 0 auto;
   }
 
   section {
-    padding-left: 10%;
-    padding-right: 10%;
+    padding-left: clamp(2rem, 6vw, 8rem);
+    padding-right: clamp(2rem, 6vw, 8rem);
+  }
+}
+
+@media (min-width: 2000px) {
+  .container,
+  .about-content,
+  .export-container {
+    max-width: 1900px;
+  }
+
+  .hero-banner {
+    height: clamp(340px, 35vw, 700px);
   }
 }

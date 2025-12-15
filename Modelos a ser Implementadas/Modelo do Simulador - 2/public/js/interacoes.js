@@ -13,7 +13,7 @@ document.addEventListener('DOMContentLoaded', () => {
     function showTab(targetId) {
         panels.forEach(panel => {
             if (panel.id === targetId) {
-                panel.style.display = 'block';
+                panel.style.display = 'flex';
                 panel.classList.add('active', 'fade-in');
             } else {
                 panel.style.display = 'none';

@@ -5,6 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>@yield('title', 'Simulador de RPG')</title>
 
+    <!-- Evita FOUC: marca documento como carregando até o loader aplicar overrides -->
+    <style>html[data-loading="true"] body{visibility:hidden}</style>
+    <script>document.documentElement.setAttribute('data-loading','true');</script>
+
     <!-- Fontes -->
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
 
@@ -19,20 +23,6 @@
 
     <!-- CSS Principal -->
     <link rel="stylesheet" href="{{ asset('css/style.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/includes/iniciativa.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/includes/mapa.css') }}">
-
-    <!-- CSS Totens -->
-    <link rel="stylesheet" href="{{ asset('css/includes/totens.css') }}">
-
-
-    <!-- CSS Componentes -->
-    <link rel="stylesheet" href="{{ asset('css/componentes/abas.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/componentes/aba_chat.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/componentes/aba_config.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/componentes/aba_fichas.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/componentes/aba_mapas.css') }}">
-    <link rel="stylesheet" href="{{ asset('css/componentes/aba_musicas.css') }}">
 
 </head>
 <body class="@yield('body-class')">

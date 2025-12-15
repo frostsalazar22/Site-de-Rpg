@@ -1,0 +1,9 @@
+:root{
+  --ui-scale: 1.06;
+  --sidebar-w: 340px;
+  --right-w: 420px;
+  --avatar-size: 96px;
+  --totem-size: 170px;
+  --card-avatar: 48px;
+  --base-font-size: 18px;
+}
