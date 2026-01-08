@@ -28,6 +28,18 @@
 <body class="@yield('body-class')">
     @yield('content')
 
+    <script>
+        // Remove o marcador de loading para mostrar o conteúdo assim que o DOM carregar
+        document.addEventListener('DOMContentLoaded', function () {
+            document.documentElement.removeAttribute('data-loading');
+        });
+
+        // Fallback: garante remoção também quando todos os assets carregarem
+        window.addEventListener('load', function () {
+            document.documentElement.removeAttribute('data-loading');
+        });
+    </script>
+
     @stack('scripts')
 </body>
 </html>

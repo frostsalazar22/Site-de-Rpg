@@ -26,7 +26,7 @@
 
   <!-- Lista de personagens -->
   <div class="character-list">
-    <div class="character-card active">0
+    <div class="character-card active">
       <img src="https://i.pinimg.com/736x/08/b8/40/08b8405eb30f5bfb2da0f0d6b6650be3.jpg" alt="Thorin Forjaferro">
       <div class="info">
         <h3>Thorin Forjaferro</h3>
