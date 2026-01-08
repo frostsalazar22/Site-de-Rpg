@@ -17,6 +17,30 @@ body { background: #1e1e2f; height: 100vh; overflow: hidden; color: #fff; }
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 /* ================================================ */
 /* ============= PAINEL DE INICIATIVA ============= */
 /* ================================================ */
@@ -151,6 +175,26 @@ body { background: #1e1e2f; height: 100vh; overflow: hidden; color: #fff; }
 input:checked + .slider { background: linear-gradient(90deg, #facc15, #f59e0b); }
 
 input:checked + .slider:before { transform: translateX(24px); }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -444,13 +488,28 @@ body.light-theme .slider { background: linear-gradient(90deg, #9ca3af, #6b7280);
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 /* =============================================== */
 /* ============= MAPA CENTRAL ============= */
 /* =============================================== */
-/* =============================================== */
-/* RESET ESSENCIAL (EVITA BUG DE TAMANHO / DRAG) */
-/* =============================================== */
-
 *,
 *::before,
 *::after {
@@ -667,10 +726,6 @@ html, body {
 
 
 
-
-
-
-
 /* =============================================== */
 /* ============= PAINEL DE INTERAÇÃO ============= */
 /* =============================================== */
@@ -713,6 +768,31 @@ html, body {
 	display: flex;
 	flex-direction: column;
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -855,6 +935,20 @@ html, body {
 	flex-shrink: 0;
 }
 .icons button:hover{ color: #7dd3fc; }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -1079,6 +1173,24 @@ to{ opacity: 1;transform: translateY(0);}
 @media (max-width: 700px){ .card-ficha{ grid-template-columns: 48px 1fr;grid-template-rows: auto auto auto;gap: 8px;}
 .ficha-acoes{ grid-column: span 2;justify-content: flex-end;}
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
@@ -1316,13 +1428,31 @@ to{ opacity: 1;transform: translateY(0);}
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 /* =============================================== */
 /* ============= PAINEL DE INTERAÇÃO - ABA DE MAPAS ============= */
 /* =============================================== */
-
-
-
-/* =================== css da ABA DE MAPAS =================== */
 .mapas-container{ 
 	background: linear-gradient(180deg, #1e1e2a, #13131c);
 	color: #f3f4f6;
@@ -1543,11 +1673,31 @@ to{ opacity: 1;transform: translateY(0);} }
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 /* =============================================== */
 /* ============= PAINEL DE INTERAÇÃO - ABA DE CONFIG ============= */
 /* =============================================== */
-
-
 /* CONFIGURAÇÕES — Tema Escuro */
 .config-tab{ 
 	display: flex;
@@ -1613,6 +1763,21 @@ to{ opacity: 1;transform: translateY(0);} }
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 /* =============================================== */
 /* ============= RESPONSIVIDADE GLOBAL E ESCALA (DPR) ============= */
 /* =============================================== */
@@ -1644,10 +1809,33 @@ html{ font-size: var(--base-font-size); }
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 /* =============================================== */
 /* ============= PAINEL DE INTERAÇÃO - ABA DE CONFIGURAÇÕES ============= */
 /* =============================================== */
-
 /* Container principal */
 .config-container {
 	background: linear-gradient(180deg, #1e1e2a, #13131c);
@@ -2035,8 +2223,3 @@ html{ font-size: var(--base-font-size); }
 	margin-top: auto;
 	background: rgba(56, 189, 248, 0.05);
 }
-
-
-
-
-

@@ -2,54 +2,86 @@
 <!-- 💬 ABA DE CHAT — Frost RPG System                     -->
 <!-- ===================================================== -->
 <div class="tab-content chat-window" id="aba-chat">
-    
-    <!-- ========================= -->
-    <!-- 💬 LISTA DE MENSAGENS     -->
-    <!-- ========================= -->
+
     <div class="chat-messages" id="chatMessages">
 
-        {{-- Exemplo de mensagens estáticas iniciais --}}
-        <div class="message">
-            <div class="avatar" style="background:#3b82f6;">MC</div>
-            <div class="bubble player">
-                <div class="name">Marcus Chen</div>
-                <div class="text">Vou tentar hackear o sistema de segurança do prédio.</div>
-                <div class="time">14:23</div>
+        @php
+            use App\Http\Controllers\AbaChatController;
+            $chatController = new AbaChatController();
+            $messages = $chatController->carregar();
+        @endphp
+
+        @forelse ($messages as $msg)
+
+            {{-- TEXTO --}}
+            @if ($msg->type === 'text')
+                <div class="message">
+                    <div class="avatar" style="background:#3b82f6;">
+                        {{ strtoupper(substr($msg->author_name, 0, 2)) }}
+                    </div>
+
+                    <div class="bubble {{ $msg->role }}">
+                        <div class="name">{{ $msg->author_name }}</div>
+                        <div class="text">{{ $msg->content }}</div>
+                        <div class="time">{{ $msg->created_at->format('H:i') }}</div>
+                    </div>
+                </div>
+            @endif
+
+            {{-- DADOS --}}
+            @if ($msg->type === 'dice')
+                <div class="message dice-roll">
+                    <div class="bubble dice">
+                        <div class="name">🎲 Rolagem de Dados</div>
+                        <div class="text">{!! $msg->content !!}</div>
+                        <div class="time">{{ $msg->created_at->format('H:i') }}</div>
+                    </div>
+                </div>
+            @endif
+
+            {{-- FICHA --}}
+            @if ($msg->type === 'ficha')
+                <div class="message">
+                    <div class="avatar" style="background:#6366f1;">📄</div>
+
+                    <div class="bubble player">
+                        <div class="name">{{ $msg->author_name }}</div>
+                        <div class="text">
+                            <img src="{{ asset($msg->image_path) }}"
+                                 style="max-width:160px;border-radius:10px;">
+                        </div>
+                        <div class="time">{{ $msg->created_at->format('H:i') }}</div>
+                    </div>
+                </div>
+            @endif
+
+            {{-- IMAGEM --}}
+            @if ($msg->type === 'image')
+                <div class="message">
+                    <div class="avatar" style="background:#0ea5e9;">🖼️</div>
+
+                    <div class="bubble player">
+                        <div class="name">{{ $msg->author_name }}</div>
+                        <div class="text">
+                            <img src="{{ asset($msg->image_path) }}"
+                                 style="max-width:220px;border-radius:12px;">
+                        </div>
+                        <div class="time">{{ $msg->created_at->format('H:i') }}</div>
+                    </div>
+                </div>
+            @endif
+
+        @empty
+            <div class="message dice-roll">
+                <div class="bubble dice">
+                    <div class="text">Nenhuma mensagem ainda.</div>
+                </div>
             </div>
-        </div>
+        @endforelse
 
-        <div class="message">
-            <div class="avatar" style="background:#22c55e;">ZN</div>
-            <div class="bubble player">
-                <div class="name">Zara Nakamura</div>
-                <div class="text">Boa ideia! Eu vou ficar de vigia enquanto você trabalha.</div>
-                <div class="time">14:24</div>
-            </div>
-        </div>
+    </div>
 
-        <div class="message">
-            <div class="avatar" style="background:#6366f1;">GM</div>
-            <div class="bubble gm">
-                <div class="name">Game Master</div>
-                <div class="text">Faça um teste de Hacking (Inteligência + Tecnologia). Dificuldade 15.</div>
-                <div class="time">14:25</div>
-            </div>
-        </div>
-
-        <div class="message dice-roll">
-            <div class="bubble dice">
-                <div class="name">🎲 Rolagem de Dados</div>
-                <div class="text">Marcus Chen rolou 1d20+8: <strong>19 (Sucesso!)</strong></div>
-                <div class="time">14:26</div>
-            </div>
-        </div>
-
-    </div> <!-- /.chat-messages -->
-
-
-    <!-- ========================= -->
-    <!-- ⌨️ CAMPO DE ENTRADA FIXO  -->
-    <!-- ========================= -->
+    {{-- INPUT — NÃO ALTERADO --}}
     <div class="chat-input">
         <form id="chatForm" onsubmit="return false;">
             <div class="input-row">
@@ -62,6 +94,6 @@
                 <button type="button" title="Enviar Imagem">🖼️</button>
             </div>
         </form>
-    </div> <!-- /.chat-input -->
+    </div>
 
-</div> <!-- /.chat-window -->
+</div>
