@@ -2,24 +2,50 @@ export function initTokenCore(map) {
 
     let selected = null;
     let dragging = null;
+    const tokens = [];
+
+    // ===========================
+    // REGISTRAR TOKENS EXISTENTES
+    // ===========================
+    document.querySelectorAll('.token').forEach(token => {
+        tokens.push(token);
+    });
 
     function updatePosition(token, x, y) {
-        // ensure x/y are integers and fallback to 1 if invalid
         x = Number.isFinite(Number(x)) ? parseInt(x, 10) : 1;
         y = Number.isFinite(Number(y)) ? parseInt(y, 10) : 1;
+
         token.dataset.x = x;
         token.dataset.y = y;
+
         token.style.left = `calc((${x} - 0.5) * var(--cell-size))`;
         token.style.top  = `calc((${y} - 0.5) * var(--cell-size))`;
+
+        // ⏳ LOG AUTOMÁTICO
+        window.addTimelineEvent?.({
+            tipo: 'move',
+            texto: `${getTokenName(token)} moveu para (${x}, ${y})`
+        });
     }
 
+    function getTokenName(token) {
+        return token.dataset.name || 'Entidade';
+    }
+
+    function selectToken(token) {
+        if (selected) selected.classList.remove('selected');
+        selected = token;
+        token.classList.add('selected');
+    }
+
+    // ===========================
+    // CLICK
+    // ===========================
     map.mapEl.addEventListener('click', (e) => {
         const token = e.target.closest('.token');
 
         if (token) {
-            if (selected) selected.classList.remove('selected');
-            selected = token;
-            token.classList.add('selected');
+            selectToken(token);
             return;
         }
 
@@ -31,6 +57,9 @@ export function initTokenCore(map) {
         setTimeout(map.hideHighlight, 250);
     });
 
+    // ===========================
+    // DRAG
+    // ===========================
     map.mapEl.addEventListener('mousedown', (e) => {
         const token = e.target.closest('.token');
         if (!token || token.dataset.draggable !== '1') return;
@@ -38,6 +67,7 @@ export function initTokenCore(map) {
         e.preventDefault();
         dragging = token;
         token.classList.add('dragging');
+        selectToken(token);
 
         function move(ev) {
             const { x, y } = map.getCellFromEvent(ev);
@@ -60,6 +90,9 @@ export function initTokenCore(map) {
     return {
         get selected() {
             return selected;
+        },
+        get tokens() {
+            return tokens;
         }
     };
 }

@@ -701,6 +701,113 @@ html, body {
 
 
 
+/* =============================== */
+/* ⏳ TIMELINE - REGISTRO TEMPORAL */
+/* =============================== */
+/* Timeline Toggle */
+.timeline-toggle {
+    position: absolute; /* relativo ao map-area */
+    bottom: 10px;       /* afastamento do fundo do mapa */
+    right: 10px;        /* afastamento da direita do mapa */
+    z-index: 100;       /* acima de tokens e grid */
+
+    width: 48px;
+    height: 48px;
+
+    border-radius: 50%;
+    background: #1e293b;
+    color: #e5e7eb;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    cursor: pointer;
+    font-size: 22px;
+
+    box-shadow: 0 0 12px rgba(0,0,0,0.6);
+    transition: transform .2s ease, background .2s ease;
+}
+
+.timeline-toggle:hover {
+    transform: scale(1.08);
+    background: #334155;
+}
+
+/* Painel */
+.timeline-panel {
+    position: absolute;  /* relativo ao map-area */
+    bottom: 60px;        /* acima do toggle */
+    right: 10px;         /* alinhado ao toggle */
+    width: 360px;
+    max-height: 420px;
+
+    background: #0f172a;
+    border-radius: 14px;
+    box-shadow: 0 0 24px rgba(0,0,0,0.7);
+
+    display: none;
+    flex-direction: column;
+    overflow: hidden;
+    z-index: 101;        /* acima do toggle */
+}
+
+.timeline-panel.open {
+    display: flex;
+}
+
+
+/* Header */
+.timeline-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 10px 14px;
+    background: #020617;
+
+    font-weight: 600;
+    color: #e5e7eb;
+}
+
+.timeline-header button {
+    background: transparent;
+    border: none;
+    color: #94a3b8;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+/* Conteúdo */
+.timeline-content {
+    padding: 10px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+/* Evento */
+.timeline-event {
+    background: #020617;
+    border-left: 3px solid #38bdf8;
+    padding: 8px 10px;
+    border-radius: 8px;
+
+    font-size: 13px;
+    color: #e5e7eb;
+}
+
+.timeline-event .time {
+    font-size: 11px;
+    color: #94a3b8;
+    margin-bottom: 2px;
+}
+
+.timeline-event.attack { border-color: #ef4444; }
+.timeline-event.move   { border-color: #22c55e; }
+.timeline-event.magic  { border-color: #a855f7; }
+.timeline-event.miss   { border-color: #64748b; }
 
 
 

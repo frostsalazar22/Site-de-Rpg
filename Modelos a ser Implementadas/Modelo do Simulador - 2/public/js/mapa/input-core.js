@@ -4,25 +4,32 @@ export function initInputCore(tokenCore) {
         const token = tokenCore.selected;
         if (!token) return;
 
-        let x = parseInt(token.dataset.x, 10);
-        let y = parseInt(token.dataset.y, 10);
+        let x = parseInt(token.dataset.x, 10) || 1;
+        let y = parseInt(token.dataset.y, 10) || 1;
 
-        // Fallback to 1 when values are missing/invalid
-        if (!Number.isFinite(x)) x = 1;
-        if (!Number.isFinite(y)) y = 1;
+        let moved = false;
 
         switch (e.key) {
-            case 'ArrowUp':    y = Math.max(1, y - 1); break;
-            case 'ArrowDown':  y = y + 1; break;
-            case 'ArrowLeft':  x = Math.max(1, x - 1); break;
-            case 'ArrowRight': x = x + 1; break;
+            case 'ArrowUp':    y--; moved = true; break;
+            case 'ArrowDown':  y++; moved = true; break;
+            case 'ArrowLeft':  x--; moved = true; break;
+            case 'ArrowRight': x++; moved = true; break;
             default: return;
         }
 
+        if (!moved) return;
+
+        token.dataset.x = Math.max(1, x);
+        token.dataset.y = Math.max(1, y);
+
         token.style.left = `calc((${x} - 0.5) * var(--cell-size))`;
         token.style.top  = `calc((${y} - 0.5) * var(--cell-size))`;
-        token.dataset.x = x;
-        token.dataset.y = y;
+
+        // ⏳ LOG
+        window.addTimelineEvent?.({
+            tipo: 'move',
+            texto: `${token.dataset.name || 'Entidade'} se moveu via teclado`
+        });
 
         e.preventDefault();
     });
