@@ -22,4 +22,4 @@
         ⚙️ <span>Config</span>
     </button>
 </div>
-<link rel="stylesheet" href="/css/chat-card.css">
+<link rel="stylesheet" href="/css/components/chat-message-card.css">

@@ -1,78 +1,113 @@
 <aside class="initiative-panel">
 
-<!-- 🔙 Botão de Voltar -->
-<div class="initiative-header">
+  <!-- 🔙 Botão de Voltar -->
+  <div class="initiative-header">
     <button class="back-btn" title="Voltar">
-        <x-iconpark-back-o class="w-6 h-6 text-purple-400" />
+      <x-iconpark-back-o class="w-6 h-6 text-purple-400" />
     </button>
-</div>
-
+  </div>
 
   <h2>Ordem de Iniciativa</h2>
 
-  <!-- Painel de turno aprimorado -->
-  <div class="turn-info">
-    <span class="turn-label">Turno Atual</span>
-    <div class="turn-player">
-      <strong>Thorin Forjaferro</strong>
-      <div class="turn-controls">
-        <button class="turn-btn pause" title="Pausar Turno">⏸</button>
-        <span class="timer">00:20</span>
-        <button class="turn-btn next" title="Próximo Turno">⏭</button>
-      </div>
+  <!-- ================= TOP BAR ================= -->
+  <div class="panel-top">
+    <button class="btn-icon" aria-label="Voltar">←</button>
+
+    <div class="chronometer">
+      <button class="btn-icon" id="playPause">▶</button>
+      <span id="time">00:00</span>
     </div>
-    <span class="turn-remaining">Tempo Restante</span>
+
+    <button class="btn-icon" aria-label="Avançar">→</button>
   </div>
 
-  <!-- Lista de personagens -->
-  <div class="character-list">
-    <div class="character-card active">
-      <img src="https://i.pinimg.com/736x/08/b8/40/08b8405eb30f5bfb2da0f0d6b6650be3.jpg" alt="Thorin Forjaferro">
-      <div class="info">
-        <h3>Thorin Forjaferro</h3>
-        <div class="hp-bar"><span style="width:85%"></span></div>
-        <p>85 / 100</p>
-      </div>
-      <div class="initiative">18</div>
-    </div>
+  <!-- ================= ENTIDADE ATIVA ================= -->
+  <div class="active-entity" aria-label="Entidade ativa">
+    <div class="entity-card">
 
-    <div class="character-card">
-      <img src="https://i.pinimg.com/736x/08/b8/40/08b8405eb30f5bfb2da0f0d6b6650be3.jpg" alt="Lyralei Luaverde">
-      <div class="info">
-        <h3>Lyralei Luaverde</h3>
-        <div class="hp-bar"><span style="width:45%"></span></div>
-        <p>27 / 60</p>
+      <!-- IMAGEM PRINCIPAL -->
+      <div class="entity-image">
+        <img src="https://i.pinimg.com/736x/e0/e5/26/e0e5268c4ba0777cb81875e8325dca9c.jpg" alt="Frost">
       </div>
-      <div class="initiative">15</div>
-    </div>
 
-    <div class="character-card">
-      <img src="https://i.pinimg.com/736x/87/ce/84/87ce8483cfeecd9c5365fdb75c2ff816.jpg" alt="Orc Guerreiro">
-      <div class="info">
-        <h3>Orc Guerreiro</h3>
-        <div class="hp-bar"><span style="width:20%"></span></div>
-        <p>12 / 60</p>
-      </div>
-      <div class="initiative">12</div>
-    </div>
+      <!-- INFORMAÇÕES -->
+      <div class="entity-info">
 
-    <div class="character-card">
-      <img src="https://i.pinimg.com/736x/08/b8/40/08b8405eb30f5bfb2da0f0d6b6650be3.jpg" alt="Pip Dedosligeiros">
-      <div class="info">
-        <h3>Pip Dedosligeiros</h3>
-        <div class="hp-bar"><span style="width:70%"></span></div>
-        <p>46 / 50</p>
+        <!-- NOME -->
+        <div class="entity-name-box">
+          <span class="entity-name">Frost</span>
+        </div>
+
+        <!-- VIDA -->
+        <div class="bar-group">
+          <span class="bar-label">Vida</span>
+          <div class="bar life">
+            <div class="fill" style="width: 80%"></div>
+          </div>
+        </div>
+
+        <!-- ESTAMINA -->
+        <div class="bar-group">
+          <span class="bar-label">Estamina</span>
+          <div class="bar stamina">
+            <div class="fill" style="width: 55%"></div>
+          </div>
+        </div>
+
+        <!-- STATUS / EFEITOS -->
+        <div class="status-container">
+          <span class="status freeze" data-desc="O jogador está congelado. Não pode agir e sofre redução de velocidade por 2 turnos.">
+            ❄ Congelado
+          </span>
+
+          <span class="status buff" data-desc="A defesa do jogador está aumentada em 20% por 3 turnos.">
+            🛡 Defesa ↑
+          </span>
+        </div>
+
       </div>
-      <div class="initiative">10</div>
     </div>
   </div>
 
-  <!-- Ações rápidas -->
-  <div class="quick-actions">
-    <button class="btn danger" title="Atacar">⚔️</button>
-    <button class="btn defense" title="Defender">🛡️</button>
-    <button class="btn item" title="Usar Item">🧪</button>
-    <button class="btn magic" title="Magia">🔮</button>
+  <!-- ================= ORDEM DE INICIATIVA ================= -->
+  <div class="initiative" aria-label="Ordem de iniciativa">
+    <div class="initiative-track">
+
+      <div class="init-icon active" data-entity="frost" title="Frost">
+        <img src="https://i.pinimg.com/736x/e0/e5/26/e0e5268c4ba0777cb81875e8325dca9c.jpg" alt="Frost">
+      </div>
+
+      <div class="init-icon" data-entity="henrique" title="Henrique">
+        <img src="https://i.pinimg.com/736x/f3/87/73/f38773d79af3886e8322b9bf3c317a6d.jpg" alt="Henrique">
+      </div>
+
+      <div class="init-icon" data-entity="dragao" title="Dragão de Fogo">
+        <img src="https://i.pinimg.com/736x/35/ed/2f/35ed2f5b09fcf9696bad5a888011ff3c.jpg" alt="Dragão de Fogo">
+      </div>
+
+      <div class="init-icon" data-entity="orc" title="Orc de Guerra">
+        <img src="https://i.pinimg.com/736x/22/86/a1/2286a1c89eede57333538376274c96c0.jpg" alt="Orc de Guerra">
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ================= AÇÕES ================= -->
+  <div class="action-container">
+
+    <!-- CATEGORIAS -->
+    <div class="actions-vertical" aria-label="Categorias de ação">
+      <button class="category-btn" data-category="attack">Ataque 🔥</button>
+      <button class="category-btn" data-category="magic">Magia ✨</button>
+      <button class="category-btn" data-category="defense">Defesa 🛡</button>
+      <button class="category-btn" data-category="item">Item 🧪</button>
+    </div>
+
+    <!-- OPÇÕES -->
+    <div id="options-panel" class="options-list-panel" aria-label="Ações disponíveis">
+      <!-- JS injeta aqui -->
+    </div>
+
   </div>
 
   <!-- Alternador de Tema -->
@@ -168,3 +203,5 @@
   </script>
 
 </aside>
+{{-- Scripts --}}
+<script src="{{ asset('js/iniciativa.js') }}"></script>

@@ -26,8 +26,9 @@
 
 {{-- Scripts --}}
 <script src="{{ asset('js/interacoes.js') }}"></script>
-<script src="{{ asset('js/aba_chat.js') }}"></script>
-<script src="{{ asset('js/aba_fichas.js') }}"></script>
-<script src="{{ asset('js/aba_musicas.js') }}"></script>
-<script src="{{ asset('js/aba_mapas.js') }}"></script>
-<script src="{{ asset('js/aba_config.js') }}"></script>
+
+<script src="{{ asset('js/modules/aba_chat.js') }}"></script>
+<script src="{{ asset('js/modules/aba_fichas.js') }}"></script>
+<script src="{{ asset('js/modules/aba_musicas.js') }}"></script>
+<script src="{{ asset('js/modules/aba_mapas.js') }}"></script>
+<script src="{{ asset('js/modules/aba_config.js') }}"></script>
