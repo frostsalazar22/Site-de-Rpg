@@ -1,0 +1,204 @@
+/* ================= RESET & BASE ================= */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: Georgia, serif;
+}
+
+body {
+  background-color: #2b1d12;
+  display: flex;
+  justify-content: center;
+  padding: 20px;
+}
+
+/* ================= PAINEL ================= */
+.reference-panel {
+  width: 340px;
+  height: 90vh;
+  background: #f5f1e8;
+  border-radius: 14px;
+  display: flex;
+  flex-direction: column;
+  box-shadow:
+    0 0 0 8px #3b2415,
+    inset 0 0 0 1px #d2c5aa;
+  overflow: hidden;
+}
+
+/* ================= TOPO ================= */
+.panel-top {
+  background: linear-gradient(#6a4427, #4f331f);
+  color: #fff;
+  padding: 12px;
+  text-align: center;
+  font-size: 1.15em;
+  letter-spacing: 0.5px;
+  border-bottom: 2px solid #3b2415;
+}
+
+/* ================= CONTEÚDO ================= */
+.panel-content {
+  padding: 16px;
+  overflow-y: auto;
+  flex: 1;
+}
+
+/* ================= BUSCA ================= */
+.search-box input {
+  width: 100%;
+  padding: 9px 10px;
+  margin-bottom: 14px;
+  border-radius: 8px;
+  border: 1px solid #cbbfa6;
+  background: #fffdf7;
+  font-size: 0.9em;
+}
+
+.search-box input::placeholder {
+  color: #8b7d61;
+}
+
+/* ================= LISTA ================= */
+.creature-list {
+  list-style: none;
+}
+
+.creature-list li {
+  background: #efe7d5;
+  padding: 10px;
+  margin-bottom: 8px;
+  border-radius: 8px;
+  cursor: pointer;
+  border: 1px solid #d8ccb3;
+  transition: background 0.2s, transform 0.1s;
+}
+
+.creature-list li:hover {
+  background: #e1d6be;
+  transform: translateY(-1px);
+}
+
+.creature-list li.empty {
+  text-align: center;
+  font-size: 0.85em;
+  color: #6b5b3e;
+  cursor: default;
+}
+
+.creature-list .name {
+  font-weight: bold;
+  font-size: 0.95em;
+}
+
+.creature-list .desc {
+  font-size: 0.8em;
+  color: #5f543d;
+  margin-top: 2px;
+}
+
+/* ================= PERFIL ================= */
+.creature-profile {
+  background: #fffdf7;
+  border: 1px solid #cbbfa6;
+  padding: 14px;
+  border-radius: 10px;
+}
+
+/* ================= BOTÃO VOLTAR ================= */
+.back-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 0.85em;
+  color: #5b3a21;
+  margin-bottom: 10px;
+}
+
+/* ================= CABEÇALHO ================= */
+.creature-header h3 {
+  font-size: 1.15em;
+}
+
+.creature-type {
+  font-size: 0.8em;
+  color: #6b5b3e;
+  margin-bottom: 6px;
+}
+
+/* ================= IMAGEM ================= */
+.creature-image {
+  margin: 10px 0 12px;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid #cbbfa6;
+  background: #e9e2cf;
+}
+
+.creature-image img {
+  width: 100%;
+  height: 260px;
+  object-fit: cover;
+  display: block;
+}
+
+/* ================= STATS ================= */
+.creature-stats {
+  font-size: 0.85em;
+  margin-bottom: 12px;
+}
+
+.creature-stats div {
+  margin-bottom: 2px;
+}
+
+/* ================= ATRIBUTOS ================= */
+.creature-attributes h4,
+.creature-abilities h4,
+.creature-lore h4 {
+  margin: 10px 0 6px;
+  font-size: 0.95em;
+  border-bottom: 1px solid #d8ccb3;
+  padding-bottom: 2px;
+}
+
+.creature-attributes ul {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.creature-attributes li {
+  background: #efe7d5;
+  border: 1px solid #d8ccb3;
+  border-radius: 6px;
+  padding: 6px 4px;
+  text-align: center;
+  font-weight: bold;
+  font-size: 0.8em;
+}
+
+/* ================= HABILIDADES ================= */
+.creature-abilities ul {
+  list-style: none;
+  margin-top: 6px;
+}
+
+.creature-abilities li {
+  background: #efe7d5;
+  border: 1px solid #d8ccb3;
+  padding: 6px 8px;
+  margin-bottom: 4px;
+  border-radius: 6px;
+  font-size: 0.85em;
+}
+
+/* ================= LORE ================= */
+.creature-lore p {
+  margin-top: 6px;
+  font-size: 0.85em;
+  line-height: 1.4;
+  color: #3f3726;
+}

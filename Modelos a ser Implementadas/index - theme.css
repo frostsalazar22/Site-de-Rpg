@@ -1,0 +1,1392 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    background-color: #f0f0f0;
+    padding: 20px;
+}
+
+.container {
+    display: flex;
+    justify-content: center;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+/* ============================================
+   SIDEBAR GERAL
+   ============================================ */
+.sidebar {
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    padding: 20px;
+    overflow-y: auto;
+    max-height: 90vh;
+    width: 100%;
+    max-width: 400px;
+}
+
+.sidebar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    border-bottom: 2px solid #f0f0f0;
+    padding-bottom: 15px;
+}
+
+.sidebar-header h2 {
+    font-size: 18px;
+    font-weight: 600;
+    color: #333;
+}
+
+.close-btn {
+    background: none;
+    border: none;
+    font-size: 24px;
+    color: #999;
+    cursor: pointer;
+    padding: 0;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 4px;
+    transition: all 0.2s;
+}
+
+.close-btn:hover {
+    background-color: #f5f5f5;
+    color: #333;
+}
+
+/* ============================================
+   SECTIONS
+   ============================================ */
+.section {
+    margin-bottom: 25px;
+}
+
+.section-title {
+    font-size: 16px;
+    font-weight: 600;
+    color: #333;
+    margin-bottom: 15px;
+}
+
+.section-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #666;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* ============================================
+   CUSTOM THEMES
+   ============================================ */
+.theme-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px;
+    border-radius: 6px;
+    border: 2px solid transparent;
+    cursor: pointer;
+    transition: all 0.2s;
+    margin-bottom: 10px;
+}
+
+.theme-item:hover {
+    background-color: #f8f8f8;
+}
+
+.theme-item.active {
+    border-color: #4ade80;
+    background-color: #f0fdf4;
+}
+
+.theme-preview {
+    display: flex;
+    gap: 4px;
+    flex-shrink: 0;
+}
+
+.color-dot {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.theme-name {
+    font-size: 14px;
+    font-weight: 500;
+    color: #333;
+    flex: 1;
+}
+
+.btn-text {
+    background: none;
+    border: none;
+    color: #999;
+    font-size: 13px;
+    cursor: pointer;
+    padding: 5px 0;
+    transition: color 0.2s;
+    text-align: left;
+}
+
+.btn-text:hover {
+    color: #666;
+}
+
+/* ============================================
+   CUSTOM CONTENT - EXPANSÍVEL
+   ============================================ */
+.custom-content {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease;
+}
+
+.custom-content.show {
+    max-height: 2000px;
+}
+
+/* ============================================
+   TOGGLE GROUP (Light/Dark)
+   ============================================ */
+.toggle-group {
+    display: flex;
+    gap: 8px;
+    background-color: #f5f5f5;
+    padding: 4px;
+    border-radius: 6px;
+}
+
+.toggle-btn {
+    flex: 1;
+    padding: 8px 12px;
+    border: none;
+    border-radius: 4px;
+    background: none;
+    color: #666;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.toggle-btn.active {
+    background-color: #fff;
+    color: #333;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.toggle-btn:hover:not(.active) {
+    color: #333;
+}
+
+/* ============================================
+   COLOR GROUPS
+   ============================================ */
+.color-group {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 12px;
+    padding: 8px 0;
+}
+
+.color-group label {
+    font-size: 13px;
+    color: #666;
+    font-weight: 500;
+    flex: 1;
+}
+
+.color-input-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex: 1;
+    justify-content: flex-end;
+}
+
+.color-input {
+    width: 45px;
+    height: 35px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    cursor: pointer;
+    padding: 2px;
+}
+
+.color-input:hover {
+    border-color: #999;
+}
+
+.color-hex {
+    font-size: 12px;
+    color: #999;
+    min-width: 65px;
+    text-align: right;
+    font-family: 'Courier New', monospace;
+}
+
+/* ============================================
+   VARIABLE GROUPS
+   ============================================ */
+.variable-group {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 15px;
+    padding: 8px 0;
+}
+
+.variable-group label {
+    font-size: 13px;
+    color: #666;
+    font-weight: 500;
+    flex: 1;
+}
+
+.variable-input-group {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex: 1;
+    justify-content: flex-end;
+}
+
+.range-input {
+    width: 100px;
+    height: 6px;
+    border-radius: 3px;
+    background: linear-gradient(to right, #ddd 0%, #ddd 100%);
+    outline: none;
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+.range-input::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: #333;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.range-input::-webkit-slider-thumb:hover {
+    background: #0066cc;
+    box-shadow: 0 0 6px rgba(0, 102, 204, 0.5);
+}
+
+.range-input::-moz-range-thumb {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: #333;
+    cursor: pointer;
+    border: none;
+    transition: all 0.2s;
+}
+
+.range-input::-moz-range-thumb:hover {
+    background: #0066cc;
+    box-shadow: 0 0 6px rgba(0, 102, 204, 0.5);
+}
+
+.value-display {
+    font-size: 12px;
+    color: #999;
+    min-width: 40px;
+    text-align: right;
+    font-family: 'Courier New', monospace;
+}
+
+/* ============================================
+   FONT GROUPS
+   ============================================ */
+.font-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 15px;
+}
+
+.font-group label {
+    font-size: 13px;
+    color: #666;
+    font-weight: 500;
+}
+
+.font-input {
+    padding: 8px 10px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    font-size: 13px;
+    color: #333;
+    font-family: 'Courier New', monospace;
+}
+
+.font-input:focus {
+    outline: none;
+    border-color: #0066cc;
+    box-shadow: 0 0 0 3px rgba(0, 102, 204, 0.1);
+}
+
+.google-fonts,
+.cdn-fonts {
+    margin-bottom: 15px;
+}
+
+.link-with-icon {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    color: #0066cc;
+    text-decoration: none;
+    margin-bottom: 8px;
+    transition: color 0.2s;
+}
+
+.link-with-icon:hover {
+    color: #0052a3;
+}
+
+.icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background-color: #e3f2fd;
+    font-size: 11px;
+    color: #0066cc;
+}
+
+.font-code {
+    font-size: 11px;
+    color: #999;
+    background-color: #f5f5f5;
+    padding: 10px;
+    border-radius: 4px;
+    font-family: 'Courier New', monospace;
+    line-height: 1.4;
+    word-break: break-word;
+}
+
+/* ============================================
+   SIDEBAR FOOTER (BOTOES)
+   ============================================ */
+.sidebar-footer {
+    display: flex;
+    gap: 10px;
+    margin-top: 30px;
+    padding-top: 15px;
+    border-top: 2px solid #f0f0f0;
+}
+
+.btn-secondary,
+.btn-primary {
+    flex: 1;
+    padding: 10px 16px;
+    border: none;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-transform: lowercase;
+}
+
+.btn-secondary {
+    background-color: #f5f5f5;
+    color: #333;
+    border: 1px solid #ddd;
+}
+
+.btn-secondary:hover {
+    background-color: #efefef;
+    border-color: #999;
+}
+
+.btn-primary {
+    background-color: #0066cc;
+    color: #fff;
+}
+
+.btn-primary:hover {
+    background-color: #0052a3;
+    box-shadow: 0 2px 8px rgba(0, 102, 204, 0.3);
+}
+
+.btn-primary:active {
+    transform: scale(0.98);
+}
+
+/* ============================================
+   PRESET THEMES SECTION
+   ============================================ */
+.presets-section {
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 2px solid #f0f0f0;
+}
+
+.presets-section .section-title {
+    margin-bottom: 15px;
+}
+
+/* ============================================
+   PRESET THEMES (GRID)
+   ============================================ */
+.presets-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.preset-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.preset-preview {
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    border-radius: 6px;
+    border: 2px solid transparent;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+    padding: 8px;
+}
+
+.preset-item:hover .preset-preview {
+    border-color: #0066cc;
+    box-shadow: 0 2px 8px rgba(0, 102, 204, 0.15);
+}
+
+.preset-dots {
+    display: flex;
+    gap: 4px;
+}
+
+.preset-dots span {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.preset-name {
+    font-size: 12px;
+    color: #666;
+    text-transform: lowercase;
+    font-weight: 500;
+}
+
+/* ============================================
+   PRESET THEME COLORS
+   ============================================ */
+
+/* Light */
+.preset-preview.light {
+    background: linear-gradient(135deg, #f5f5f5 0%, #ffffff 100%);
+}
+
+.preset-preview.light span {
+    background-color: #0066cc;
+}
+
+.preset-preview.light span:nth-child(2) {
+    background-color: #ff1493;
+}
+
+.preset-preview.light span:nth-child(3) {
+    background-color: #ffaa00;
+}
+
+.preset-preview.light span:nth-child(4) {
+    background-color: #00ccff;
+}
+
+.preset-preview.light span:nth-child(5) {
+    background-color: #00ff00;
+}
+
+/* Dark */
+.preset-preview.dark {
+    background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+}
+
+.preset-preview.dark span {
+    background-color: #0099ff;
+}
+
+.preset-preview.dark span:nth-child(2) {
+    background-color: #ff1493;
+}
+
+.preset-preview.dark span:nth-child(3) {
+    background-color: #ffaa00;
+}
+
+.preset-preview.dark span:nth-child(4) {
+    background-color: #00ddff;
+}
+
+.preset-preview.dark span:nth-child(5) {
+    background-color: #00ff00;
+}
+
+/* Black */
+.preset-preview.black {
+    background: linear-gradient(135deg, #000000 0%, #1a1a1a 100%);
+}
+
+.preset-preview.black span {
+    background-color: #0099ff;
+}
+
+.preset-preview.black span:nth-child(2) {
+    background-color: #ff1493;
+}
+
+.preset-preview.black span:nth-child(3) {
+    background-color: #ffaa00;
+}
+
+.preset-preview.black span:nth-child(4) {
+    background-color: #00ddff;
+}
+
+.preset-preview.black span:nth-child(5) {
+    background-color: #ff00ff;
+}
+
+/* Sunset */
+.preset-preview.sunset {
+    background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+}
+
+.preset-preview.sunset span {
+    background-color: #ff6b6b;
+}
+
+.preset-preview.sunset span:nth-child(2) {
+    background-color: #ffa500;
+}
+
+.preset-preview.sunset span:nth-child(3) {
+    background-color: #ffed4e;
+}
+
+.preset-preview.sunset span:nth-child(4) {
+    background-color: #ff1744;
+}
+
+.preset-preview.sunset span:nth-child(5) {
+    background-color: #f50057;
+}
+
+/* Whiteboard */
+.preset-preview.whiteboard {
+    background: linear-gradient(135deg, #ffffff 0%, #f8f8f8 100%);
+}
+
+.preset-preview.whiteboard span {
+    background-color: #0066cc;
+}
+
+.preset-preview.whiteboard span:nth-child(2) {
+    background-color: #00aa00;
+}
+
+.preset-preview.whiteboard span:nth-child(3) {
+    background-color: #ffaa00;
+}
+
+.preset-preview.whiteboard span:nth-child(4) {
+    background-color: #ff0000;
+}
+
+.preset-preview.whiteboard span:nth-child(5) {
+    background-color: #000000;
+}
+
+/* Blackboard */
+.preset-preview.blackboard {
+    background: linear-gradient(135deg, #1a1a1a 0%, #0d0d0d 100%);
+}
+
+.preset-preview.blackboard span {
+    background-color: #00ff00;
+}
+
+.preset-preview.blackboard span:nth-child(2) {
+    background-color: #00ff00;
+}
+
+.preset-preview.blackboard span:nth-child(3) {
+    background-color: #ffff00;
+}
+
+.preset-preview.blackboard span:nth-child(4) {
+    background-color: #ff0000;
+}
+
+.preset-preview.blackboard span:nth-child(5) {
+    background-color: #ff00ff;
+}
+
+/* Retro */
+.preset-preview.retro {
+    background: linear-gradient(135deg, #fdbf5c 0%, #f5a962 100%);
+}
+
+.preset-preview.retro span {
+    background-color: #ff0000;
+}
+
+.preset-preview.retro span:nth-child(2) {
+    background-color: #ff9900;
+}
+
+.preset-preview.retro span:nth-child(3) {
+    background-color: #ffff00;
+}
+
+.preset-preview.retro span:nth-child(4) {
+    background-color: #0066cc;
+}
+
+.preset-preview.retro span:nth-child(5) {
+    background-color: #ff0000;
+}
+
+/* Synthwave */
+.preset-preview.synthwave {
+    background: linear-gradient(135deg, #240438 0%, #3d0e61 100%);
+}
+
+.preset-preview.synthwave span {
+    background-color: #0099ff;
+}
+
+.preset-preview.synthwave span:nth-child(2) {
+    background-color: #ff006e;
+}
+
+.preset-preview.synthwave span:nth-child(3) {
+    background-color: #ffbe0b;
+}
+
+.preset-preview.synthwave span:nth-child(4) {
+    background-color: #8338ec;
+}
+
+.preset-preview.synthwave span:nth-child(5) {
+    background-color: #ff006e;
+}
+
+/* Valentine */
+.preset-preview.valentine {
+    background: linear-gradient(135deg, #ffc0d9 0%, #ff69b4 100%);
+}
+
+.preset-preview.valentine span {
+    background-color: #ff1493;
+}
+
+.preset-preview.valentine span:nth-child(2) {
+    background-color: #ff69b4;
+}
+
+.preset-preview.valentine span:nth-child(3) {
+    background-color: #ff1493;
+}
+
+.preset-preview.valentine span:nth-child(4) {
+    background-color: #ffb6c1;
+}
+
+.preset-preview.valentine span:nth-child(5) {
+    background-color: #ff69b4;
+}
+
+/* Autumn */
+.preset-preview.autumn {
+    background: linear-gradient(135deg, #f5e5c8 0%, #ead1dc 100%);
+}
+
+.preset-preview.autumn span {
+    background-color: #e74c3c;
+}
+
+.preset-preview.autumn span:nth-child(2) {
+    background-color: #e67e22;
+}
+
+.preset-preview.autumn span:nth-child(3) {
+    background-color: #f39c12;
+}
+
+.preset-preview.autumn span:nth-child(4) {
+    background-color: #c0392b;
+}
+
+.preset-preview.autumn span:nth-child(5) {
+    background-color: #d35400;
+}
+
+/* Business */
+.preset-preview.business {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+}
+
+.preset-preview.business span {
+    background-color: #0f3460;
+}
+
+.preset-preview.business span:nth-child(2) {
+    background-color: #533483;
+}
+
+.preset-preview.business span:nth-child(3) {
+    background-color: #e94560;
+}
+
+.preset-preview.business span:nth-child(4) {
+    background-color: #9cf67a;
+}
+
+.preset-preview.business span:nth-child(5) {
+    background-color: #f4e5d3;
+}
+
+/* Acid */
+.preset-preview.acid {
+    background: linear-gradient(135deg, #ffff00 0%, #00ff00 100%);
+}
+
+.preset-preview.acid span {
+    background-color: #ff00ff;
+}
+
+.preset-preview.acid span:nth-child(2) {
+    background-color: #00ffff;
+}
+
+.preset-preview.acid span:nth-child(3) {
+    background-color: #ffff00;
+}
+
+.preset-preview.acid span:nth-child(4) {
+    background-color: #00ff00;
+}
+
+.preset-preview.acid span:nth-child(5) {
+    background-color: #ff0000;
+}
+
+/* Lemonade */
+.preset-preview.lemonade {
+    background: linear-gradient(135deg, #fff68f 0%, #c6e48b 100%);
+}
+
+.preset-preview.lemonade span {
+    background-color: #ffdd00;
+}
+
+.preset-preview.lemonade span:nth-child(2) {
+    background-color: #00d4ff;
+}
+
+.preset-preview.lemonade span:nth-child(3) {
+    background-color: #00ff00;
+}
+
+.preset-preview.lemonade span:nth-child(4) {
+    background-color: #000000;
+}
+
+.preset-preview.lemonade span:nth-child(5) {
+    background-color: #ffaa00;
+}
+
+/* CMYK */
+.preset-preview.cmyk {
+    background: linear-gradient(135deg, #0066cc 0%, #ff0000 50%, #ffff00 100%);
+}
+
+.preset-preview.cmyk span {
+    background-color: #0066cc;
+}
+
+.preset-preview.cmyk span:nth-child(2) {
+    background-color: #ff0000;
+}
+
+.preset-preview.cmyk span:nth-child(3) {
+    background-color: #ffff00;
+}
+
+.preset-preview.cmyk span:nth-child(4) {
+    background-color: #000000;
+}
+
+.preset-preview.cmyk span:nth-child(5) {
+    background-color: #ff0000;
+}
+
+/* Corporate */
+.preset-preview.corporate {
+    background: linear-gradient(135deg, #134e5e 0%, #071e2f 100%);
+}
+
+.preset-preview.corporate span {
+    background-color: #00a8e8;
+}
+
+.preset-preview.corporate span:nth-child(2) {
+    background-color: #00c9ff;
+}
+
+.preset-preview.corporate span:nth-child(3) {
+    background-color: #92fe9d;
+}
+
+.preset-preview.corporate span:nth-child(4) {
+    background-color: #002d47;
+}
+
+.preset-preview.corporate span:nth-child(5) {
+    background-color: #00d4ff;
+}
+
+/* Cupcake */
+.preset-preview.cupcake {
+    background: linear-gradient(135deg, #fce7f3 0%, #fbcfe8 100%);
+}
+
+.preset-preview.cupcake span {
+    background-color: #ec4899;
+}
+
+.preset-preview.cupcake span:nth-child(2) {
+    background-color: #f97316;
+}
+
+.preset-preview.cupcake span:nth-child(3) {
+    background-color: #eab308;
+}
+
+.preset-preview.cupcake span:nth-child(4) {
+    background-color: #06b6d4;
+}
+
+.preset-preview.cupcake span:nth-child(5) {
+    background-color: #ec4899;
+}
+
+/* Night */
+.preset-preview.night {
+    background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+}
+
+.preset-preview.night span {
+    background-color: #3b82f6;
+}
+
+.preset-preview.night span:nth-child(2) {
+    background-color: #ec4899;
+}
+
+.preset-preview.night span:nth-child(3) {
+    background-color: #f59e0b;
+}
+
+.preset-preview.night span:nth-child(4) {
+    background-color: #10b981;
+}
+
+.preset-preview.night span:nth-child(5) {
+    background-color: #3b82f6;
+}
+
+/* Dracula */
+.preset-preview.dracula {
+    background: linear-gradient(135deg, #282a36 0%, #21222c 100%);
+}
+
+.preset-preview.dracula span {
+    background-color: #ff79c6;
+}
+
+.preset-preview.dracula span:nth-child(2) {
+    background-color: #bd93f9;
+}
+
+.preset-preview.dracula span:nth-child(3) {
+    background-color: #50fa7b;
+}
+
+.preset-preview.dracula span:nth-child(4) {
+    background-color: #f1fa8c;
+}
+
+.preset-preview.dracula span:nth-child(5) {
+    background-color: #8be9fd;
+}
+
+/* Emerald */
+.preset-preview.emerald {
+    background: linear-gradient(135deg, #0b3d2c 0%, #0a4d31 100%);
+}
+
+.preset-preview.emerald span {
+    background-color: #10b981;
+}
+
+.preset-preview.emerald span:nth-child(2) {
+    background-color: #34d399;
+}
+
+.preset-preview.emerald span:nth-child(3) {
+    background-color: #6ee7b7;
+}
+
+.preset-preview.emerald span:nth-child(4) {
+    background-color: #059669;
+}
+
+.preset-preview.emerald span:nth-child(5) {
+    background-color: #10b981;
+}
+
+/* Fantasy */
+.preset-preview.fantasy {
+    background: linear-gradient(135deg, #1c1034 0%, #3b2c5f 100%);
+}
+
+.preset-preview.fantasy span {
+    background-color: #b19cd9;
+}
+
+.preset-preview.fantasy span:nth-child(2) {
+    background-color: #d5b3e5;
+}
+
+.preset-preview.fantasy span:nth-child(3) {
+    background-color: #6366f1;
+}
+
+.preset-preview.fantasy span:nth-child(4) {
+    background-color: #c084fc;
+}
+
+.preset-preview.fantasy span:nth-child(5) {
+    background-color: #b19cd9;
+}
+
+/* Forest */
+.preset-preview.forest {
+    background: linear-gradient(135deg, #0f3322 0%, #1a4d2e 100%);
+}
+
+.preset-preview.forest span {
+    background-color: #4ade80;
+}
+
+.preset-preview.forest span:nth-child(2) {
+    background-color: #22c55e;
+}
+
+.preset-preview.forest span:nth-child(3) {
+    background-color: #84cc16;
+}
+
+.preset-preview.forest span:nth-child(4) {
+    background-color: #16a34a;
+}
+
+.preset-preview.forest span:nth-child(5) {
+    background-color: #15803d;
+}
+
+/* Garden */
+.preset-preview.garden {
+    background: linear-gradient(135deg, #f1e5d1 0%, #e0d5c8 100%);
+}
+
+.preset-preview.garden span {
+    background-color: #ec4899;
+}
+
+.preset-preview.garden span:nth-child(2) {
+    background-color: #f43f5e;
+}
+
+.preset-preview.garden span:nth-child(3) {
+    background-color: #fbbf24;
+}
+
+.preset-preview.garden span:nth-child(4) {
+    background-color: #06b6d4;
+}
+
+.preset-preview.garden span:nth-child(5) {
+    background-color: #10b981;
+}
+
+/* Halloween */
+.preset-preview.halloween {
+    background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+}
+
+.preset-preview.halloween span {
+    background-color: #ff6b00;
+}
+
+.preset-preview.halloween span:nth-child(2) {
+    background-color: #ff8c00;
+}
+
+.preset-preview.halloween span:nth-child(3) {
+    background-color: #000000;
+}
+
+.preset-preview.halloween span:nth-child(4) {
+    background-color: #ff4500;
+}
+
+.preset-preview.halloween span:nth-child(5) {
+    background-color: #8b0000;
+}
+
+/* Loft */
+.preset-preview.loft {
+    background: linear-gradient(135deg, #ffffff 0%, #f5f5f5 100%);
+}
+
+.preset-preview.loft span {
+    background-color: #000000;
+}
+
+.preset-preview.loft span:nth-child(2) {
+    background-color: #1a1a1a;
+}
+
+.preset-preview.loft span:nth-child(3) {
+    background-color: #404040;
+}
+
+.preset-preview.loft span:nth-child(4) {
+    background-color: #606060;
+}
+
+.preset-preview.loft span:nth-child(5) {
+    background-color: #808080;
+}
+
+/* Luxury */
+.preset-preview.luxury {
+    background: linear-gradient(135deg, #0d0221 0%, #16213e 100%);
+}
+
+.preset-preview.luxury span {
+    background-color: #ffd700;
+}
+
+.preset-preview.luxury span:nth-child(2) {
+    background-color: #ffed4e;
+}
+
+.preset-preview.luxury span:nth-child(3) {
+    background-color: #c084fc;
+}
+
+.preset-preview.luxury span:nth-child(4) {
+    background-color: #000000;
+}
+
+.preset-preview.luxury span:nth-child(5) {
+    background-color: #ffd700;
+}
+
+/* Pastel */
+.preset-preview.pastel {
+    background: linear-gradient(135deg, #fce7f3 0%, #dbeafe 100%);
+}
+
+.preset-preview.pastel span {
+    background-color: #f472b6;
+}
+
+.preset-preview.pastel span:nth-child(2) {
+    background-color: #60a5fa;
+}
+
+.preset-preview.pastel span:nth-child(3) {
+    background-color: #fbbf24;
+}
+
+.preset-preview.pastel span:nth-child(4) {
+    background-color: #34d399;
+}
+
+.preset-preview.pastel span:nth-child(5) {
+    background-color: #f87171;
+}
+
+/* Coffee */
+.preset-preview.coffee {
+    background: linear-gradient(135deg, #3e2723 0%, #1d0e0a 100%);
+}
+
+.preset-preview.coffee span {
+    background-color: #795548;
+}
+
+.preset-preview.coffee span:nth-child(2) {
+    background-color: #a1887f;
+}
+
+.preset-preview.coffee span:nth-child(3) {
+    background-color: #d7ccc8;
+}
+
+.preset-preview.coffee span:nth-child(4) {
+    background-color: #5d4037;
+}
+
+.preset-preview.coffee span:nth-child(5) {
+    background-color: #bcaaa4;
+}
+
+/* Winter */
+.preset-preview.winter {
+    background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+}
+
+.preset-preview.winter span {
+    background-color: #0284c7;
+}
+
+.preset-preview.winter span:nth-child(2) {
+    background-color: #0ea5e9;
+}
+
+.preset-preview.winter span:nth-child(3) {
+    background-color: #06b6d4;
+}
+
+.preset-preview.winter span:nth-child(4) {
+    background-color: #ffffff;
+}
+
+.preset-preview.winter span:nth-child(5) {
+    background-color: #e0f2fe;
+}
+
+/* Dim */
+.preset-preview.dim {
+    background: linear-gradient(135deg, #1f2937 0%, #111827 100%);
+}
+
+.preset-preview.dim span {
+    background-color: #6b7280;
+}
+
+.preset-preview.dim span:nth-child(2) {
+    background-color: #9ca3af;
+}
+
+.preset-preview.dim span:nth-child(3) {
+    background-color: #d1d5db;
+}
+
+.preset-preview.dim span:nth-child(4) {
+    background-color: #4b5563;
+}
+
+.preset-preview.dim span:nth-child(5) {
+    background-color: #374151;
+}
+
+/* Nord */
+.preset-preview.nord {
+    background: linear-gradient(135deg, #2e3440 0%, #3b4252 100%);
+}
+
+.preset-preview.nord span {
+    background-color: #88c0d0;
+}
+
+.preset-preview.nord span:nth-child(2) {
+    background-color: #81a1c1;
+}
+
+.preset-preview.nord span:nth-child(3) {
+    background-color: #5e81ac;
+}
+
+.preset-preview.nord span:nth-child(4) {
+    background-color: #a3be8c;
+}
+
+.preset-preview.nord span:nth-child(5) {
+    background-color: #b48ead;
+}
+
+/* Bumblebee */
+.preset-preview.bumblebee {
+    background: linear-gradient(135deg, #fef7e0 0%, #fffbf0 100%);
+}
+
+.preset-preview.bumblebee span {
+    background-color: #f9ca24;
+}
+
+.preset-preview.bumblebee span:nth-child(2) {
+    background-color: #6c63ff;
+}
+
+.preset-preview.bumblebee span:nth-child(3) {
+    background-color: #ff6348;
+}
+
+.preset-preview.bumblebee span:nth-child(4) {
+    background-color: #2f3542;
+}
+
+.preset-preview.bumblebee span:nth-child(5) {
+    background-color: #a4b0bd;
+}
+
+/* Aqua */
+.preset-preview.aqua {
+    background: linear-gradient(135deg, #0d47a1 0%, #1a237e 100%);
+}
+
+.preset-preview.aqua span {
+    background-color: #00bcd4;
+}
+
+.preset-preview.aqua span:nth-child(2) {
+    background-color: #0288d1;
+}
+
+.preset-preview.aqua span:nth-child(3) {
+    background-color: #00897b;
+}
+
+.preset-preview.aqua span:nth-child(4) {
+    background-color: #0097a7;
+}
+
+.preset-preview.aqua span:nth-child(5) {
+    background-color: #00acc1;
+}
+
+/* Cyberpunk */
+.preset-preview.cyberpunk {
+    background: linear-gradient(135deg, #ffff00 0%, #00ff00 50%, #ff00ff 100%);
+}
+
+.preset-preview.cyberpunk span {
+    background-color: #ffff00;
+}
+
+.preset-preview.cyberpunk span:nth-child(2) {
+    background-color: #00ff00;
+}
+
+.preset-preview.cyberpunk span:nth-child(3) {
+    background-color: #ff00ff;
+}
+
+.preset-preview.cyberpunk span:nth-child(4) {
+    background-color: #00ffff;
+}
+
+.preset-preview.cyberpunk span:nth-child(5) {
+    background-color: #ffff00;
+}
+
+/* ============================================
+   SCROLLBAR CUSTOMIZAÇÃO
+   ============================================ */
+.sidebar::-webkit-scrollbar {
+    width: 8px;
+}
+
+.sidebar::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.sidebar::-webkit-scrollbar-thumb {
+    background: #ddd;
+    border-radius: 4px;
+}
+
+.sidebar::-webkit-scrollbar-thumb:hover {
+    background: #999;
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+@media (max-width: 1200px) {
+    .container {
+        flex-direction: column;
+    }
+
+    .sidebar-left,
+    .sidebar-right {
+        flex: 0 0 auto;
+        max-width: 100%;
+    }
+
+    .presets-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .presets-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .sidebar {
+        padding: 15px;
+        border-radius: 6px;
+    }
+
+    .sidebar-header h2 {
+        font-size: 16px;
+    }
+}
