@@ -6,58 +6,81 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    public function up()
+    public function up(): void
     {
         Schema::create('cenarios', function (Blueprint $table) {
             $table->id();
 
-            // Identificação
-            $table->string('nome'); // Ex: Reino de Eldoria
-            $table->string('tipo')->nullable(); // Mundo, Região, Cidade, Vila, Dungeon
-            $table->string('ambientacao')->nullable(); // Fantasia medieval, Futurista, Apocalíptico
-            $table->string('periodo_temporal')->nullable(); // Era atual, Idade Antiga, Futuro distante
+            /* =========================
+             * IMAGEM
+             * ========================= */
+            // upload | link (controle do formulário)
+            $table->enum('tipo_imagem', ['upload', 'link'])->nullable();
 
-            // Geografia e Ambiente
-            $table->text('descricao_fisica')->nullable(); // Montanhas, florestas, desertos
-            $table->string('clima')->nullable(); // Temperado, tropical, desértico
-            $table->text('recursos_naturais')->nullable(); // Minérios, plantas medicinais, água
-            $table->text('locais_importantes')->nullable(); // Cidades, fortalezas, ruínas
+            // arquivo = upload | url = link externo
+            $table->enum('imagem_tipo', ['arquivo', 'url'])->nullable();
+            $table->text('imagem_valor')->nullable();
 
-            // População e Cultura
-            $table->text('racas_especies')->nullable(); // Humanos, elfos, anões
-            $table->text('sociedade')->nullable(); // Monarquia, clãs, república
-            $table->text('crencas_religiao')->nullable(); // Cultos, deuses, tabus
-            $table->text('linguas_costumes')->nullable(); // Dialetos, festivais, vestimentas
+            /* =========================
+             * IDENTIFICAÇÃO
+             * ========================= */
+            $table->string('nome');
+            $table->string('tipo')->nullable();
+            $table->string('ambientacao')->nullable();
+            $table->string('periodo_temporal')->nullable();
 
-            // História e Política
-            $table->text('eventos_importantes')->nullable(); // Guerras, catástrofes, revoluções
-            $table->text('conflitos_atuais')->nullable(); // Rivalidades, invasões, disputas
-            $table->text('lideres_personagens')->nullable(); // Reis, generais, heróis
-            $table->text('aliancas_inimizades')->nullable(); // Pactos, ódios históricos
+            /* =========================
+             * GEOGRAFIA E AMBIENTE
+             * ========================= */
+            $table->text('descricao_fisica')->nullable();
+            $table->string('clima')->nullable();
+            $table->text('recursos_naturais')->nullable();
+            $table->text('locais_importantes')->nullable();
 
-            // Magia e Tecnologia
-            $table->string('nivel_tecnologico')->nullable(); // Armas de fogo, steampunk, magia
-            $table->string('presenca_magia')->nullable(); // Comum, rara, proibida
-            $table->text('instituicoes_magicas_cientificas')->nullable(); // Guildas, universidades
+            /* =========================
+             * POPULAÇÃO E CULTURA
+             * ========================= */
+            $table->text('racas_especies')->nullable();
+            $table->text('sociedade')->nullable();
+            $table->text('crencas_religiao')->nullable();
+            $table->text('linguas_costumes')->nullable();
 
-            // Ameaças e Desafios
-            $table->text('inimigos_comuns')->nullable(); // Bandidos, monstros, exércitos
-            $table->text('perigos_naturais')->nullable(); // Terrenos traiçoeiros, tempestades
-            $table->text('conflitos_internos')->nullable(); // Corrupção, traições, crises
-            $table->text('misterios_segredos')->nullable(); // Ruínas, artefatos, profecias
+            /* =========================
+             * HISTÓRIA E POLÍTICA
+             * ========================= */
+            $table->text('eventos_importantes')->nullable();
+            $table->text('conflitos_atuais')->nullable();
+            $table->text('lideres_personagens')->nullable();
+            $table->text('aliancas_inimizades')->nullable();
 
-            // Exploração e Interação
-            $table->text('locais_aventuras')->nullable(); // Masmorras, mercados, florestas
-            $table->text('npcs_importantes')->nullable(); // Mercadores, informantes, líderes
-            $table->text('recursos_jogadores')->nullable(); // Pontos de interesse, mapas
-            $table->text('recompensas_tesouros')->nullable(); // Itens raros, artefatos mágicos
+            /* =========================
+             * MAGIA E TECNOLOGIA
+             * ========================= */
+            $table->string('nivel_tecnologico')->nullable();
+            $table->string('presenca_magia')->nullable();
+            $table->text('instituicoes_magicas_cientificas')->nullable();
 
-            $table->string('imagem')->nullable();
+            /* =========================
+             * AMEAÇAS E DESAFIOS
+             * ========================= */
+            $table->text('inimigos_comuns')->nullable();
+            $table->text('perigos_naturais')->nullable();
+            $table->text('conflitos_internos')->nullable();
+            $table->text('misterios_segredos')->nullable();
+
+            /* =========================
+             * EXPLORAÇÃO E INTERAÇÃO
+             * ========================= */
+            $table->text('locais_aventuras')->nullable();
+            $table->text('npcs_importantes')->nullable();
+            $table->text('recursos_jogadores')->nullable();
+            $table->text('recompensas_tesouros')->nullable();
+
             $table->timestamps();
         });
     }
 
-    public function down()
+    public function down(): void
     {
         Schema::dropIfExists('cenarios');
     }

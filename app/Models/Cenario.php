@@ -9,47 +9,73 @@ class Cenario extends Model
 {
     use HasFactory;
 
+    protected $table = 'cenarios';
+
+    /**
+     * Campos permitidos para mass assignment
+     * Totalmente alinhados com o CenarioController
+     */
     protected $fillable = [
-        // Identificação
+        /* =========================
+         * IMAGEM
+         * ========================= */
+        'tipo_imagem',     // upload | link
+        'imagem_tipo',     // arquivo | url (usado no update)
+        'imagem_valor',    // caminho do arquivo ou URL
+
+        /* =========================
+         * IDENTIFICAÇÃO
+         * ========================= */
         'nome',
         'tipo',
         'ambientacao',
         'periodo_temporal',
 
-        // Geografia e Ambiente
+        /* =========================
+         * GEOGRAFIA E AMBIENTE
+         * ========================= */
         'descricao_fisica',
         'clima',
         'recursos_naturais',
         'locais_importantes',
 
-        // População e Cultura
+        /* =========================
+         * POPULAÇÃO E CULTURA
+         * ========================= */
         'racas_especies',
         'sociedade',
         'crencas_religiao',
         'linguas_costumes',
 
-        // História e Política
+        /* =========================
+         * HISTÓRIA E POLÍTICA
+         * ========================= */
         'eventos_importantes',
         'conflitos_atuais',
         'lideres_personagens',
         'aliancas_inimizades',
 
-        // Magia e Tecnologia
+        /* =========================
+         * MAGIA E TECNOLOGIA
+         * ========================= */
         'nivel_tecnologico',
         'presenca_magia',
         'instituicoes_magicas_cientificas',
 
-        // Ameaças e Desafios
+        /* =========================
+         * AMEAÇAS E DESAFIOS
+         * ========================= */
         'inimigos_comuns',
         'perigos_naturais',
         'conflitos_internos',
         'misterios_segredos',
 
-        // Exploração e Interação
+        /* =========================
+         * EXPLORAÇÃO E INTERAÇÃO
+         * ========================= */
         'locais_aventuras',
         'npcs_importantes',
         'recursos_jogadores',
         'recompensas_tesouros',
-        'imagem',
     ];
 }

@@ -1,0 +1,40 @@
+/* ==================== PAINEL DE AÇÕES SIMPLIFICADO ==================== */
+.acoes-panel { display: flex; flex-direction: column; list-style: none; padding: 8px 0; margin: 0; height: 100%; overflow-y: auto; overflow-x: hidden; gap: 0; }
+
+/* ==================== BOTÃO/ITEM ==================== */
+.acao-btn { display: flex; align-items: center; gap: 10px; padding: 11px 12px; background: transparent; color: #e5ecf5; text-decoration: none; border: none; border-left: 3px solid transparent; cursor: pointer; transition: all 0.2s ease; font-size: 12px; text-align: left; font-family: "Segoe UI", system-ui, sans-serif; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.acao-btn:hover { background: rgba(255, 255, 255, 0.05); border-left-color: #06b6d4; padding-left: 10px; }
+
+/* Ícone */
+.acao-btn-icon { display: inline-block; font-size: 15px; min-width: 18px; text-align: center; flex-shrink: 0; }
+
+/* Texto */
+.acao-btn-text { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 12px; }
+
+/* ==================== DIVISOR ==================== */
+.acoes-divisor { border: none; height: 1px; background: rgba(255, 255, 255, 0.08); margin: 6px 0; }
+
+/* ==================== BOTÃO ESPECIAL - EXCLUSÃO ==================== */
+.acao-excluir { border-left-color: transparent; }
+
+.acao-excluir:hover { background: rgba(239, 68, 68, 0.1); border-left-color: #ef4444; color: #ef4444; }
+
+/* ==================== BOTÃO ESPECIAL - CREATE ==================== */
+.acao-create { border-left-color: transparent; font-weight: 500; }
+
+.acao-create:hover { background: rgba(34, 197, 94, 0.1); border-left-color: #22c55e; color: #22c55e; }
+
+/* ==================== BOTÃO ESPECIAL - UPDATE ==================== */
+.acao-update { border-left-color: transparent; font-weight: 500; }
+
+.acao-update:hover { background: rgba(59, 130, 246, 0.1); border-left-color: #3b82f6; color: #3b82f6; }
+
+/* ==================== SCROLLBAR ==================== */
+.acoes-panel::-webkit-scrollbar { width: 6px; }
+
+.acoes-panel::-webkit-scrollbar-track { background: transparent; }
+
+.acoes-panel::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.1); border-radius: 3px; }
+
+.acoes-panel::-webkit-scrollbar-thumb:hover { background: rgba(255, 255, 255, 0.2); }

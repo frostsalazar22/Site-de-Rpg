@@ -9,27 +9,69 @@ class Magia extends Model
 {
     use HasFactory;
 
+    protected $table = 'magias';
+    
     protected $fillable = [
+        /* =========================
+         * IMAGEM
+         * ========================= */
+        'tipo_imagem',     // upload | link
+        'imagem_tipo',     // arquivo | url (usado no update)
+        'imagem_valor',    // caminho do arquivo ou URL
+        
+        /* =========================
+        * IDENTIFICAÇÃO
+         * ========================= */
         'nome',
         'escola',
         'nivel',
         'classe_usuario',
-        'verbais',
-        'somaticos',
-        'materiais',
+        'origem_magia',
+        'escala_magia',
+
+        /* =========================
+         * CONJURAÇÃO
+         * ========================= */
+        'acao_conjuracao',
+        'custo_conjuracao',
+        'ritual',
+
+        /* =========================
+         * COMPONENTES
+         * ========================= */
+        'verbal',
+        'somatico',
+        'material',
+
+        /* =========================
+         * EFEITOS
+         * ========================= */
+        'alvo',
         'area_efeito',
         'duracao',
-        'descricao',
-        'dano_beneficio',
-        'alvo',
-        'ritual',
+        'tipo_efeito',
+        'efeito_principal',
+
+        /* =========================
+         * RESISTÊNCIAS E LIMITES
+         * ========================= */
         'resistencia',
+        'limites_uso',
         'interrupcoes',
+
+        /* =========================
+         * RISCOS E CONSEQUÊNCIAS
+         * ========================= */
+        'falha_critica',
+        'custo_narrativo',
+        'rastro_magico',
+
+        /* =========================
+         * EVOLUÇÃO E VÍNCULO
+         * ========================= */
         'aprimoramento',
-        'custo_conjuracao',
-        'falhas_criticas',
-        'contraindicacoes',
+        'vinculo',
         'variacoes_regionais',
-        'imagem',
+
     ];
 }

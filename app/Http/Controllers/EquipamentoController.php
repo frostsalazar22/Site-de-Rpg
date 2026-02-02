@@ -5,120 +5,219 @@ namespace App\Http\Controllers;
 use App\Models\Equipamento;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
-use Barryvdh\DomPDF\Facade\Pdf;
-use Illuminate\Support\Str;
-use Spatie\Browsershot\Browsershot;
 
 class EquipamentoController extends Controller
 {
-    // Lista todos os equipamentos
+    // Lista todas as equipamentos
     public function index()
     {
         $equipamentos = Equipamento::all();
-        return view('equipamentos.index', compact('equipamentos'));
+        return view('pagina de form list/equipamento/painel-form-list', compact('equipamentos'));
     }
 
-    // Formulário para criar novo equipamento
+    // Formulário de criação
     public function create()
     {
-        return view('equipamentos.create');
+        return view('pagina de form create/equipamento/painel-form-create');
     }
 
-    // Armazena novo equipamento
+    // Salva uma nova Equipamento
     public function store(Request $request)
     {
-        $validated = $request->validate([
+        $data = $request->validate([
+            // IDENTIFICAÇÃO
             'nome' => 'required|string|max:255',
             'categoria' => 'nullable|string|max:255',
             'tipo_uso' => 'nullable|string|max:255',
             'classe_necessaria' => 'nullable|string|max:255',
+            'raridade' => 'nullable|string|max:255',
+            'nivel_recomendado' => 'nullable|integer',
+            'tier_campanha' => 'nullable|string|max:255',
+
+            // REQUISITOS E ATRIBUTOS
             'requisitos' => 'nullable|string',
-            'peso' => 'nullable|numeric',
-            'local_origem' => 'nullable|string|max:255',
             'bonus' => 'nullable|string',
+            'condicao_bonus' => 'nullable|string',
+            'limite_bonus' => 'nullable|string',
+            'peso' => 'nullable|numeric',
+
+            // ESTADO DO ITEM
+            'estado_item' => 'nullable|string|max:255',
+            'durabilidade_max' => 'nullable|integer',
+            'durabilidade_atual' => 'nullable|integer',
+            'consequencia_quebra' => 'nullable|string',
+
+            // HABILIDADES
             'habilidades_passivas' => 'nullable|string',
             'habilidades_ativas' => 'nullable|string',
-            'durabilidade' => 'nullable|integer',
+            'custo_ativacao' => 'nullable|string',
+            'recarga' => 'nullable|string',
+            'acao_combate' => 'nullable|string',
             'afinidade_elemental' => 'nullable|string|max:255',
             'encantamentos' => 'nullable|string',
+
+            // RISCOS
+            'efeitos_colaterais' => 'nullable|string',
+            'atencao_indesejada' => 'nullable|string',
+            'preco_narrativo' => 'nullable|string',
+
+            // VÍNCULO
+            'escolha_portador' => 'nullable|string|max:255',
+            'reacao_emocional' => 'nullable|string',
+            'progressao' => 'nullable|string',
+
+            // HISTÓRIA
             'historia' => 'nullable|string',
+            'local_origem' => 'nullable|string|max:255',
             'curiosidades' => 'nullable|string',
             'conexoes' => 'nullable|string',
-            'preco' => 'nullable|integer',
-            'raridade' => 'nullable|string|max:255',
+
+            // ECONOMIA
+            'preco' => 'nullable|numeric',
             'restricao_uso' => 'nullable|string',
             'evolucoes' => 'nullable|string',
-            'imagem' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
+
+            // IMAGEM
+            'tipo_imagem' => 'nullable|in:upload,link',
+            'imagem_upload' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
+            'imagem_link' => 'nullable|url',
         ]);
 
-        if ($request->hasFile('imagem')) {
-            $validated['imagem'] = $request->file('imagem')->store('equipamentos', 'public');
+        // Processar imagem
+        if ($request->filled('tipo_imagem')) {
+            if ($request->tipo_imagem === 'upload' && $request->hasFile('imagem_upload')) {
+                $data['imagem_valor'] = $request->file('imagem_upload')->store('equipamentos', 'public');
+                $data['tipo_imagem'] = 'upload';
+            } elseif ($request->tipo_imagem === 'link' && $request->filled('imagem_link')) {
+                $data['imagem_valor'] = $request->imagem_link;
+                $data['tipo_imagem'] = 'link';
+            }
         }
 
-        Equipamento::create($validated);
 
-        return redirect()->route('equipamentos.index')->with('success', 'Equipamento criado com sucesso!');
+        Equipamento::create($data);
+
+        return redirect()->route('equipamentos.index')->with('success', 'Equipamento criada com sucesso!');
     }
 
-    // Exibe detalhes do equipamento
-    public function show(Equipamento $equipamento)
+    // Exibe os detalhes de uma Equipamento
+    public function show(Equipamento $Equipamento)
     {
-        return view('equipamentos.show', compact('equipamento'));
+        return view('pagina de form show/equipamento/painel-form-show', compact('Equipamento'));
     }
 
-    // Formulário para editar equipamento
-    public function edit(Equipamento $equipamento)
+    // Formulário para editar uma Equipamento
+    public function edit(Equipamento $Equipamento)
     {
-        return view('equipamentos.edit', compact('equipamento'));
+        return view('pagina de form edit/equipamento/painel-form-edit', compact('Equipamento'));
     }
 
-    // Atualiza o equipamento
-    public function update(Request $request, Equipamento $equipamento)
+    // Atualiza a Equipamento
+    public function update(Request $request, Equipamento $Equipamento)
     {
-        $validated = $request->validate([
+        $data = $request->validate([
+            // IDENTIFICAÇÃO
             'nome' => 'required|string|max:255',
             'categoria' => 'nullable|string|max:255',
             'tipo_uso' => 'nullable|string|max:255',
             'classe_necessaria' => 'nullable|string|max:255',
+            'raridade' => 'nullable|string|max:255',
+            'nivel_recomendado' => 'nullable|integer',
+            'tier_campanha' => 'nullable|string|max:255',
+
+            // REQUISITOS E ATRIBUTOS
             'requisitos' => 'nullable|string',
-            'peso' => 'nullable|numeric',
-            'local_origem' => 'nullable|string|max:255',
             'bonus' => 'nullable|string',
+            'condicao_bonus' => 'nullable|string',
+            'limite_bonus' => 'nullable|string',
+            'peso' => 'nullable|numeric',
+
+            // ESTADO DO ITEM
+            'estado_item' => 'nullable|string|max:255',
+            'durabilidade_max' => 'nullable|integer',
+            'durabilidade_atual' => 'nullable|integer',
+            'consequencia_quebra' => 'nullable|string',
+
+            // HABILIDADES
             'habilidades_passivas' => 'nullable|string',
             'habilidades_ativas' => 'nullable|string',
-            'durabilidade' => 'nullable|integer',
+            'custo_ativacao' => 'nullable|string',
+            'recarga' => 'nullable|string',
+            'acao_combate' => 'nullable|string',
             'afinidade_elemental' => 'nullable|string|max:255',
             'encantamentos' => 'nullable|string',
+
+            // RISCOS
+            'efeitos_colaterais' => 'nullable|string',
+            'atencao_indesejada' => 'nullable|string',
+            'preco_narrativo' => 'nullable|string',
+
+            // VÍNCULO
+            'escolha_portador' => 'nullable|string|max:255',
+            'reacao_emocional' => 'nullable|string',
+            'progressao' => 'nullable|string',
+
+            // HISTÓRIA
             'historia' => 'nullable|string',
+            'local_origem' => 'nullable|string|max:255',
             'curiosidades' => 'nullable|string',
             'conexoes' => 'nullable|string',
-            'preco' => 'nullable|integer',
-            'raridade' => 'nullable|string|max:255',
+
+            // ECONOMIA
+            'preco' => 'nullable|numeric',
             'restricao_uso' => 'nullable|string',
             'evolucoes' => 'nullable|string',
-            'imagem' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
-        ]);
 
-        if ($request->hasFile('imagem')) {
-            $validated['imagem'] = $request->file('imagem')->store('equipamentos', 'public');
+            // IMAGEM
+            'imagem_tipo' => 'nullable|in:arquivo,url',
+            'imagem_arquivo' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
+            'imagem_url' => 'nullable|url',
+        ]);
+        
+        // Processar imagem
+        if ($request->filled('imagem_tipo')) {
+            if ($request->imagem_tipo === 'arquivo' && $request->hasFile('imagem_arquivo')) {
+                // Remove imagem anterior se era arquivo
+                if ($Equipamento->imagem_valor && $Equipamento->imagem_tipo === 'arquivo') {
+                    Storage::disk('public')->delete($Equipamento->imagem_valor);
+                }
+
+                $data['imagem_valor'] = $request->file('imagem_arquivo')->store('equipamentos', 'public');
+                $data['imagem_tipo'] = 'arquivo';
+            } elseif ($request->imagem_tipo === 'url' && $request->filled('imagem_url')) {
+                // Remove imagem anterior se era arquivo
+                if ($Equipamento->imagem_valor && $Equipamento->imagem_tipo === 'arquivo') {
+                    Storage::disk('public')->delete($Equipamento->imagem_valor);
+                }
+
+                $data['imagem_valor'] = $request->imagem_url;
+                $data['imagem_tipo'] = 'url';
+            }
         }
 
-        $equipamento->update($validated);
+        $Equipamento->update($data);
 
-        return redirect()->route('equipamentos.index')->with('success', 'Equipamento atualizado com sucesso!');
+        return redirect()->route('equipamentos.show', $Equipamento)->with('success', 'Equipamento atualizada com sucesso!');
     }
 
-    // Excluir equipamento
-    public function destroy(Equipamento $equipamento)
+    // Remove a Equipamento
+    public function destroy(Equipamento $Equipamento)
     {
-        $equipamento->delete();
+        // Remove imagem do storage se existir (apenas se for arquivo)
+        if ($Equipamento->imagem_valor && $Equipamento->imagem_tipo === 'arquivo') {
+            Storage::disk('public')->delete($Equipamento->imagem_valor);
+        }
 
-        return redirect()->route('equipamentos.index')->with('success', 'Equipamento excluído com sucesso!');
+        $Equipamento->delete();
+
+        return redirect()->route('equipamentos.index')->with('success', 'Equipamento excluída!');
     }
 
-    public function exportarPDF(Equipamento $equipamento)
-    {
-        $pdf = \PDF::loadView('equipamentos.show-pdf', compact('equipamento'));
-        return $pdf->download('ficha_' . $equipamento->nome . '.pdf');
-    }
+    // exportarPDF comentado - requer dependência Barryvdh/DomPDF
+    // public function exportarPDF(Equipamento $Equipamento)
+    // {
+    //     $pdf = Pdf::loadView('equipamentos.show-pdf', compact('Equipamento'));
+    //     return $pdf->download('ficha_' . $Equipamento->nome . '.pdf');
+    // }
+
 }

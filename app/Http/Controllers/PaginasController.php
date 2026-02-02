@@ -6,11 +6,11 @@ class PaginasController extends Controller
 {
     public function informacoes()
     {
-        return view('informacoes');
+        return view('pagina de info/index');
     }
 
     public function opcoes()
     {
-        return view('opcoes');
+        return view('pagina de opcoes/index');
     }
 }

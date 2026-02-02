@@ -9,7 +9,7 @@ class SimuladorController extends Controller
     // Página inicial para escolher o modo
     public function escolherModo()
     {
-        return view('modosimulador');
+        return view('pagina de modosimulador.index');
     }
 
     // Página do simulador com validação
@@ -19,7 +19,7 @@ class SimuladorController extends Controller
         $role = strtolower($request->query('role', ''));
 
         // Validação do modo
-        if (!$modo || !in_array($modo, ['solo', 'grupo'])) {
+        if (!$modo || !in_array($modo, ['solo', 'grupo', 'mestre'])) {
             return redirect()->route('modosimulador')->with('erro', 'Escolha um modo válido.');
         }
 
@@ -28,7 +28,48 @@ class SimuladorController extends Controller
             return redirect()->route('modosimulador')->with('erro', 'Escolha um cargo.');
         }
 
+        // Configurar dados do mapa
+        $gridSize = 50;
+        $totems = [
+            [
+                'id' => 1,
+                'name' => 'Player 1',
+                'type' => 'player',
+                'border' => '#00ffff',
+                'image' => 'player1.jpg',
+                'x' => 5,
+                'y' => 15,
+                'movable' => true,
+            ],
+            [
+                'id' => 2,
+                'name' => 'Player 2',
+                'type' => 'player',
+                'border' => '#00ff00',
+                'image' => 'player2.jpg',
+                'x' => 8,
+                'y' => 15,
+                'movable' => true,
+            ],
+            [
+                'id' => 3,
+                'name' => 'Inimigo',
+                'type' => 'enemy',
+                'border' => '#ff0000',
+                'image' => 'enemy.jpg',
+                'x' => 10,
+                'y' => 3,
+                'movable' => true,
+            ],
+        ];
+
         // Passa os dados para a view do simulador
-        return view('simulador', compact('modo', 'role'));
+        return view('pagina de simulador.index', compact('modo', 'role', 'gridSize', 'totems'));
+    }
+
+    // Rota direta para modo mestre
+    public function mestre()
+    {
+        return $this->simulador(new Request(['modo' => 'mestre']));
     }
 }

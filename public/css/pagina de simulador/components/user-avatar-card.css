@@ -1,0 +1,96 @@
+/* ====================== Card Avatar — DARK BLUE ====================== */
+
+.player-info { position: fixed; bottom: calc(90px * var(--ui-scale)); left: calc(20px * var(--ui-scale)); width: calc(320px * var(--ui-scale));
+ background: linear-gradient(145deg, #0b1220, #0a0e18); color: #d8e1ff;
+ border: 1px solid rgba(72, 115, 255, 0.25); border-radius: 18px; overflow: hidden; max-height: 75vh;
+ box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45), 0 0 22px rgba(0, 68, 255, 0.15);
+ transform: translateY(120%); opacity: 0; transition: transform 0.35s ease, opacity 0.35s ease;
+ z-index: 100; }
+
+.player-info.active { transform: translateY(0); opacity: 1; }
+
+/* ====================== Cabeçalho ====================== */
+
+.info-header { display: flex; align-items: center; padding: 16px 18px;
+ background: linear-gradient(135deg, #0f1b33, #0c1424); border-bottom: 1px solid rgba(65, 110, 255, 0.25); }
+
+.info-header img { width: 55px; height: 55px; border-radius: 50%; object-fit: cover; margin-right: 14px;
+ border: 2px solid #1e3aff; box-shadow: 0 0 10px rgba(30, 58, 255, 0.4); }
+
+.info-header h3 { margin: 0; font-size: 1.05rem; font-weight: 700; color: #f0f4ff; }
+
+.info-header p { margin: 3px 0 0; font-size: 0.85rem; color: #90a2c7; }
+
+.online-dot { width: 9px; height: 9px; background: #22c55e; border-radius: 50%; display: inline-block; margin-right: 5px;
+ box-shadow: 0 0 6px #22c55e; }
+
+.close-info { margin-left: auto; background: none; border: none; font-size: 1.1rem; cursor: pointer; color: #64748b; padding: 4px; transition: 0.2s; }
+
+.close-info:hover { color: #ff4d4d; transform: scale(1.15); }
+
+/* ------------------------------------------- */
+/* Corpo                                       */
+/* ------------------------------------------- */
+
+.info-body { padding: 16px 18px; font-size: 0.92rem; }
+
+.info-body p strong { color: #e5e9ff; }
+
+/* ------------------------------------------- */
+/* Summary Stats                               */
+/* ------------------------------------------- */
+
+.stats-summary { display: flex; gap: 10px; margin-top: 12px; }
+
+.stat { flex: 1; text-align: center; border-radius: 12px; padding: 10px 6px; font-size: 0.85rem; font-weight: 600;
+ display: flex; flex-direction: column; gap: 4px;
+ border: 1px solid rgba(75, 110, 255, 0.15); background: rgba(255, 255, 255, 0.03); backdrop-filter: blur(4px);
+ transition: 0.2s ease; }
+
+.stat strong { font-size: 0.8rem; opacity: 0.75; }
+
+.stat span { font-size: 0.95rem; font-weight: 700; }
+
+/* Cores temáticas */
+
+.stat.hp { color: #ff8a8a; box-shadow: inset 0 0 10px rgba(255, 74, 74, 0.25); border-color: rgba(255, 74, 74, 0.3); }
+
+.stat.ca { color: #82a0ff; box-shadow: inset 0 0 10px rgba(70, 103, 255, 0.25); border-color: rgba(70, 103, 255, 0.3); }
+
+.stat.nivel { color: #7dffa1; box-shadow: inset 0 0 10px rgba(74, 255, 123, 0.25); border-color: rgba(53, 255, 131, 0.3); }
+
+/* ------------------------------------------- */
+/* Atributos                                   */
+/* ------------------------------------------- */
+
+.attributes { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+
+.attributes div { flex: 1 1 30%; background: rgba(255, 255, 255, 0.05); text-align: center; border-radius: 10px; padding: 8px 4px;
+ font-size: 0.8rem; font-weight: 600; color: #e3eaff;
+ border: 1px solid rgba(70, 104, 255, 0.25); transition: 0.2s ease;
+ box-shadow: inset 0 0 10px rgba(30, 58, 138, 0.15); }
+
+.attributes div:hover { background: rgba(40, 70, 200, 0.25); }
+
+/* ------------------------------------------- */
+/* Ações                                       */
+/* ------------------------------------------- */
+
+.info-actions { display: flex; gap: 10px; margin-top: 18px; }
+
+/* Botões com efeito neon */
+.info-actions a,
+.info-actions button { flex: 1; padding: 10px;
+ border-radius: 12px; font-weight: 700; font-size: 0.9rem;
+ cursor: pointer; border: 1px solid transparent;
+ transition: 0.25s ease; }
+
+/* Botão Perfil */
+.perfil-btn { background: linear-gradient(135deg, #16244a, #1f3d7a); color: #9dc3ff; border-color: rgba(71, 127, 255, 0.35); box-shadow: 0 0 12px rgba(71, 127, 255, 0.25); }
+
+.perfil-btn:hover { background: linear-gradient(135deg, #294b93, #1e3aff); color: #e6ecff; box-shadow: 0 0 20px rgba(60, 110, 255, 0.55); }
+
+/* Botão Sair */
+.sair-btn { background: linear-gradient(135deg, #3a0f0f, #5c1a1a); color: #ffbcbc; border-color: rgba(255, 82, 82, 0.35); box-shadow: 0 0 12px rgba(255, 82, 82, 0.25); }
+
+.sair-btn:hover { background: linear-gradient(135deg, #7d2020, #ff2e2e); color: #ffe5e5; box-shadow: 0 0 20px rgba(255, 60, 60, 0.55); transform: translateY(-2px); }

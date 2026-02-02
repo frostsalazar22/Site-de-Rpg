@@ -1,0 +1,95 @@
+/* ===============================  SEÇÃO DE IMAGEM  =============================== */
+
+.show-image-header { position: relative; width: 100%; height: 280px; background: linear-gradient(135deg, #2f3b4a 0%, #1a2332 100%); overflow: hidden; flex-shrink: 0; }
+
+.show-image-container { width: 100%; height: 100%; position: relative; display: flex; align-items: center; justify-content: center; }
+
+.show-image-container img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s ease; }
+
+.show-image-container:hover img { transform: scale(1.05); }
+
+/* Placeholder quando não tem imagem */
+.show-image-placeholder { width: 100%; height: 100%; background: linear-gradient(135deg, #3d4a5a 0%, #2f3b4a 100%); display: flex; align-items: center; justify-content: center; color: #a0a8b0; font-size: 14px; text-align: center; padding: 20px; }
+
+/* ===============================  CABEÇALHO COM TÍTULO  =============================== */
+
+.show-header { padding: 35px 45px; background: #fbf9f4; border-bottom: 2px solid #e8e5df; flex-shrink: 0; }
+
+.entity-title { font-size: 28px; font-weight: bold; color: #2f3b4a; margin: 0 0 12px 0; letter-spacing: 0.5px; }
+
+.entity-subtitle { font-size: 14px; color: #6c7a88; margin: 0; font-style: italic; }
+
+/* ===============================  CONTEÚDO  =============================== */
+
+.show-content { flex: 1; padding: 35px 45px; overflow-y: auto; }
+
+/* SEÇÕES */
+.show-sections { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 30px; }
+
+.show-section { background: white; padding: 25px 30px; border-radius: 8px; border-left: 4px solid #6c8ae4; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05); transition: box-shadow 0.3s ease; }
+
+.show-section:hover { box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1); }
+
+.show-section h4 { font-size: 16px; color: #2f3b4a; margin: 0 0 15px 0; font-weight: bold; text-transform: uppercase; letter-spacing: 0.5px; }
+
+.show-section h5 { font-size: 13px; color: #6c7a88; margin: 12px 0 8px 0; font-weight: bold; text-transform: uppercase; letter-spacing: 0.3px; }
+
+.show-section p { margin: 0 0 12px 0; font-size: 14px; color: #555; line-height: 1.6; }
+
+.show-section p:last-child { margin-bottom: 0; }
+
+.show-section div { margin: 0 0 10px 0; font-size: 14px; color: #555; line-height: 1.5; }
+
+/* ===============================  SEÇÕES COM VARIAÇÕES  =============================== */
+
+/* Destaque */
+.show-section.highlight { border-left-color: #ffd700; background: linear-gradient(135deg, #fffbf0 0%, white 100%); }
+
+/* Perigo/Combat */
+.show-section.danger,
+.show-section.combat { border-left-color: #e74c3c; background: linear-gradient(135deg, #fff5f3 0%, white 100%); }
+
+/* Lore */
+.show-section.lore { border-left-color: #8e7cc3; background: linear-gradient(135deg, #faf8fc 0%, white 100%); }
+
+/* Recompensas */
+.show-section.reward { border-left-color: #27ae60; background: linear-gradient(135deg, #f0fef5 0%, white 100%); }
+
+/* Notas */
+.show-section.notes { border-left-color: #3498db; background: linear-gradient(135deg, #f0f8ff 0%, white 100%); }
+
+/* ===============================  GRIDS E LAYOUTS  =============================== */
+
+.atributos-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; margin-top: 10px; }
+
+.atributos-grid span { background: #f5f3f0; padding: 12px; border-radius: 6px; text-align: center; font-weight: bold; color: #2f3b4a; font-size: 13px; border: 1px solid #e8e5df; transition: all 0.3s ease; }
+
+.atributos-grid span:hover { background: #e8e5df; border-color: #6c8ae4; }
+
+/* ===============================  TEXTO ESPECIAL  =============================== */
+
+.text-block { background: #f9f7f4; padding: 15px; border-radius: 6px; border-left: 3px solid #6c8ae4; margin: 10px 0; line-height: 1.6; font-size: 13px; color: #555; }
+
+strong { color: #2f3b4a; font-weight: bold; }
+
+/* ===============================  RESPONSIVE  =============================== */
+
+@media (max-width: 1024px) { .show-image-header {   height: 220px; }
+ .show-header, .show-content {   padding: 25px 30px; }
+ .entity-title {   font-size: 24px; }
+ .atributos-grid {   grid-template-columns: repeat(2, 1fr); } }
+
+@media (max-width: 768px) { .show-image-header {   height: 180px; }
+ .show-header, .show-content {   padding: 20px 20px; }
+ .entity-title {   font-size: 20px; }
+ .show-section {   padding: 20px; }
+ .atributos-grid {   grid-template-columns: repeat(2, 1fr); } }
+
+/* Scrollbar customizada */
+.show-content::-webkit-scrollbar { width: 8px; }
+
+.show-content::-webkit-scrollbar-track { background: #f5f3f0; }
+
+.show-content::-webkit-scrollbar-thumb { background: #cfcfcf; border-radius: 4px; }
+
+.show-content::-webkit-scrollbar-thumb:hover { background: #9a9a9a; }

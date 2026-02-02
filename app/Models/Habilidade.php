@@ -9,30 +9,91 @@ class Habilidade extends Model
 {
     use HasFactory;
 
+    protected $table = 'habilidades';
+
     protected $fillable = [
-        // Identificação
+        /* =========================
+         * IMAGEM
+         * ========================= */
+        'tipo_imagem',     // upload | link
+        'imagem_tipo',     // arquivo | url (usado no update)
+        'imagem_valor',    // caminho do arquivo ou URL
+
+        /* =========================
+         * IDENTIFICAÇÃO
+         * ========================= */
         'nome',
         'tipo',
-        'classe_usuario',
-        'nivel_necessario',
+        'subtipo',
+        'alinhamento',
+        'classe_desafio',
+        'categoria_perigo',
 
-        // Efeitos
-        'descricao',
-        'dano_beneficio',
-        'area_acao',
-        'duracao',
+        /* =========================
+         * FÍSICO
+         * ========================= */
+        'tamanho',
+        'velocidade',
+        'peso_altura',
+        'aparencia',
+        'presenca_ambiental',
+        'localizacao_preferida',
 
-        // Detalhes Avançados
-        'condicoes_ativacao',
-        'interacoes',
-        'aprimoramentos',
-        'restricoes',
+        /* =========================
+         * ATRIBUTOS
+         * ========================= */
+        'for',
+        'des',
+        'con',
+        'int',
+        'sab',
+        'car',
 
-        // Riscos e Consequências
-        'custo_adicional',
-        'falha',
-        'contraindicacoes',
+        /* =========================
+         * MECÂNICAS
+         * ========================= */
+        'iniciativa',
+        'sentidos',
+        'percepcao_passiva',
+        'idiomas',
+        'forma_comunicacao',
 
-        'imagem',
+        /* =========================
+         * RESISTÊNCIAS
+         * ========================= */
+        'resistencias',
+        'imunidades',
+        'vulnerabilidades',
+        'testes_resistencia',
+        'pericias',
+
+        /* =========================
+         * COMPORTAMENTO
+         * ========================= */
+        'origem',
+        'motivacoes',
+        'habito_social',
+        'impacto_mundo',
+
+        /* =========================
+         * AÇÕES
+         * ========================= */
+        'ataques_comuns',
+        'acoes_especiais',
+        'acoes_lendarias',
+
+        /* =========================
+         * RECOMPENSAS
+         * ========================= */
+        'tesouro',
+        'conhecimento_obtido',
+        'beneficios_temporarios',
+
+        /* =========================
+         * NOTAS
+         * ========================= */
+        'notas_opcionais',
+        'evolucao',
+        'impacto_ambiente',
     ];
 }

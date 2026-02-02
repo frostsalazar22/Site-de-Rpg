@@ -9,6 +9,6 @@ class PerfilController extends Controller
     public function index()
     {
         // Aqui carregamos a view do perfil
-        return view('perfil.index');
+        return view('pagina de perfil.index');
     }
 }

@@ -9,27 +9,82 @@ class Equipamento extends Model
 {
     use HasFactory;
 
+    protected $table = 'equipamentos';
+
     protected $fillable = [
+        /* =========================
+         * IMAGEM
+         * ========================= */
+        'tipo_imagem',     // upload | link
+        'imagem_tipo',     // arquivo | url (usado no update)
+        'imagem_valor',    // caminho do arquivo ou URL
+
+        /* =========================
+         * IDENTIFICAÇÃO
+         * ========================= */
         'nome',
         'categoria',
         'tipo_uso',
         'classe_necessaria',
+        'raridade',
+        'nivel_recomendado',
+        'tier_campanha',
+
+        /* =========================
+         * REQUISITOS E ATRIBUTOS
+         * ========================= */
         'requisitos',
-        'peso',
-        'local_origem',
         'bonus',
+        'condicao_bonus',
+        'limite_bonus',
+        'peso',
+
+        /* =========================
+         * ESTADO DO ITEM
+         * ========================= */
+        'estado_item',
+        'durabilidade_max',
+        'durabilidade_atual',
+        'consequencia_quebra',
+
+        /* =========================
+         * HABILIDADES
+         * ========================= */
         'habilidades_passivas',
         'habilidades_ativas',
-        'durabilidade',
+        'custo_ativacao',
+        'recarga',
+        'acao_combate',
         'afinidade_elemental',
         'encantamentos',
+
+        /* =========================
+         * RISCOS
+         * ========================= */
+        'efeitos_colaterais',
+        'atencao_indesejada',
+        'preco_narrativo',
+
+        /* =========================
+         * VÍNCULO
+         * ========================= */
+        'escolha_portador',
+        'reacao_emocional',
+        'progressao',
+
+        /* =========================
+         * HISTÓRIA
+         * ========================= */
         'historia',
+        'local_origem',
         'curiosidades',
         'conexoes',
+
+        /* =========================
+         * ECONOMIA
+         * ========================= */
         'preco',
-        'raridade',
         'restricao_uso',
         'evolucoes',
-        'imagem',
     ];
 }

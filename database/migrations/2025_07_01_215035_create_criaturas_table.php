@@ -10,7 +10,15 @@ return new class extends Migration {
         Schema::create('criaturas', function (Blueprint $table) {
             $table->id();
 
-            // Identificação
+            /* =========================
+             * IMAGEM
+             * ========================= */
+            $table->enum('imagem_tipo', ['arquivo', 'url'])->nullable();
+            $table->text('imagem_valor')->nullable();
+
+            /* =========================
+             * IDENTIFICAÇÃO
+             * ========================= */
             $table->string('nome');
             $table->string('tipo')->nullable();
             $table->string('subtipo')->nullable();
@@ -18,15 +26,19 @@ return new class extends Migration {
             $table->string('classe_desafio')->nullable();
             $table->string('categoria_perigo')->nullable();
 
-            // Características físicas
+            /* =========================
+             * CARACTERÍSTICAS FÍSICAS
+             * ========================= */
             $table->string('tamanho')->nullable();
-            $table->string('velocidade')->nullable(); // Ex: "Terrestre 9m, Voo 18m"
-            $table->text('aparencia')->nullable();
+            $table->string('velocidade')->nullable();
             $table->string('peso_altura')->nullable();
-            $table->string('localizacao_preferida')->nullable();
+            $table->text('aparencia')->nullable();
             $table->text('presenca_ambiental')->nullable();
+            $table->string('localizacao_preferida')->nullable();
 
-            // Atributos
+            /* =========================
+             * ATRIBUTOS
+             * ========================= */
             $table->integer('for')->nullable();
             $table->integer('des')->nullable();
             $table->integer('con')->nullable();
@@ -34,61 +46,52 @@ return new class extends Migration {
             $table->integer('sab')->nullable();
             $table->integer('car')->nullable();
 
-            // Resistências
-            $table->text('resistencias')->nullable();         // Ex: "Fogo, Veneno"
-            $table->text('imunidades')->nullable();           // Ex: "Sono, Controle Mental"
-            $table->text('vulnerabilidades')->nullable();     // Ex: "Gelo, Prata"
-            $table->text('resistencias_condicionais')->nullable();
+            /* =========================
+             * MECÂNICAS GERAIS
+             * ========================= */
+            $table->string('iniciativa')->nullable();
+            $table->text('sentidos')->nullable();
+            $table->string('percepcao_passiva')->nullable();
+            $table->string('idiomas')->nullable();
+            $table->text('forma_comunicacao')->nullable();
 
-            // Estatísticas de combate
-            $table->string('pv')->nullable(); // Ex: "8d10+16"
-            $table->string('ca')->nullable(); // Ex: "17"
-            $table->text('reacoes')->nullable();
-            $table->text('condicoes_infligidas')->nullable();
+            /* =========================
+             * RESISTÊNCIAS E PERÍCIAS
+             * ========================= */
+            $table->text('resistencias')->nullable();
+            $table->text('imunidades')->nullable();
+            $table->text('vulnerabilidades')->nullable();
+            $table->string('testes_resistencia')->nullable();
+            $table->text('pericias')->nullable();
 
-            // Ações
+            /* =========================
+             * COMPORTAMENTO E LORE
+             * ========================= */
+            $table->text('origem')->nullable();
+            $table->text('motivacoes')->nullable();
+            $table->text('habito_social')->nullable();
+            $table->text('impacto_mundo')->nullable();
+
+            /* =========================
+             * AÇÕES
+             * ========================= */
             $table->text('ataques_comuns')->nullable();
             $table->text('acoes_especiais')->nullable();
             $table->text('acoes_lendarias')->nullable();
 
-            // Comportamento e Lore
-            $table->text('origem')->nullable();
-            $table->text('motivacoes')->nullable();
-            $table->text('habito_social')->nullable();
-            $table->text('misterios')->nullable();
-            $table->text('rotina')->nullable();
-            $table->text('impacto_mundo')->nullable();
-
-            // Estágios
-            $table->text('descricao_estagios')->nullable();
-            $table->text('condicoes_transicao')->nullable();
-            $table->text('estagio_1')->nullable();
-            $table->text('estagio_2')->nullable();
-            $table->text('estagio_3')->nullable();
-
-            // Habilidades
-            $table->text('habilidades_passivas')->nullable();
-            $table->text('habilidades_ativas')->nullable();
-
-            // Interações Narrativas
-            $table->text('influencia_jogo')->nullable();
-            $table->text('conexoes')->nullable();
-            $table->text('detalhes_cinematicos')->nullable();
-
-            // Recompensas
+            /* =========================
+             * RECOMPENSAS
+             * ========================= */
             $table->text('tesouro')->nullable();
-            $table->text('componentes_alquimia')->nullable();
-            $table->text('conhecimento')->nullable();
+            $table->text('conhecimento_obtido')->nullable();
             $table->text('beneficios_temporarios')->nullable();
 
-            // Notas adicionais
+            /* =========================
+             * NOTAS FINAIS
+             * ========================= */
             $table->text('notas_opcionais')->nullable();
-            $table->text('habilidades_variantes')->nullable();
             $table->text('evolucao')->nullable();
             $table->text('impacto_ambiente')->nullable();
-
-            // Imagem (opcional)
-            $table->string('imagem')->nullable();
 
             $table->timestamps();
         });

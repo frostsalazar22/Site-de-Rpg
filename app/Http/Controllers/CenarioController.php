@@ -5,156 +5,227 @@ namespace App\Http\Controllers;
 use App\Models\Cenario;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
-use Barryvdh\DomPDF\Facade\Pdf;
-use Illuminate\Support\Str;
-use Spatie\Browsershot\Browsershot;
 
 class CenarioController extends Controller
 {
-    // Lista todos os cenários
+    // Lista todas as cenarios
     public function index()
     {
         $cenarios = Cenario::all();
-        return view('cenarios.index', compact('cenarios'));
+        return view('pagina de form list/cenario/painel-form-list', compact('cenarios'));
     }
 
     // Formulário de criação
     public function create()
     {
-        return view('cenarios.create');
+        return view('pagina de form create/cenario/painel-form-create');
     }
 
-    // Armazena novo cenário
+    // Salva uma nova Cenario
     public function store(Request $request)
     {
         $data = $request->validate([
-            'nome' => 'required|string|max:255',
-            'tipo' => 'nullable|string|max:255',
-            'ambientacao' => 'nullable|string|max:255',
-            'periodo_temporal' => 'nullable|string|max:255',
+    /* =========================
+     * IDENTIFICAÇÃO
+     * ========================= */
+    'nome' => 'nullable|string|max:255',
+    'tipo' => 'nullable|string|max:255',
+    'ambientacao' => 'nullable|string|max:255',
+    'periodo_temporal' => 'nullable|string|max:255',
 
-            'descricao_fisica' => 'nullable|string',
-            'clima' => 'nullable|string|max:255',
-            'recursos_naturais' => 'nullable|string',
-            'locais_importantes' => 'nullable|string',
+    /* =========================
+     * GEOGRAFIA E AMBIENTE
+     * ========================= */
+    'descricao_fisica' => 'nullable|string',
+    'clima' => 'nullable|string|max:255',
+    'recursos_naturais' => 'nullable|string',
+    'locais_importantes' => 'nullable|string',
 
-            'racas_especies' => 'nullable|string',
-            'sociedade' => 'nullable|string',
-            'crencas_religiao' => 'nullable|string',
-            'linguas_costumes' => 'nullable|string',
+    /* =========================
+     * POPULAÇÃO E CULTURA
+     * ========================= */
+    'racas_especies' => 'nullable|string',
+    'sociedade' => 'nullable|string',
+    'crencas_religiao' => 'nullable|string',
+    'linguas_costumes' => 'nullable|string',
 
-            'eventos_importantes' => 'nullable|string',
-            'conflitos_atuais' => 'nullable|string',
-            'lideres_personagens' => 'nullable|string',
-            'aliancas_inimizades' => 'nullable|string',
+    /* =========================
+     * HISTÓRIA E POLÍTICA
+     * ========================= */
+    'eventos_importantes' => 'nullable|string',
+    'conflitos_atuais' => 'nullable|string',
+    'lideres_personagens' => 'nullable|string',
+    'aliancas_inimizades' => 'nullable|string',
 
-            'nivel_tecnologico' => 'nullable|string|max:255',
-            'presenca_magia' => 'nullable|string|max:255',
-            'instituicoes_magicas_cientificas' => 'nullable|string',
+    /* =========================
+     * MAGIA E TECNOLOGIA
+     * ========================= */
+    'nivel_tecnologico' => 'nullable|string|max:255',
+    'presenca_magia' => 'nullable|string|max:255',
+    'instituicoes_magicas_cientificas' => 'nullable|string',
 
-            'inimigos_comuns' => 'nullable|string',
-            'perigos_naturais' => 'nullable|string',
-            'conflitos_internos' => 'nullable|string',
-            'misterios_segredos' => 'nullable|string',
+    /* =========================
+     * AMEAÇAS E DESAFIOS
+     * ========================= */
+    'inimigos_comuns' => 'nullable|string',
+    'perigos_naturais' => 'nullable|string',
+    'conflitos_internos' => 'nullable|string',
+    'misterios_segredos' => 'nullable|string',
 
-            'locais_aventuras' => 'nullable|string',
-            'npcs_importantes' => 'nullable|string',
-            'recursos_jogadores' => 'nullable|string',
-            'recompensas_tesouros' => 'nullable|string',
-            'imagem' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048'
+    /* =========================
+     * EXPLORAÇÃO E INTERAÇÃO
+     * ========================= */
+    'locais_aventuras' => 'nullable|string',
+    'npcs_importantes' => 'nullable|string',
+    'recursos_jogadores' => 'nullable|string',
+    'recompensas_tesouros' => 'nullable|string',
+
+            // IMAGEM
+            'tipo_imagem' => 'nullable|in:upload,link',
+            'imagem_upload' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
+            'imagem_link' => 'nullable|url',
         ]);
 
-        if ($request->hasFile('imagem')) {
-            $data['imagem'] = $request->file('imagem')->store('cenarios', 'public');
+        // Processar imagem
+        if ($request->filled('tipo_imagem')) {
+            if ($request->tipo_imagem === 'upload' && $request->hasFile('imagem_upload')) {
+                $data['imagem_valor'] = $request->file('imagem_upload')->store('cenarios', 'public');
+                $data['tipo_imagem'] = 'upload';
+            } elseif ($request->tipo_imagem === 'link' && $request->filled('imagem_link')) {
+                $data['imagem_valor'] = $request->imagem_link;
+                $data['tipo_imagem'] = 'link';
+            }
         }
 
         Cenario::create($data);
 
-        return redirect()->route('cenarios.index')->with('success', 'Cenário criado com sucesso!');
+        return redirect()->route('cenarios.index')->with('success', 'Cenario criada com sucesso!');
     }
 
-    // Exibe detalhes de um cenário
-    public function show(Cenario $cenario)
+    // Exibe os detalhes de uma Cenario
+    public function show(Cenario $Cenario)
     {
-        return view('cenarios.show', compact('cenario'));
+        return view('pagina de form show/cenario/painel-form-show', compact('Cenario'));
     }
 
-    // Formulário de edição
-    public function edit(Cenario $cenario)
+    // Formulário para editar uma Cenario
+    public function edit(Cenario $Cenario)
     {
-        return view('cenarios.edit', compact('cenario'));
+        return view('pagina de form edit/cenario/painel-form-edit', compact('Cenario'));
     }
 
-    // Atualiza o cenário
-    public function update(Request $request, Cenario $cenario)
+    // Atualiza a Cenario
+    public function update(Request $request, Cenario $Cenario)
     {
         $data = $request->validate([
-            'nome' => 'required|string|max:255',
-            'tipo' => 'nullable|string|max:255',
-            'ambientacao' => 'nullable|string|max:255',
-            'periodo_temporal' => 'nullable|string|max:255',
+    /* =========================
+     * IDENTIFICAÇÃO
+     * ========================= */
+    'nome' => 'nullable|string|max:255',
+    'tipo' => 'nullable|string|max:255',
+    'ambientacao' => 'nullable|string|max:255',
+    'periodo_temporal' => 'nullable|string|max:255',
 
-            'descricao_fisica' => 'nullable|string',
-            'clima' => 'nullable|string|max:255',
-            'recursos_naturais' => 'nullable|string',
-            'locais_importantes' => 'nullable|string',
+    /* =========================
+     * GEOGRAFIA E AMBIENTE
+     * ========================= */
+    'descricao_fisica' => 'nullable|string',
+    'clima' => 'nullable|string|max:255',
+    'recursos_naturais' => 'nullable|string',
+    'locais_importantes' => 'nullable|string',
 
-            'racas_especies' => 'nullable|string',
-            'sociedade' => 'nullable|string',
-            'crencas_religiao' => 'nullable|string',
-            'linguas_costumes' => 'nullable|string',
+    /* =========================
+     * POPULAÇÃO E CULTURA
+     * ========================= */
+    'racas_especies' => 'nullable|string',
+    'sociedade' => 'nullable|string',
+    'crencas_religiao' => 'nullable|string',
+    'linguas_costumes' => 'nullable|string',
 
-            'eventos_importantes' => 'nullable|string',
-            'conflitos_atuais' => 'nullable|string',
-            'lideres_personagens' => 'nullable|string',
-            'aliancas_inimizades' => 'nullable|string',
+    /* =========================
+     * HISTÓRIA E POLÍTICA
+     * ========================= */
+    'eventos_importantes' => 'nullable|string',
+    'conflitos_atuais' => 'nullable|string',
+    'lideres_personagens' => 'nullable|string',
+    'aliancas_inimizades' => 'nullable|string',
 
-            'nivel_tecnologico' => 'nullable|string|max:255',
-            'presenca_magia' => 'nullable|string|max:255',
-            'instituicoes_magicas_cientificas' => 'nullable|string',
+    /* =========================
+     * MAGIA E TECNOLOGIA
+     * ========================= */
+    'nivel_tecnologico' => 'nullable|string|max:255',
+    'presenca_magia' => 'nullable|string|max:255',
+    'instituicoes_magicas_cientificas' => 'nullable|string',
 
-            'inimigos_comuns' => 'nullable|string',
-            'perigos_naturais' => 'nullable|string',
-            'conflitos_internos' => 'nullable|string',
-            'misterios_segredos' => 'nullable|string',
+    /* =========================
+     * AMEAÇAS E DESAFIOS
+     * ========================= */
+    'inimigos_comuns' => 'nullable|string',
+    'perigos_naturais' => 'nullable|string',
+    'conflitos_internos' => 'nullable|string',
+    'misterios_segredos' => 'nullable|string',
 
-            'locais_aventuras' => 'nullable|string',
-            'npcs_importantes' => 'nullable|string',
-            'recursos_jogadores' => 'nullable|string',
-            'recompensas_tesouros' => 'nullable|string',
-            'imagem' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048'
+    /* =========================
+     * EXPLORAÇÃO E INTERAÇÃO
+     * ========================= */
+    'locais_aventuras' => 'nullable|string',
+    'npcs_importantes' => 'nullable|string',
+    'recursos_jogadores' => 'nullable|string',
+    'recompensas_tesouros' => 'nullable|string',
+
+    /* =========================
+     * IMAGEM (opcional)
+     * ========================= */
+    'imagem_tipo' => 'nullable|in:arquivo,url',
+    'imagem_arquivo' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
+    'imagem_url' => 'nullable|url',
         ]);
 
-        if ($request->hasFile('imagem')) {
-            // Exclui imagem antiga se houver
-            if ($cenario->imagem) {
-                Storage::disk('public')->delete($cenario->imagem);
+        
+        // Processar imagem
+        if ($request->filled('imagem_tipo')) {
+            if ($request->imagem_tipo === 'arquivo' && $request->hasFile('imagem_arquivo')) {
+                // Remove imagem anterior se era arquivo
+                if ($Cenario->imagem_valor && $Cenario->imagem_tipo === 'arquivo') {
+                    Storage::disk('public')->delete($Cenario->imagem_valor);
+                }
+
+                $data['imagem_valor'] = $request->file('imagem_arquivo')->store('cenarios', 'public');
+                $data['imagem_tipo'] = 'arquivo';
+            } elseif ($request->imagem_tipo === 'url' && $request->filled('imagem_url')) {
+                // Remove imagem anterior se era arquivo
+                if ($Cenario->imagem_valor && $Cenario->imagem_tipo === 'arquivo') {
+                    Storage::disk('public')->delete($Cenario->imagem_valor);
+                }
+
+                $data['imagem_valor'] = $request->imagem_url;
+                $data['imagem_tipo'] = 'url';
             }
-
-            $data['imagem'] = $request->file('imagem')->store('cenarios', 'public');
         }
 
-        $cenario->update($data);
+        $Cenario->update($data);
 
-        return redirect()->route('cenarios.show', $cenario)->with('success', 'Cenário atualizado com sucesso!');
+        return redirect()->route('cenarios.show', $Cenario)->with('success', 'Cenario atualizada com sucesso!');
     }
 
-    // Exclui o cenário
-    public function destroy(Cenario $cenario)
+    // Remove a Cenario
+    public function destroy(Cenario $Cenario)
     {
-        // Exclui imagem do storage
-        if ($cenario->imagem) {
-            Storage::disk('public')->delete($cenario->imagem);
+        // Remove imagem do storage se existir (apenas se for arquivo)
+        if ($Cenario->imagem_valor && $Cenario->imagem_tipo === 'arquivo') {
+            Storage::disk('public')->delete($Cenario->imagem_valor);
         }
 
-        $cenario->delete();
+        $Cenario->delete();
 
-        return redirect()->route('cenarios.index')->with('success', 'Cenário excluído com sucesso!');
+        return redirect()->route('cenarios.index')->with('success', 'Cenario excluída!');
     }
 
-    public function exportarPDF(Cenario $cenario)
-    {
-        $pdf = \PDF::loadView('cenarios.show-pdf', compact('cenario'));
-        return $pdf->download('ficha_' . $cenario->nome . '.pdf');
-    }
+    // exportarPDF comentado - requer dependência Barryvdh/DomPDF
+    // public function exportarPDF(Cenario $Cenario)
+    // {
+    //     $pdf = Pdf::loadView('cenarios.show-pdf', compact('Cenario'));
+    //     return $pdf->download('ficha_' . $Cenario->nome . '.pdf');
+    // }
+
 }

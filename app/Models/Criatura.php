@@ -9,44 +9,90 @@ class Criatura extends Model
 {
     use HasFactory;
 
+    protected $table = 'criaturas';
+
     protected $fillable = [
-        // Identificação
-        'nome', 'tipo', 'subtipo', 'alinhamento', 'classe_desafio', 'categoria_perigo',
+        /* =========================
+         * IMAGEM
+         * ========================= */
+        'imagem_tipo',     // arquivo | url
+        'imagem_valor',    // caminho do arquivo ou URL
 
-        // Características físicas
-        'tamanho', 'velocidade', 'aparencia', 'peso_altura', 'localizacao_preferida', 'presenca_ambiental',
+        /* =========================
+         * IDENTIFICAÇÃO
+         * ========================= */ 
+        'nome',
+        'tipo',
+        'subtipo',
+        'alinhamento',
+        'classe_desafio',
+        'categoria_perigo',
 
-        // Atributos
-        'for', 'des', 'con', 'int', 'sab', 'car',
+        /* =========================
+         * CARACTERÍSTICAS FÍSICAS
+         * ========================= */
+        'tamanho',
+        'velocidade',
+        'peso_altura',
+        'aparencia',
+        'presenca_ambiental',
+        'localizacao_preferida',
 
-        // Resistências
-        'resistencias', 'imunidades', 'vulnerabilidades', 'resistencias_condicionais',
+        /* =========================
+         * ATRIBUTOS
+         * ========================= */
+        'for',
+        'des',
+        'con',
+        'int',
+        'sab',
+        'car',
 
-        // Estatísticas de combate
-        'pv', 'ca', 'reacoes', 'condicoes_infligidas',
+        /* =========================
+         * MECÂNICAS GERAIS
+         * ========================= */
+        'iniciativa',
+        'sentidos',
+        'percepcao_passiva',
+        'idiomas',
+        'forma_comunicacao',
 
-        // Ações
-        'ataques_comuns', 'acoes_especiais', 'acoes_lendarias',
+        /* =========================
+         * RESISTÊNCIAS E PERÍCIAS
+         * ========================= */
+        'resistencias',
+        'imunidades',
+        'vulnerabilidades',
+        'testes_resistencia',
+        'pericias',
 
-        // Comportamento e Lore
-        'origem', 'motivacoes', 'habito_social', 'misterios', 'rotina', 'impacto_mundo',
+        /* =========================
+         * COMPORTAMENTO E LORE
+         * ========================= */
+        'origem',
+        'motivacoes',
+        'habito_social',
+        'impacto_mundo',
 
-        // Estágios
-        'descricao_estagios', 'condicoes_transicao', 'estagio_1', 'estagio_2', 'estagio_3',
+        /* =========================
+         * AÇÕES
+         * ========================= */
+        'ataques_comuns',
+        'acoes_especiais',
+        'acoes_lendarias',
 
-        // Habilidades
-        'habilidades_passivas', 'habilidades_ativas',
+        /* =========================
+         * RECOMPENSAS
+         * ========================= */
+        'tesouro',
+        'conhecimento_obtido',
+        'beneficios_temporarios',
 
-        // Interações Narrativas
-        'influencia_jogo', 'conexoes', 'detalhes_cinematicos',
-
-        // Recompensas
-        'tesouro', 'componentes_alquimia', 'conhecimento', 'beneficios_temporarios',
-
-        // Notas adicionais
-        'notas_opcionais', 'habilidades_variantes', 'evolucao', 'impacto_ambiente',
-
-        // Imagem
-        'imagem',
+        /* =========================
+         * NOTAS FINAIS
+         * ========================= */
+        'notas_opcionais',
+        'evolucao',
+        'impacto_ambiente',
     ];
 }

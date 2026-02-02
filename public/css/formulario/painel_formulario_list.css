@@ -1,0 +1,104 @@
+/* =====================================================  RESET GLOBAL DO PAINEL (INTEGRAÇÃO TOTAL À PÁGINA)  ===================================================== */
+
+.panel-list { all: unset; display: block; width: 100%; margin-top: 0; /* Override base .panel to remove extra padding/border on center column */ padding: 0 !important; border: none !important; border-radius: 0 !important; }
+
+/* hide the extra title so the table header sits at the very top of the center column */
+.panel-list .form-title { display: none; margin: 0; padding: 0; height: 0; overflow: hidden; }
+
+/* =====================================================  WRAPPER DA TABELA (SCROLL HORIZONTAL CONTROLADO)  ===================================================== */
+
+.table-wrapper { width: 100%; overflow-x: auto; overflow-y: hidden; }
+
+/* Ensure the table stretches to the edges of the center column */
+.panel-list .table-wrapper { margin: 0; padding: 0; }
+
+.panel-list .excel-table { margin: 0; border-radius: 0; }
+
+/* Force center grid cell (aside) to have no extra inner padding */
+.biblioteca-wrapper > aside.panel-list { padding: 0 !important; }
+
+/* =====================================================  TABELA BASE (ESTILO SISTEMA / ADMIN AAA)  ===================================================== */
+
+.excel-table { width: 100%; border-collapse: collapse; min-width: 720px;
+ font-size: 14px; line-height: 1.4;
+ color: #e5e7eb;
+ background-color: #020617; }
+
+/* =====================================================  CABEÇALHO  ===================================================== */
+
+.excel-table thead { background: linear-gradient(180deg, #0f172a, #020617); }
+
+.excel-table th { padding: 14px 18px;
+ text-align: left; white-space: nowrap;
+ font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+ color: #c7d2fe;
+ border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
+
+/* =====================================================  CÉLULAS  ===================================================== */
+
+.excel-table td { padding: 14px 18px;
+ white-space: nowrap; vertical-align: middle;
+ border-bottom: 1px solid rgba(255, 255, 255, 0.04); }
+
+/* =====================================================  LINHAS  ===================================================== */
+
+.excel-table tbody tr { transition: background-color 0.2s ease, box-shadow 0.2s ease; }
+
+.excel-table tbody tr:hover { background: linear-gradient(   90deg,   rgba(59, 130, 246, 0.14),   rgba(0, 0, 0, 0) );
+ box-shadow: inset 4px 0 0 #3b82f6; }
+
+/* =====================================================  COLUNA DE AÇÕES  ===================================================== */
+
+.col-acoes { width: 260px; text-align: center; }
+
+.acoes { text-align: center; }
+
+/* =====================================================  AÇÕES HORIZONTAIS  ===================================================== */
+
+.acoes-horizontais { display: inline-flex; gap: 10px; align-items: center; justify-content: center; }
+
+/* =====================================================  BOTÕES – BASE  ===================================================== */
+
+.btn-acao { padding: 7px 14px;
+ font-size: 13px; font-weight: 600;
+ border-radius: 6px; border: none; cursor: pointer;
+ color: #ffffff; letter-spacing: 0.03em;
+ display: inline-flex; align-items: center; justify-content: center;
+ transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.12s ease,   opacity 0.12s ease; }
+
+.btn-acao:active { transform: translateY(1px); }
+
+.btn-acao:focus-visible { outline: 2px solid #60a5fa; outline-offset: 2px; }
+
+/* =====================================================  BOTÃO – VISUALIZAR  ===================================================== */
+
+.btn-mostrar { background: linear-gradient(180deg, #475569, #1e293b); }
+
+.btn-mostrar:hover { background: linear-gradient(180deg, #64748b, #334155); }
+
+/* =====================================================  BOTÃO – EDITAR  ===================================================== */
+
+.btn-editar { background: linear-gradient(180deg, #2563eb, #1e40af);
+ box-shadow: 0 6px 18px rgba(37, 99, 235, 0.35); }
+
+.btn-editar:hover { background: linear-gradient(180deg, #3b82f6, #1d4ed8); }
+
+/* =====================================================  BOTÃO – EXCLUIR  ===================================================== */
+
+.btn-excluir { background: linear-gradient(180deg, #b91c1c, #7f1d1d);
+ box-shadow: 0 6px 18px rgba(185, 28, 28, 0.4); }
+
+.btn-excluir:hover { background: linear-gradient(180deg, #dc2626, #991b1b); }
+
+/* =====================================================  ESTADO VAZIO  ===================================================== */
+
+.empty { padding: 60px 24px;
+ text-align: center;
+ font-size: 14px; font-style: italic; color: #94a3b8;
+ background: radial-gradient(   circle at center,   rgba(255, 255, 255, 0.06),   transparent 70% ); }
+
+/* =====================================================  LINKS DENTRO DO EMPTY  ===================================================== */
+
+.empty a { color: #60a5fa; font-weight: 600; text-decoration: underline; }
+
+.empty a:hover { color: #93c5fd; }

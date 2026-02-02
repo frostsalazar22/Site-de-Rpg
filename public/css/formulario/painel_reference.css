@@ -1,0 +1,142 @@
+/* ==============  VARIÁVEIS DE TEMA ============== */
+:root { --bg-main: #020617; --bg-panel: #141f33; --bg-toolbar: #0b1220; --bg-card: #1c2940; --accent: #3fa9f5; --accent-soft: rgba(63, 169, 245, 0.15); --gold: #c9a96a; --text: #e5ecf5; --muted: #9bb0c9; --danger: #ff5c5c; --border: #24375a; }
+
+/* ==============  PAINEL REFERENCE CONTAINER ============== */
+.reference-panel { display: flex; flex-direction: column; width: 100%; height: 100%; background: var(--bg-panel); border: none; overflow: hidden; }
+
+/* ==============  TOOLBAR ============== */
+.panel-toolbar { padding: 10px 14px; background: var(--bg-toolbar); border-bottom: 1px solid var(--border); flex-shrink: 0; }
+
+.search-box input { width: 100%; padding: 9px; background: var(--bg-main); border: 1px solid var(--border); border-radius: 8px; color: var(--text); font-size: 0.8em; margin-bottom: 8px; }
+
+.search-box input::placeholder { color: var(--muted); }
+
+.filters { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
+
+.filters select { background: var(--bg-main); border: 1px solid var(--border); color: var(--text); border-radius: 6px; padding: 6px; font-size: 0.75em; }
+
+.filters select option { background: var(--bg-main); color: var(--text); }
+
+/* ==============  CONTEÚDO ============== */
+.panel-content { flex: 1; padding: 14px; overflow-y: auto; }
+
+/* ==============  LISTA DE CRIATURAS ============== */
+.creature-list { list-style: none; }
+
+.creature-list li { background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px; padding: 10px; margin-bottom: 8px; cursor: pointer; transition: all 0.15s ease; display: flex; gap: 10px; align-items: center; }
+
+.creature-list li:hover { transform: translateY(-2px); border-color: var(--accent); }
+
+.creature-list li img { width: 50px; height: 50px; border-radius: 8px; object-fit: cover; flex-shrink: 0; }
+
+.creature-list .info { flex: 1; min-width: 0; }
+
+.creature-list .info strong { display: block; font-weight: 600; font-size: 0.85em; color: var(--text); margin-bottom: 2px; }
+
+.creature-list .info span { display: block; font-size: 0.7em; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.creature-list .empty { text-align: center; color: var(--muted); font-size: 0.75em; padding: 20px; }
+
+/* ==============  PERFIL DA CRIATURA ============== */
+.creature-profile { display: none; }
+
+.profile-header { display: flex; justify-content: space-between; margin-bottom: 8px; }
+
+.back-btn { background: none; border: none; color: var(--accent); font-size: 0.8em; cursor: pointer; transition: color 0.15s; }
+
+.back-btn:hover { color: var(--gold); }
+
+.profile-actions { display: flex; gap: 6px; }
+
+.icon-btn { background: var(--bg-card); border: 1px solid var(--border); border-radius: 6px; padding: 4px 6px; font-size: 0.75em; cursor: pointer; color: var(--gold); transition: all 0.15s; }
+
+.icon-btn:hover { border-color: var(--accent); }
+
+.icon-btn.active { border-color: var(--accent); color: var(--accent); }
+
+/* ==============  CAPA ============== */
+.creature-cover { position: relative; border-radius: 12px; overflow: hidden; margin-bottom: 12px; }
+
+.creature-cover img { width: 100%; height: 250px; object-fit: cover; }
+
+.cover-overlay { position: absolute; bottom: 0; width: 100%; padding: 10px; background: linear-gradient(transparent, rgba(0, 0, 0, 0.85)); }
+
+.cover-overlay h3 { font-size: 1em; color: #fff; margin: 0; }
+
+.cover-overlay span { display: block; font-size: 0.7em; color: var(--gold); margin-top: 4px; }
+
+.cr-badge { display: inline-block; border: 1px solid var(--gold); padding: 2px 6px; border-radius: 6px; font-size: 0.65em; }
+
+/* ==============  INFO RÁPIDA ============== */
+.info-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 10px; }
+
+.info-grid div { background: var(--bg-card); border-radius: 8px; padding: 6px; text-align: center; font-size: 0.7em; }
+
+.info-grid strong { display: block; color: var(--gold); }
+
+/* ==============  BLOCOS DE CONTEÚDO ============== */
+.block { margin-top: 12px; }
+
+.block h4 { font-size: 0.85em; margin-bottom: 6px; color: var(--gold); }
+
+.detail-row { display: flex; flex-direction: column; background: var(--bg-card); padding: 8px; border-radius: 6px; margin-bottom: 4px; font-size: 0.75em; line-height: 1.4; }
+
+.detail-row strong { color: var(--gold); margin-bottom: 2px; }
+
+.detail-row span { color: var(--text); word-wrap: break-word; }
+
+.lore-text { background: var(--bg-card); padding: 8px; border-radius: 6px; margin-top: 6px; font-size: 0.75em; line-height: 1.5; }
+
+.lore-text p { margin: 0; color: var(--muted); }
+
+.averages-block { background: var(--accent-soft); border: 1px solid rgba(63, 169, 245, 0.3); border-radius: 10px; padding: 8px; font-size: 0.7em; color: var(--muted); }
+
+/* ==============  STATS ============== */
+.stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+
+.stats-grid div { background: var(--bg-card); border-radius: 8px; padding: 6px; text-align: center; font-size: 0.7em; font-weight: 600; }
+
+/* ==============  HABILIDADES ============== */
+.ability-list { list-style: none; }
+
+.ability-list li { background: var(--bg-card); padding: 6px 8px; border-radius: 6px; margin-bottom: 4px; font-size: 0.7em; }
+
+/* ==============  SCROLLBAR ============== */
+.panel-content::-webkit-scrollbar { width: 6px; }
+
+.panel-content::-webkit-scrollbar-track { background: transparent; }
+
+.panel-content::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.1); border-radius: 3px; }
+
+.panel-content::-webkit-scrollbar-thumb:hover { background: rgba(255, 255, 255, 0.2); }
+
+/* ==============  MODO COMPACTO ============== */
+.reference-panel.compact .lore-block,
+.reference-panel.compact .averages-block,
+.reference-panel.compact .compact-hide { display: none; }
+
+/* ==============  COMPARAÇÃO ============== */
+.compare-view { display: none; flex-direction: column; height: 100%; padding: 0; }
+
+.compare-header { display: flex; align-items: center; gap: 10px; padding: 12px 14px; background: var(--bg-toolbar); border-bottom: 1px solid var(--border); flex-shrink: 0; }
+
+.compare-header h3 { font-size: 0.9em; color: var(--gold); margin: 0; flex: 1; }
+
+.compare-images { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 12px 14px; flex-shrink: 0; }
+
+.compare-images img { width: 100%; height: 120px; object-fit: cover; border-radius: 8px; border: 1px solid var(--border); background: var(--bg-card); }
+
+.compare-table { flex: 1; display: flex; flex-direction: column; gap: 6px; padding: 0 14px 14px 14px; overflow-y: auto; }
+
+.compare-row { display: grid; grid-template-columns: 80px 1fr 1fr; gap: 6px; }
+
+.compare-cell { background: var(--bg-card); border: 1px solid var(--border); border-radius: 6px; padding: 8px; font-size: 0.7em; line-height: 1.3; word-wrap: break-word; }
+
+.compare-cell.label { text-align: center; font-weight: 600; color: var(--gold); background: linear-gradient(180deg, var(--bg-toolbar), var(--bg-card)); }
+
+.compare-cell.value { color: var(--text); }
+
+/* ==============  RESPONSIVO ============== */
+@media (max-width: 1200px) { .reference-panel {   width: 300px; } }
+
+@media (max-width: 768px) { .reference-panel {   display: none; } }

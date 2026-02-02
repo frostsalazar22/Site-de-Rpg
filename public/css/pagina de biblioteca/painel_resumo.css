@@ -1,0 +1,71 @@
+/* ==================== VARIÁVEIS ==================== */
+:root { --bg-main: #0b0f16; --bg-soft: #111827; --border-soft: rgba(255, 255, 255, 0.06); --text-main: #ffffff; --text-muted: #9ca3af; }
+
+/* ==================== PAINEL DIREITO ==================== */
+.painel-resumo { background: linear-gradient(180deg, #0b0f16, #05070d); padding: 25px; box-sizing: border-box; border-left: 1px solid var(--border-soft); overflow-y: auto; display: flex; flex-direction: column; height: 100%; }
+/* ==================== SEÇÕES ==================== */
+.resumo-section { margin-bottom: 28px; }
+
+.resumo-title { font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 14px; }
+
+.resumo-title.alert { color: #d4af37; }
+
+/* ==================== GRID DE RESUMO ==================== */
+.resumo-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+
+.resumo-card { border-radius: 14px; padding: 14px; text-align: center; background: linear-gradient(   145deg,   rgba(255, 255, 255, 0.05),   rgba(255, 255, 255, 0.01) ); border: 1px solid var(--border-soft); }
+
+.resumo-card .value { font-size: 24px; font-weight: 700; }
+
+.resumo-card .label { font-size: 11px; opacity: 0.75; }
+
+/* VARIAÇÕES */
+.resumo-card.blue { background: linear-gradient(135deg, #1e3a8a, #1e40af); }
+.resumo-card.green { background: linear-gradient(135deg, #065f46, #047857); }
+.resumo-card.purple { background: linear-gradient(135deg, #5b21b6, #6d28d9); }
+.resumo-card.red { background: linear-gradient(135deg, #7f1d1d, #991b1b); }
+
+/* ==================== MINI CARDS ==================== */
+.mini-cards { display: flex; gap: 12px; margin-top: 14px; }
+
+.mini-card { flex: 1; background: linear-gradient(180deg, var(--bg-soft), var(--bg-main)); border-radius: 12px; padding: 12px; font-size: 12px; border: 1px solid var(--border-soft); }
+
+.mini-title { font-size: 10px; text-transform: uppercase; color: var(--text-muted); }
+
+/* ==================== ALERTAS ==================== */
+.alert-list { display: flex; flex-direction: column; gap: 10px; /* limitar a exibição de até 5 avisos, ativar scroll se houver mais */ max-height: calc(5 * 66px); overflow-y: auto; padding-right: 6px; }
+
+.alert-list.has-scroll { padding-right: 4px; }
+
+.alert-card { position: relative; padding: 14px; border-radius: 12px; margin: 0; font-size: 13px; background: linear-gradient(   135deg,   rgba(212, 175, 55, 0.12),   rgba(212, 175, 55, 0.04) ); border: 1px solid rgba(212, 175, 55, 0.25); min-height: 56px; display: flex; align-items: center; }
+
+.alert-card.red { background: linear-gradient(135deg, #3a0d0d, #5a1414); border-color: rgba(255, 80, 80, 0.3); }
+
+.alert-card.purple { background: linear-gradient(135deg, #2a145f, #3d1f78); }
+
+.alert-card .badge { position: absolute; right: 14px; top: 14px; font-weight: 700; }
+
+/* custom scrollbar for alert list */
+.alert-list::-webkit-scrollbar { width: 8px; }
+.alert-list::-webkit-scrollbar-thumb { background: rgba(99, 102, 241, 0.18); border-radius: 8px; }
+.alert-list::-webkit-scrollbar-track { background: transparent; }
+
+/* ==================== ATIVIDADE ==================== */
+.activity-list { list-style: none; padding: 0; margin: 0; }
+
+.activity-list li { padding: 10px 0; font-size: 13px; border-bottom: 1px solid var(--border-soft); }
+
+.activity-list span { display: block; font-size: 11px; color: var(--text-muted); }
+
+/* ==================== RODAPÉ ==================== */
+.footer-stats { display: flex; gap: 12px; margin-top: auto; /* empurra para o rodapé do painel */ }
+
+.footer-card { flex: 1; background: linear-gradient(180deg, var(--bg-soft), var(--bg-main)); border-radius: 14px; padding: 14px; text-align: center; border: 1px solid var(--border-soft); }
+
+.big { font-size: 22px; font-weight: 700; }
+
+.small { font-size: 11px; color: var(--text-muted); }
+
+/* STATUS */
+.green-text { color: #5eead4; }
+.blue-text { color: #3b82f6; }

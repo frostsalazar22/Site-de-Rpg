@@ -6,41 +6,81 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    public function up()
+    public function up(): void
     {
         Schema::create('magias', function (Blueprint $table) {
             $table->id();
-            $table->string('nome'); // Nome da Magia
-            $table->string('escola'); // Ex.: Evocação, Necromancia
-            $table->integer('nivel'); // Ex.: Magia de 3º nível
-            $table->string('classe_usuario'); // Ex.: Magos, Clérigos
-            $table->boolean('verbais')->default(false); // Se requer palavras mágicas
-            $table->boolean('somaticos')->default(false); // Se requer gestos
-            $table->text('materiais')->nullable(); // Lista de itens necessários (antes json)
-            $table->string('area_efeito')->nullable(); // Ex.: 20 metros de raio
-            $table->string('duracao')->nullable(); // Ex.: Instantâneo, 1 minuto
-            $table->text('descricao'); // O que a magia faz
-            $table->string('dano_beneficio')->nullable(); // Ex.: 6d6 de dano
-            $table->string('alvo')->nullable(); // Ex.: Uma criatura
-            $table->boolean('ritual')->default(false); // Se pode ser lançado como ritual
-            $table->text('resistencia')->nullable(); // Ex.: {"tipo": "Sabedoria", "cd": 15} (antes json)
-            $table->string('interrupcoes')->nullable(); // Ex.: Falha com distração
-            $table->text('aprimoramento')->nullable(); // Efeitos adicionais ao usar níveis superiores
-            $table->string('custo_conjuracao')->nullable(); // Ex.: Sacrifício de PV
-            $table->text('falhas_criticas')->nullable(); // O que acontece ao falhar
-            $table->text('contraindicacoes')->nullable(); // Ex.: Afeta aliados
-            $table->text('variacoes_regionais')->nullable(); // Alterações baseadas no local
-            $table->string('imagem')->nullable();
+
+            /* =========================
+             * IMAGEM
+             * ========================= */
+            // upload | link (controle de formulário)
+            $table->enum('tipo_imagem', ['upload', 'link'])->nullable();
+
+            // arquivo = upload | url = link externo
+            $table->enum('imagem_tipo', ['arquivo', 'url'])->nullable();
+            $table->text('imagem_valor')->nullable();
+
+
+            /* =========================
+             * IDENTIFICAÇÃO
+             * ========================= */
+            $table->string('nome');
+            $table->string('escola')->nullable();
+            $table->integer('nivel')->nullable();
+            $table->string('classe_usuario')->nullable();
+            $table->string('origem_magia')->nullable();
+            $table->string('escala_magia')->nullable();
+
+            /* =========================
+             * CONJURAÇÃO
+             * ========================= */
+            $table->string('acao_conjuracao')->nullable();
+            $table->string('custo_conjuracao')->nullable();
+            $table->boolean('ritual')->default(false);
+
+            /* =========================
+             * COMPONENTES
+             * ========================= */
+            $table->boolean('verbal')->default(false);
+            $table->boolean('somatico')->default(false);
+            $table->text('material')->nullable();
+
+            /* =========================
+             * EFEITOS
+             * ========================= */
+            $table->string('alvo')->nullable();
+            $table->string('area_efeito')->nullable();
+            $table->string('duracao')->nullable();
+            $table->string('tipo_efeito')->nullable();
+            $table->text('efeito_principal')->nullable();
+
+            /* =========================
+             * RESISTÊNCIAS E LIMITES
+             * ========================= */
+            $table->text('resistencia')->nullable();
+            $table->string('limites_uso')->nullable();
+            $table->string('interrupcoes')->nullable();
+
+            /* =========================
+             * RISCOS E CONSEQUÊNCIAS
+             * ========================= */
+            $table->text('falha_critica')->nullable();
+            $table->text('custo_narrativo')->nullable();
+            $table->text('rastro_magico')->nullable();
+
+            /* =========================
+             * EVOLUÇÃO E VÍNCULO
+             * ========================= */
+            $table->text('aprimoramento')->nullable();
+            $table->text('vinculo')->nullable();
+            $table->text('variacoes_regionais')->nullable();
+
             $table->timestamps();
         });
     }
 
-    /**
-     * Reverse the migrations.
-     *
-     * @return void
-     */
-    public function down()
+    public function down(): void
     {
         Schema::dropIfExists('magias');
     }
