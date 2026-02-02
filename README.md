@@ -1,230 +1,389 @@
-# 🌟 Projeto Site de RPG - Enciclopédia Interativa
+# 🌟 Projeto Site de RPG — Enciclopédia Interativa
 
-Este é um site privado de RPG desenvolvido com **Laravel** e **XAMPP**, com o objetivo de funcionar como um guia interativo para campanhas e sessões. Nele, os usuários podem **criar, visualizar, editar e excluir** diversos tipos de elementos do mundo de RPG.
+Enciclopédia interativa para campanhas de RPG, desenvolvida com **Laravel**, focada em organização de conteúdo, gestão de entidades e um **Simulador de Sessões** integrado.
 
+O projeto funciona como uma base central para mestres e jogadores criarem, editarem e consultarem informações do mundo do jogo em tempo real.
+
+📄 **Documentação teórica:**  
 📄 [Parte Teórica do Projeto (Google Docs)](https://docs.google.com/document/d/1E-8c-KsfJjHO_dufxeVh4K3JEJkoXMRokEeYSCTLty8/edit?usp=sharing)
 
 ---
 
 ## 📌 Funcionalidades Principais
 
-O site suporta os seguintes tipos de registros:
+O sistema oferece **CRUD completo** para as seguintes entidades:
 
-- 🐉 **Criaturas**
-- 🗡️ **Equipamentos**
-- 🧙‍♂️ **Personagens**
-- ✨ **Magias**
-- 🎯 **Habilidades**
-- 🌍 **Cenários**
+- **Criaturas** 
+- **Equipamentos** 
+- **Personagens** 
+- **Magias** 
+- **Habilidades** 
+- **Cenários**
 
-Para **cada tipo de conteúdo**, o usuário pode:
+Para cada entidade é possível: **criar, visualizar, editar, excluir e exportar dados**.
 
-- ✅ Criar um novo item  
-- ✅ Visualizar informações detalhadas ao clicar no card  
-- ✅ Editar os dados existentes  
-- ✅ Deletar da tabela o item  
+---
+
+## 🎮 Simulador de Sessões (Integrado)
+
+O projeto inclui um **Simulador de RPG**, com layout dividido em painéis e sistema de abas:
+
+- Chat de sessão  
+- Fichas de personagens  
+- Mapa interativo  
+- Música ambiente  
+- Configurações da sessão  
+- Painel de iniciativa  
+
+🔧 Algumas interações avançadas seguem em desenvolvimento, mas a estrutura base já está integrada ao sistema.
 
 ---
 
 ## 💾 Funcionalidade Extra: Exportação e Importação de Dados
 
-O sistema possui uma funcionalidade para **salvar todos os dados de Criaturas, Equipamentos e Personagens** em um único arquivo **Seeder**, facilitando backup e portabilidade.
+O sistema utiliza **JSON** como formato oficial de **backup e restauração**.
 
+### 📤 Exportação
+Gera um arquivo `.json` contendo:
+- Criaturas  
+- Equipamentos  
+- Personagens  
+- Magias  
+- Habilidades  
+- Cenários  
 
+### 📥 Importação
+- Lê o arquivo `.json`
+- Insere ou atualiza os registros no banco de dados
+- Disponível via interface administrativa ou controller dedicado
 
+📌 **Observação:**  
+O fluxo antigo baseado em Seeder PHP (`GuiaRPGSeeder.php`) foi mantido apenas como referência histórica.  
+O método ativo e recomendado é **JSON**.
 
+**Controllers relacionados:**
+- `ExportSeederController`
+- `SeederExecController`
+
+---
+
+## 📑 Estrutura de Páginas (HTML/CSS)
+
+Conjunto de páginas desenvolvidas em **HTML e CSS**, com **layout e identidade visual definidos**.  
+Algumas páginas encontram-se em estágio **beta**, já estilizadas e com conteúdo informativo, porém **ainda sem integração funcional completa com o backend**.
+
+- ℹ️ **Página de Informações** *(Conteúdo institucional e estilização inicial)*
+- 🔐 **Página de Login** *(layout pronto e fluxo visual definido)*
+- 📝 **Página de Registro** *(layout pronto e estrutura de formulário)*
+- ⚙️ **Página de Opções** *(interface de configurações e navegação)*
+- 🎮 **Página de Simulação / Partida** *(beta — estrutura visual do modo de jogo)*
+- 📚 **Página de Biblioteca** *(funcional — listagem e visualização de entidades)*
+- 👤 **Página de Perfil** *(layout de perfil e informações básicas do usuário)*
+
+---
+
+## 🆕 Melhorias e Refatorações
+
+- Simulador importado e integrado ao fluxo principal
+- Novo modelo `ChatMessage` para mensagens em sessão
+- Padronização de nomenclatura (`Player` → `Personagem`)
+- Controllers especializados por responsabilidade
+- Views, CSS e JS modularizados por página/componente
+- Layout mestre com divisão em **3 painéis (20% / 60% / 20%)**
+
+---
 
 ## 🚀 Como rodar o projeto localmente
 
 Caso você tenha acabado de clonar este repositório, siga os passos abaixo para configurar o ambiente:
 
-### 1️⃣ Instale as dependências do PHP
+### 1 Instale as dependências do PHP
 composer install
-### 2️⃣ Instale as dependências de front-end (se houver)
-npm install
-### 3️⃣ Configure o arquivo `.env`
+### 2 Configure o arquivo `.env`
 Copie o arquivo de exemplo e edite as informações do banco de dados conforme necessário:
 cp .env.example .env
-### 4️⃣ Gere a chave da aplicação
+### 3 Gere a chave da aplicação
 php artisan key:generate
-### 5️⃣ Execute as migrações para criar as tabelas no banco
+### 4 Execute as migrações para criar as tabelas no banco "tem que estar com o xammp ativo"
 php artisan migrate
-### 6️⃣ Inicie o servidor local
+### 5 Inicie o servidor local
 php artisan serve
-
-
-
-
-
-
-### ✅ Como salvar os dados atuais
-
-Um botão no site gera automaticamente um seeder com todos os registros, localizado em:
-
-```
-
-database/seeders/GuiaRPGSeeder.php
-
-````
-
-### 🔄 Como restaurar os dados usando o seeder
-
-Caso as tabelas sejam apagadas ou o sistema precise ser reiniciado, basta executar o comando abaixo:
-
-```bash
-php artisan db:seed --class=GuiaRPGSeeder
-````
 
 ---
 
 ## ⚙️ Tecnologias Utilizadas
 
 * Laravel
+* PHP
 * XAMPP
 * HTML
 * CSS
+* JavaScript
 
 ---
 
-## 📑 Estrutura de Páginas (HTML/CSS)
-
-Novas páginas desenvolvidas em **HTML e CSS**, já estilizadas e com informações, porém ainda **sem integração funcional**:
-
-* ℹ️ **Página de Informações** *(beta – estilização inicial e informações básicas)*
-* 🔐 **Página de Login** *(beta – estilização inicial e informações básicas)*
-* 📝 **Página de Registro** *(beta – estilização inicial e informações básicas)*
-* ⚙️ **Página de Opções** *(beta – estilização inicial e informações básicas)*
-* 🎮 **Página de Simulação/Partida** *(beta – estilização inicial e informações básicas)*
-* 🎮 **Página de Biblioteca** *(funcional)*
-* 👤 **Página de Perfil** *(beta – estilização inicial e informações básicas)*
-
-Protótipos desenvolvidos offline durante pausa de commits:
-
-* 7 modelos adicionais de páginas (em estudo)
-* 2 modelos de **cards para a página de biblioteca**
-
----
-
-## 🚧 Status do Projeto
-
-### Backend (Laravel/XAMPP)
-
-* ✅ **Criaturas**
-* ✅ **Equipamentos**
-* ✅ **Personagens**
-* ✅ **Magias**
-* ✅ **Habilidades**
-* ✅ **Cenários**
-
-  * CRUD completo
-  * Exportação/importação via Seeder
-
-### Frontend (HTML/CSS)
-
-* 🚧 Informações  *(beta, em andamento)*
-* 🚧 Login  *(beta, em andamento)*
-* 🚧 Registro  *(beta, em andamento)*
-* 🚧 Opções  *(beta, em andamento)*
-* 🚧 Simulação/Partida *(beta, em andamento)*
-* 🚧 Biblioteca  *(Funcional)*
-* 🚧 Perfil *(beta, em andamento)*
-
----
 
 ## 📁 Estrutura de Diretórios (Atual)
 
-```
-seu-projeto/
+```text
+Arquitetura do Projeto/
 ├── app/
 │   ├── Http/
 │   │   └── Controllers/
+│   │       ├── AbaChatController.php
+│   │       ├── BibliotecaController.php
 │   │       ├── CenarioController.php
 │   │       ├── Controller.php
 │   │       ├── CriaturaController.php
 │   │       ├── EquipamentoController.php
 │   │       ├── ExportSeederController.php
 │   │       ├── HabilidadeController.php
-│   │       ├── HomeController.php
 │   │       ├── MagiaController.php
-│   │       ├── PlayerController.php
+│   │       ├── MapController.php
+│   │       ├── PaginasController.php
+│   │       ├── PerfilController.php
+│   │       ├── PersonagemController.php
 │   │       ├── SeederExecController.php
-│   │       ├── SidebarDireitaController.php
-│   └── Models/
-│       └── Cenario.php
-│       ├── Criatura.php
-│       ├── Equipamento.php
-│       ├── Habilidade.php
-│       ├── Magia.php
-│       ├── Player.php
+│   │       └── SimuladorController.php
+│   ├── Models/
+│   │   ├── Cenario.php
+│   │   ├── ChatMessage.php
+│   │   ├── Criatura.php
+│   │   ├── Equipamento.php
+│   │   ├── Habilidade.php
+│   │   ├── Magia.php
+│   │   ├── Personagem.php
+│   │   └── User.php
+│   └── Providers/
+│       └── AppServiceProvider.php
 ├── database/
+│   ├── factories/
+│   │   └── UserFactory.php
 │   ├── migrations/
-│   │   ├── xxxx_xx_xx_xxxxxx_create_criaturas_table.php
-│   │   ├── xxxx_xx_xx_xxxxxx_create_equipamentos_table.php
-│   │   ├── xxxx_xx_xx_xxxxxx_create_players_table.php
-│   │   ├── xxxx_xx_xx_xxxxxx_create_magias_table.php
-│   │   ├── xxxx_xx_xx_xxxxxx_create_habilidades_table.php
-│   │   └── xxxx_xx_xx_xxxxxx_create_cenarios_table.php
+│   │   ├── 2025_07_01_215017_create_equipamentos_table.php
+│   │   ├── 2025_07_01_215035_create_criaturas_table.php
+│   │   ├── 2025_07_01_215111_create_personagens_table.php
+│   │   ├── 2025_07_01_221812_create_cenarios_table.php
+│   │   ├── 2025_07_01_221838_create_magias_table.php
+│   │   ├── 2025_07_01_221915_create_habilidades_table.php
+│   │   └── 2026_01_31_000000_create_chat_messages_table.php
 │   └── seeders/
-│       └── GuiaRPGSeeder.php
 ├── public/
-│   └── css/
-│       ├── buttons.css
-│       ├── ficha.create.css
-│       ├── ficha.view.css
-│       ├── home.css
-│       ├── sidebar-direita.css
-│       ├── sidebar-esquerda.css
-│   └── js/
-│       └── home.js
+│   ├── css/
+│   │   ├── formulario/
+│   │   │   ├── layout_mestre_formulario_create.css
+│   │   │   ├── layout_mestre_formulario_edit.css
+│   │   │   ├── layout_mestre_formulario_list.css
+│   │   │   ├── layout_mestre_formulario_show.css
+│   │   │   ├── painel_acoes_simples.css
+│   │   │   ├── painel_acoes.css
+│   │   │   ├── painel_bestiario_extras.css
+│   │   │   ├── painel_bestiario.css
+│   │   │   ├── painel_contexto.css
+│   │   │   ├── painel_formulario_create.css
+│   │   │   ├── painel_formulario_edit.css
+│   │   │   ├── painel_formulario_list.css
+│   │   │   ├── painel_formulario_pdf.css
+│   │   │   ├── painel_formulario_show.css
+│   │   │   ├── painel_menu.css
+│   │   │   └── painel_reference.css
+│   │   ├── pagina de biblioteca/
+│   │   │   ├── card_compacto.css
+│   │   │   ├── card_lista.css
+│   │   │   ├── cards_base.css
+│   │   │   ├── layout_biblioteca.css
+│   │   │   ├── menu.css
+│   │   │   ├── painel_resumo.css
+│   │   ├── pagina de info/
+│   │   │   └── pagina_informacao.css
+│   │   ├── pagina de login/
+│   │   │   └── pagina_login.css
+│   │   ├── pagina de modosimulador/
+│   │   │   └── pagina_modosimulador.css
+│   │   ├── pagina de opçoes/
+│   │   │   └── pagina_opcoes.css
+│   │   ├── pagina de perfil/
+│   │   │   └── pagina_perfil.css
+│   │   └── pagina de simulador/
+│   │       ├── components/
+│   │       │   ├── chat-message-card.css
+│   │       │   └── user-avatar-card.css
+│   │       ├── modules/
+│   │       │   ├── aba-chat.css
+│   │       │   ├── aba-config.css
+│   │       │   ├── aba-ficha.css
+│   │       │   ├── aba-mapa.css
+│   │       │   └── aba-music.css
+│   │       ├── pages/
+│   │       │   ├── character-sheet.css
+│   │       ├── panels/
+│   │       │   ├── Painel-Iniciativa.css
+│   │       │   ├── Painel-Interação.css
+│   │       │   ├── Painel-Mapa.css
+│   │       ├── responsive/
+│   │       │   ├── scale-large.css
+│   │       │   ├── scale-medium.css
+│   │       │   ├── scale-small.css
+│   │       │   ├── scale-xlarge.css
+│   │       └── layout_mestre_simulador.css
+│   ├── js/
+│   │   ├── pagina de biblioteca/
+│   │   │   ├── menu.js
+│   │   │   ├── painel_resumo.js
+│   │   │   ├── view-mode.js
+│   │   ├── pagina de formulario/
+│   │   │   ├── imagem-toggle.js
+│   │   │   ├── modal_acoes.js
+│   │   │   ├── painel_acoes.js
+│   │   │   ├── painel_reference.js
+│   │   │   ├── set-base.js
+│   │   ├── pagina de info/
+│   │   │   ├── pagina_informacao.js
+│       └── pagina de simulador/
+│           ├── mapa/
+│           │   ├── input-core.js
+│           │   ├── map-core.js
+│           │   ├── mapa.js
+│           │   ├── timeline.js
+│           │   └── token-core.js
+│           └── modules/
+│               ├── aba_chat.js
+│               ├── aba_config.js
+│               ├── aba_fichas.js
+│               ├── aba_mapas.js
+│               ├── aba_musicas.js
+│   │   │   ├── css-loader.js
+│   │   │   ├── ficha.js
+│   │   │   ├── iniciativa.js
+│   │   │   ├── interacoes.js
+│   │   │   ├── scale-by-screen.js
+│   │   │   ├── scale-fix.js
 ├── resources/
+│   ├── css/
+│   │   └── app.css
+│   ├── js/
+│   │   ├── app.js
+│   │   └── bootstrap.js
 │   └── views/
-│       └── cenarios/
+│       ├── layouts/
+│       │   ├── app.blade.php
+│       │   └── simulador.blade.php
+│       ├── pagina de biblioteca/
+│       │   ├── index.blade.php
+│       │   └── partes/
+│       │       ├── cards.blade.php
+│       │       ├── menu.blade.php
+│       │       └── resumo.blade.php
+│       ├── pagina de form create/
+│       │   ├── cenario/
+│       │       ├── painel-form-create.blade.php
+│       │   ├── criatura/
+│       │       ├── painel-form-create.blade.php
+│       │   ├── equipamento/
+│       │       ├── painel-form-create.blade.php
+│       │   ├── habilidade/
+│       │       ├── painel-form-create.blade.php
+│       │   ├── magia/
+│       │       ├── painel-form-create.blade.php
+│       │   └── personagem/
+│       │       ├── painel-form-create.blade.php
+│       │   ├── index.blade.php
+│       ├── pagina de form edit/
+│       │   ├── cenario/
+│       │       ├── painel-form-edit.blade.php
+│       │   ├── criatura/
+│       │       ├── painel-form-edit.blade.php
+│       │   ├── equipamento/
+│       │       ├── painel-form-edit.blade.php
+│       │   ├── habilidade/
+│       │       ├── painel-form-edit.blade.php
+│       │   ├── magia/
+│       │       ├── painel-form-edit.blade.php
+│       │   └── personagem/
+│       │       ├── painel-form-edit.blade.php
+│       │   ├── index.blade.php
+│       ├── pagina de form list/
+│       │   ├── cenario/
+│       │       ├── painel-form-list.blade.php
+│       │   ├── criatura/
+│       │       ├── painel-form-list.blade.php
+│       │   ├── equipamento/
+│       │       ├── painel-form-list.blade.php
+│       │   ├── habilidade/
+│       │       ├── painel-form-list.blade.php
+│       │   ├── magia/
+│       │       ├── painel-form-list.blade.php
+│       │   └── personagem/
+│       │       ├── painel-form-list.blade.php
+│       │   ├── index.blade.php
+│       ├── pagina de form pdf/
+│       │   ├── cenario/
+│       │       ├── painel-form-pdf.blade.php
+│       │   ├── criatura/
+│       │       ├── painel-form-pdf.blade.php
+│       │   ├── equipamento/
+│       │       ├── painel-form-pdf.blade.php
+│       │   ├── habilidade/
+│       │       ├── painel-form-pdf.blade.php
+│       │   ├── magia/
+│       │       ├── painel-form-pdf.blade.php
+│       │   └── personagem/
+│       │       ├── painel-form-pdf.blade.php
+│       │   ├── index.blade.php
+│       ├── pagina de form show/
+│       │   ├── cenario/
+│       │       ├── painel-form-show.blade.php
+│       │   ├── criatura/
+│       │       ├── painel-form-show.blade.php
+│       │   ├── equipamento/
+│       │       ├── painel-form-show.blade.php
+│       │   ├── habilidade/
+│       │       ├── painel-form-show.blade.php
+│       │   ├── magia/
+│       │       ├── painel-form-show.blade.php
+│       │   └── personagem/
+│       │       ├── painel-form-show.blade.php
+│       │   ├── index.blade.php
+│       ├── pagina de info/
+│       │   └── index.blade.php
+│       ├── pagina de modosimulador/
+│       │   └── index.blade.php
+│       ├── pagina de opcoes/
+│       │   └── index.blade.php
+│       ├── pagina de perfil/
+│       │   └── index.blade.php
+│       └── pagina de simulador/
+│           ├── chat/
+│           │   └── card-ficha.blade.php
+│           ├── includes/
+│           │   └── Interacoes/
+│           │       ├── _abas.blade.php
+│           │       ├── _chat.blade.php
+│           │       ├── _config.blade.php
+│           │       ├── _fichas.blade.php
+│           │       ├── _mapas.blade.php
+│           │       └── _musicas.blade.php
+│           │   └── mapa/
+│           │       ├── _timeline.blade.php
+│           │   └── Totens/
+│           │       ├── Totens.blade.php
+│           │   └── CardAvatar.blade.php
+│           │   └── Ficha.blade.php
+│           │   └── Iniciativa.blade.php
+│           │   └── Interacoes.blade.php
+│           ├── Map.blade.php
+│           │   └── Map.blade.php
 │           ├── index.blade.php
-│           ├── create.blade.php
-│           ├── edit.blade.php
-│           └── show.blade.php
-│       └── criaturas/
-│           ├── index.blade.php
-│           ├── create.blade.php
-│           ├── edit.blade.php
-│           └── show.blade.php
-│       └── equipamentos/
-│           ├── index.blade.php
-│           ├── create.blade.php
-│           ├── edit.blade.php
-│           └── show.blade.php
-│       └── habilidades/
-│           ├── index.blade.php
-│           ├── create.blade.php
-│           ├── edit.blade.php
-│           └── show.blade.php
-│       └── layouts/
-│           └── app.blade.php
-│       └── magias/
-│           ├── index.blade.php
-│           ├── create.blade.php
-│           ├── edit.blade.php
-│           └── show.blade.php
-│       └── players/
-│           ├── index.blade.php
-│           ├── create.blade.php
-│           ├── edit.blade.php
-│           └── show.blade.php
 │       └── sidebar/
-│           ├── right.blade.php
-│       ├── home.blade.php
-├── routes/
-│   └── web.php
-```
+│           └── painel-acoes.blade.php
+│           └── painel-bestiario.blade.php
+│           └── painel-contexto.blade.php
+│           └── painel-menu.blade.php
+│           └── painel-reference.blade.php
+└── routes/
+    └── console.php
+    ├── web.php
 
----
-
-## 🛠️ Manutenção de Arquivos
-
-Para que as imagens enviadas fiquem visíveis nas views, execute:
-
-```bash
-php artisan storage:link
 ```
 
 ---
