@@ -1,23 +1,34 @@
 <?php
 
-namespace App\Http\Controllers;
+namespace App\Http\Controllers\entidades;
 
+use App\Http\Controllers\Controller;
 use App\Models\Habilidade;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 
 class HabilidadeController extends Controller
 {
-    // Lista todas as habilidades
+    // Lista todas as habilidades DO USUÁRIO LOGADO
     public function index()
     {
-        $habilidades = Habilidade::all();
-        return view('pagina de form list/habilidade/painel-form-list', compact('habilidades'));
+        $user = session('user');
+        if (!$user) {
+            return redirect()->route('login');
+        }
+
+        $entidades = Habilidade::where('user_id', $user['id'])->get();
+        return view('pagina de form list/habilidade/painel-form-list', compact('entidades'));
     }
 
     // Formulário de criação
     public function create()
     {
+        $user = session('user');
+        if (!$user) {
+            return redirect()->route('login');
+        }
+
         return view('pagina de form create/habilidade/painel-form-create');
     }
 
@@ -101,20 +112,46 @@ class HabilidadeController extends Controller
             }
         }
 
+        // Adicionar user_id do usuário logado
+        $user = session('user');
+        if ($user) {
+            $data['user_id'] = $user['id'];
+        }
+
         Habilidade::create($data);
 
-        return redirect()->route('habilidades.index')->with('success', 'Habilidade criada com sucesso!');
+        return redirect()->route('biblioteca.lista', 'habilidade')->with('success', 'Habilidade criada com sucesso!');
     }
 
     // Exibe os detalhes de uma Habilidade
     public function show(Habilidade $Habilidade)
     {
+        $user = session('user');
+        if (!$user) {
+            return redirect()->route('login');
+        }
+
+        // Validar propriedade
+        if ($Habilidade->user_id !== $user['id']) {
+            abort(404, "Habilidade não encontrada");
+        }
+
         return view('pagina de form show/habilidade/painel-form-show', compact('Habilidade'));
     }
 
     // Formulário para editar uma Habilidade
     public function edit(Habilidade $Habilidade)
     {
+        $user = session('user');
+        if (!$user) {
+            return redirect()->route('login');
+        }
+
+        // Validar propriedade
+        if ($Habilidade->user_id !== $user['id']) {
+            abort(404, "Habilidade não encontrada");
+        }
+
         return view('pagina de form edit/habilidade/painel-form-edit', compact('Habilidade'));
     }
 
@@ -122,44 +159,43 @@ class HabilidadeController extends Controller
     public function update(Request $request, Habilidade $Habilidade)
     {
         $data = $request->validate([
+            /* =========================
+             * IDENTIFICAÇÃO
+             * ========================= */
+            'nome' => 'required|string|max:255',
+            'tipo' => 'nullable|string|max:255',
+            'classe_usuario' => 'nullable|string|max:255',
+            'nivel_necessario' => 'nullable|integer|min:0',
 
-    /* =========================
-     * IDENTIFICAÇÃO
-     * ========================= */
-    'nome' => 'required|string|max:255',
-    'tipo' => 'nullable|string|max:255',
-    'classe_usuario' => 'nullable|string|max:255',
-    'nivel_necessario' => 'nullable|integer|min:0',
+            /* =========================
+             * EFEITOS
+             * ========================= */
+            'descricao' => 'required|string',
+            'dano_beneficio' => 'nullable|string|max:255',
+            'area_acao' => 'nullable|string|max:255',
+            'duracao' => 'nullable|string|max:255',
 
-    /* =========================
-     * EFEITOS
-     * ========================= */
-    'descricao' => 'required|string',
-    'dano_beneficio' => 'nullable|string|max:255',
-    'area_acao' => 'nullable|string|max:255',
-    'duracao' => 'nullable|string|max:255',
+            /* =========================
+             * DETALHES AVANÇADOS
+             * ========================= */
+            'condicoes_ativacao' => 'nullable|string',
+            'interacoes' => 'nullable|string',
+            'aprimoramentos' => 'nullable|string',
+            'restricoes' => 'nullable|string',
 
-    /* =========================
-     * DETALHES AVANÇADOS
-     * ========================= */
-    'condicoes_ativacao' => 'nullable|string',
-    'interacoes' => 'nullable|string',
-    'aprimoramentos' => 'nullable|string',
-    'restricoes' => 'nullable|string',
+            /* =========================
+             * RISCOS E CONSEQUÊNCIAS
+             * ========================= */
+            'custo_adicional' => 'nullable|string|max:255',
+            'falha' => 'nullable|string',
+            'contraindicacoes' => 'nullable|string',
 
-    /* =========================
-     * RISCOS E CONSEQUÊNCIAS
-     * ========================= */
-    'custo_adicional' => 'nullable|string|max:255',
-    'falha' => 'nullable|string',
-    'contraindicacoes' => 'nullable|string',
-
-    /* =========================
-     * IMAGEM (opcional)
-     * ========================= */
-    'imagem_tipo' => 'nullable|in:arquivo,url',
-    'imagem_arquivo' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
-    'imagem_url' => 'nullable|url',
+            /* =========================
+             * IMAGEM (opcional)
+             * ========================= */
+            'imagem_tipo' => 'nullable|in:arquivo,url',
+            'imagem_arquivo' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
+            'imagem_url' => 'nullable|url',
         ]);
         
         // Processar imagem
@@ -183,14 +219,34 @@ class HabilidadeController extends Controller
             }
         }
 
+        // Validar sessão e propriedade
+        $user = session('user');
+        if (!$user) {
+            return redirect()->route('login');
+        }
+
+        if ($Habilidade->user_id !== $user['id']) {
+            abort(404, "Habilidade não encontrada");
+        }
+
         $Habilidade->update($data);
 
-        return redirect()->route('habilidades.show', $Habilidade)->with('success', 'Habilidade atualizada com sucesso!');
+        return redirect()->route('biblioteca.show', ['tipo' => 'habilidade', 'id' => $Habilidade->id])->with('success', 'Habilidade atualizada com sucesso!');
     }
 
     // Remove a Habilidade
     public function destroy(Habilidade $Habilidade)
     {
+        // Validar sessão e propriedade
+        $user = session('user');
+        if (!$user) {
+            return redirect()->route('login');
+        }
+
+        if ($Habilidade->user_id !== $user['id']) {
+            abort(404, "Habilidade não encontrada");
+        }
+
         // Remove imagem do storage se existir (apenas se for arquivo)
         if ($Habilidade->imagem_valor && $Habilidade->imagem_tipo === 'arquivo') {
             Storage::disk('public')->delete($Habilidade->imagem_valor);
@@ -198,7 +254,7 @@ class HabilidadeController extends Controller
 
         $Habilidade->delete();
 
-        return redirect()->route('habilidades.index')->with('success', 'Habilidade excluída!');
+        return redirect()->route('biblioteca.lista', 'habilidade')->with('success', 'Habilidade excluída!');
     }
 
     // exportarPDF comentado - requer dependência Barryvdh/DomPDF

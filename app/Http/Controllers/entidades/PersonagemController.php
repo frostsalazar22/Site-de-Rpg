@@ -1,23 +1,34 @@
 <?php
 
-namespace App\Http\Controllers;
+namespace App\Http\Controllers\entidades;
 
+use App\Http\Controllers\Controller;
 use App\Models\Personagem;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 
 class PersonagemController extends Controller
 {
-    // Lista todas as personagens
+    // Lista todas as personagens DO USUÁRIO LOGADO
     public function index()
     {
-        $personagens = Personagem::all();
-        return view('pagina de form list/personagem/painel-form-list', compact('personagens'));
+        $user = session('user');
+        if (!$user) {
+            return redirect()->route('login');
+        }
+
+        $entidades = Personagem::where('user_id', $user['id'])->get();
+        return view('pagina de form list/personagem/painel-form-list', compact('entidades'));
     }
 
     // Formulário de criação
     public function create()
     {
+        $user = session('user');
+        if (!$user) {
+            return redirect()->route('login');
+        }
+
         return view('pagina de form create/personagem/painel-form-create');
     }
 
@@ -129,43 +140,78 @@ class PersonagemController extends Controller
             /* =========================
              * IMAGEM
              * ========================= */
-            'tipo_imagem' => 'nullable|in:upload,link',
-            'imagem_upload' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
-            'imagem_link' => 'nullable|url',
+            'imagem_tipo' => 'nullable|in:arquivo,url',
+            'imagem_arquivo' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
+            'imagem_url' => 'nullable|url',
         ]);
 
         // Processar imagem
-        if ($request->filled('tipo_imagem')) {
-            if ($request->tipo_imagem === 'upload' && $request->hasFile('imagem_upload')) {
-                $data['imagem_valor'] = $request->file('imagem_upload')->store('personagens', 'public');
-                $data['tipo_imagem'] = 'upload';
-            } elseif ($request->tipo_imagem === 'link' && $request->filled('imagem_link')) {
-                $data['imagem_valor'] = $request->imagem_link;
-                $data['tipo_imagem'] = 'link';
+        if ($request->filled('imagem_tipo')) {
+            if ($request->imagem_tipo === 'arquivo' && $request->hasFile('imagem_arquivo')) {
+                $data['imagem_valor'] = $request->file('imagem_arquivo')->store('personagens', 'public');
+                $data['imagem_tipo'] = 'arquivo';
+            } elseif ($request->imagem_tipo === 'url' && $request->filled('imagem_url')) {
+                $data['imagem_valor'] = $request->imagem_url;
+                $data['imagem_tipo'] = 'url';
             }
         }
 
+        // Adicionar user_id do usuário logado
+        $user = session('user');
+        if ($user) {
+            $data['user_id'] = $user['id'];
+        }
 
         Personagem::create($data);
 
-        return redirect()->route('personagens.index')->with('success', 'Personagem criada com sucesso!');
+        return redirect()->route('biblioteca.lista', 'personagem')->with('success', 'Personagem criada com sucesso!');
     }
 
     // Exibe os detalhes de uma Personagem
-    public function show(Personagem $Personagem)
+    public function show(Personagem $personagem)
     {
-        return view('pagina de form show/personagem/painel-form-show', compact('Personagem'));
+        $user = session('user');
+        if (!$user) {
+            return redirect()->route('login');
+        }
+
+        // Validar propriedade
+        if ($personagem->user_id !== $user['id']) {
+            abort(404, "Personagem não encontrada");
+        }
+
+        return view('pagina de form show/personagem/painel-form-show', compact('personagem'));
     }
 
     // Formulário para editar uma Personagem
-    public function edit(Personagem $Personagem)
+    public function edit(Personagem $personagem)
     {
-        return view('pagina de form edit/personagem/painel-form-edit', compact('Personagem'));
+        $user = session('user');
+        if (!$user) {
+            return redirect()->route('login');
+        }
+
+        // Validar propriedade
+        if ($personagem->user_id !== $user['id']) {
+            abort(404, "Personagem não encontrada");
+        }
+
+        return view('pagina de form edit/personagem/painel-form-edit', compact('personagem'));
     }
 
     // Atualiza a Personagem
-    public function update(Request $request, Personagem $Personagem)
+    public function update(Request $request, Personagem $personagem)
     {
+        $user = session('user');
+        if (!$user) {
+            return redirect()->route('login');
+        }
+
+        // Validar propriedade
+        if ($personagem->user_id !== $user['id']) {
+            abort(404, "Personagem não encontrada");
+        }
+
         $data = $request->validate([
 
             /* =========================
@@ -273,16 +319,16 @@ class PersonagemController extends Controller
         if ($request->filled('imagem_tipo')) {
             if ($request->imagem_tipo === 'arquivo' && $request->hasFile('imagem_arquivo')) {
                 // Remove imagem anterior se era arquivo
-                if ($Personagem->imagem_valor && $Personagem->imagem_tipo === 'arquivo') {
-                    Storage::disk('public')->delete($Personagem->imagem_valor);
+                if ($personagem->imagem_valor && $personagem->imagem_tipo === 'arquivo') {
+                    Storage::disk('public')->delete($personagem->imagem_valor);
                 }
 
                 $data['imagem_valor'] = $request->file('imagem_arquivo')->store('personagens', 'public');
                 $data['imagem_tipo'] = 'arquivo';
             } elseif ($request->imagem_tipo === 'url' && $request->filled('imagem_url')) {
                 // Remove imagem anterior se era arquivo
-                if ($Personagem->imagem_valor && $Personagem->imagem_tipo === 'arquivo') {
-                    Storage::disk('public')->delete($Personagem->imagem_valor);
+                if ($personagem->imagem_valor && $personagem->imagem_tipo === 'arquivo') {
+                    Storage::disk('public')->delete($personagem->imagem_valor);
                 }
 
                 $data['imagem_valor'] = $request->imagem_url;
@@ -290,22 +336,32 @@ class PersonagemController extends Controller
             }
         }
 
-        $Personagem->update($data);
+        $personagem->update($data);
 
-        return redirect()->route('personagens.show', $Personagem)->with('success', 'Personagem atualizada com sucesso!');
+        return redirect()->route('biblioteca.show', ['tipo' => 'personagem', 'id' => $personagem->id])->with('success', 'Personagem atualizada com sucesso!');
     }
 
     // Remove a Personagem
-    public function destroy(Personagem $Personagem)
+    public function destroy(Personagem $personagem)
     {
-        // Remove imagem do storage se existir (apenas se for arquivo)
-        if ($Personagem->imagem_valor && $Personagem->imagem_tipo === 'arquivo') {
-            Storage::disk('public')->delete($Personagem->imagem_valor);
+        $user = session('user');
+        if (!$user) {
+            return redirect()->route('login');
         }
 
-        $Personagem->delete();
+        // Validar propriedade
+        if ($personagem->user_id !== $user['id']) {
+            abort(404, "Personagem não encontrada");
+        }
 
-        return redirect()->route('personagens.index')->with('success', 'Personagem excluída!');
+        // Remove imagem do storage se existir (apenas se for arquivo)
+        if ($personagem->imagem_valor && $personagem->imagem_tipo === 'arquivo') {
+            Storage::disk('public')->delete($personagem->imagem_valor);
+        }
+
+        $personagem->delete();
+
+        return redirect()->route('biblioteca.lista', 'personagem')->with('success', 'Personagem excluída!');
     }
 
     // exportarPDF comentado - requer dependência Barryvdh/DomPDF

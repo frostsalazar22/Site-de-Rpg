@@ -19,8 +19,7 @@ class Cenario extends Model
         /* =========================
          * IMAGEM
          * ========================= */
-        'tipo_imagem',     // upload | link
-        'imagem_tipo',     // arquivo | url (usado no update)
+        'imagem_tipo',     // arquivo | url
         'imagem_valor',    // caminho do arquivo ou URL
 
         /* =========================
@@ -69,7 +68,6 @@ class Cenario extends Model
         'perigos_naturais',
         'conflitos_internos',
         'misterios_segredos',
-
         /* =========================
          * EXPLORAÇÃO E INTERAÇÃO
          * ========================= */
@@ -77,5 +75,14 @@ class Cenario extends Model
         'npcs_importantes',
         'recursos_jogadores',
         'recompensas_tesouros',
+        'user_id',
     ];
+
+    /**
+     * Relacionamento: Um cenário pertence a um usuário
+     */
+    public function user()
+    {
+        return $this->belongsTo(User::class);
+    }
 }

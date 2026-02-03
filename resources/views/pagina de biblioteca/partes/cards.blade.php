@@ -6,8 +6,16 @@
 
     {{-- CRIATURAS --}}
     @forelse($criaturas as $criatura)
-        <a href="{{ route('biblioteca.show', ['criatura', $criatura->id]) }}" class="card">
-            <img src="{{ $criatura->imagem_valor ?? 'https://via.placeholder.com/200?text=Sem+Imagem' }}" alt="{{ $criatura->nome }}">
+        <a href="{{ route('biblioteca.show', ['tipo' => 'criatura', 'id' => $criatura->id]) }}" class="card">
+            @php
+                $imagemSrc = 'https://via.placeholder.com/200?text=Sem+Imagem';
+                if ($criatura->imagem_valor) {
+                    $imagemSrc = $criatura->imagem_tipo === 'arquivo' 
+                        ? asset('storage/' . $criatura->imagem_valor) 
+                        : $criatura->imagem_valor;
+                }
+            @endphp
+            <img src="{{ $imagemSrc }}" alt="{{ $criatura->nome }}">
             <div class="info">
                 <h3>{{ $criatura->nome }}</h3>
                 <div class="meta">
@@ -24,8 +32,16 @@
 
     {{-- PERSONAGENS --}}
     @forelse($personagens as $personagem)
-        <a href="{{ route('biblioteca.show', ['personagem', $personagem->id]) }}" class="card">
-            <img src="{{ $personagem->imagem_valor ?? 'https://via.placeholder.com/200?text=Sem+Imagem' }}" alt="{{ $personagem->nome }}">
+        <a href="{{ route('biblioteca.show', ['tipo' => 'personagem', 'id' => $personagem->id]) }}" class="card">
+            @php
+                $imagemSrc = 'https://via.placeholder.com/200?text=Sem+Imagem';
+                if ($personagem->imagem_valor) {
+                    $imagemSrc = $personagem->imagem_tipo === 'arquivo' 
+                        ? asset('storage/' . $personagem->imagem_valor) 
+                        : $personagem->imagem_valor;
+                }
+            @endphp
+            <img src="{{ $imagemSrc }}" alt="{{ $personagem->nome }}">
             <div class="info">
                 <h3>{{ $personagem->nome }}</h3>
                 <div class="meta">
@@ -42,8 +58,16 @@
 
     {{-- EQUIPAMENTOS --}}
     @forelse($equipamentos as $equipamento)
-        <a href="{{ route('biblioteca.show', ['equipamento', $equipamento->id]) }}" class="card">
-            <img src="{{ $equipamento->imagem_valor ?? 'https://via.placeholder.com/200?text=Sem+Imagem' }}" alt="{{ $equipamento->nome }}">
+        <a href="{{ route('biblioteca.show', ['tipo' => 'equipamento', 'id' => $equipamento->id]) }}" class="card">
+            @php
+                $imagemSrc = 'https://via.placeholder.com/200?text=Sem+Imagem';
+                if ($equipamento->imagem_valor) {
+                    $imagemSrc = $equipamento->imagem_tipo === 'arquivo' 
+                        ? asset('storage/' . $equipamento->imagem_valor) 
+                        : $equipamento->imagem_valor;
+                }
+            @endphp
+            <img src="{{ $imagemSrc }}" alt="{{ $equipamento->nome }}">
             <div class="info">
                 <h3>{{ $equipamento->nome }}</h3>
                 <div class="meta">
@@ -60,8 +84,16 @@
 
     {{-- MAGIAS --}}
     @forelse($magias as $magia)
-        <a href="{{ route('biblioteca.show', ['magia', $magia->id]) }}" class="card">
-            <img src="{{ $magia->imagem_valor ?? 'https://via.placeholder.com/200?text=Sem+Imagem' }}" alt="{{ $magia->nome }}">
+        <a href="{{ route('biblioteca.show', ['tipo' => 'magia', 'id' => $magia->id]) }}" class="card">
+            @php
+                $imagemSrc = 'https://via.placeholder.com/200?text=Sem+Imagem';
+                if ($magia->imagem_valor) {
+                    $imagemSrc = $magia->imagem_tipo === 'arquivo' 
+                        ? asset('storage/' . $magia->imagem_valor) 
+                        : $magia->imagem_valor;
+                }
+            @endphp
+            <img src="{{ $imagemSrc }}" alt="{{ $magia->nome }}">
             <div class="info">
                 <h3>{{ $magia->nome }}</h3>
                 <div class="meta">
@@ -78,8 +110,16 @@
 
     {{-- HABILIDADES --}}
     @forelse($habilidades as $habilidade)
-        <a href="{{ route('biblioteca.show', ['habilidade', $habilidade->id]) }}" class="card">
-            <img src="{{ $habilidade->imagem_valor ?? 'https://via.placeholder.com/200?text=Sem+Imagem' }}" alt="{{ $habilidade->nome }}">
+        <a href="{{ route('biblioteca.show', ['tipo' => 'habilidade', 'id' => $habilidade->id]) }}" class="card">
+            @php
+                $imagemSrc = 'https://via.placeholder.com/200?text=Sem+Imagem';
+                if ($habilidade->imagem_valor) {
+                    $imagemSrc = $habilidade->imagem_tipo === 'arquivo' 
+                        ? asset('storage/' . $habilidade->imagem_valor) 
+                        : $habilidade->imagem_valor;
+                }
+            @endphp
+            <img src="{{ $imagemSrc }}" alt="{{ $habilidade->nome }}">
             <div class="info">
                 <h3>{{ $habilidade->nome }}</h3>
                 <div class="meta">
@@ -95,8 +135,16 @@
 
     {{-- CENÁRIOS --}}
     @forelse($cenarios as $cenario)
-        <a href="{{ route('biblioteca.show', ['cenario', $cenario->id]) }}" class="card">
-            <img src="{{ $cenario->imagem_valor ?? 'https://via.placeholder.com/200?text=Sem+Imagem' }}" alt="{{ $cenario->nome }}">
+        <a href="{{ route('biblioteca.show', ['tipo' => 'cenario', 'id' => $cenario->id]) }}" class="card">
+            @php
+                $imagemSrc = 'https://via.placeholder.com/200?text=Sem+Imagem';
+                if ($cenario->imagem_valor) {
+                    $imagemSrc = $cenario->imagem_tipo === 'arquivo' 
+                        ? asset('storage/' . $cenario->imagem_valor) 
+                        : $cenario->imagem_valor;
+                }
+            @endphp
+            <img src="{{ $imagemSrc }}" alt="{{ $cenario->nome }}">
             <div class="info">
                 <h3>{{ $cenario->nome }}</h3>
                 <div class="meta">

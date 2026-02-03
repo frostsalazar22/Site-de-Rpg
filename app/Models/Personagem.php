@@ -118,5 +118,14 @@ class Personagem extends Model
          * NOTAS FINAIS
          * ========================= */
         'frases_efeito',
+        'user_id',
     ];
+
+    /**
+     * Relacionamento: Um personagem pertence a um usuário
+     */
+    public function user()
+    {
+        return $this->belongsTo(User::class);
+    }
 }

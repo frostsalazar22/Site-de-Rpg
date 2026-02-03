@@ -23,7 +23,17 @@
         @php
             $entityInstance = $$tipoAtual ?? null;
             $entityId = $entityInstance?->id ?? 0;
-            $destroyRoute = $tipoAtual . 's.destroy';
+            // Plural correto para português
+            $plurais = [
+                'personagem' => 'personagens',
+                'criatura' => 'criaturas',
+                'equipamento' => 'equipamentos',
+                'magia' => 'magias',
+                'habilidade' => 'habilidades',
+                'cenario' => 'cenarios',
+            ];
+            $tipoPlural = $plurais[$tipoAtual] ?? $tipoAtual . 's';
+            $destroyRoute = $tipoPlural . '.destroy';
         @endphp
         
         <a href="{{ route('biblioteca.show', [$tipoAtual, $entityId]) }}" class="acao-btn">
@@ -52,7 +62,17 @@
         @php
             $entityInstance = $$tipoAtual ?? null;
             $entityId = $entityInstance?->id ?? 0;
-            $destroyRoute = $tipoAtual . 's.destroy';
+            // Plural correto para português
+            $plurais = [
+                'personagem' => 'personagens',
+                'criatura' => 'criaturas',
+                'equipamento' => 'equipamentos',
+                'magia' => 'magias',
+                'habilidade' => 'habilidades',
+                'cenario' => 'cenarios',
+            ];
+            $tipoPlural = $plurais[$tipoAtual] ?? $tipoAtual . 's';
+            $destroyRoute = $tipoPlural . '.destroy';
         @endphp
         
         <form action="{{ route('biblioteca.edit', [$tipoAtual, $entityId]) }}" method="GET" style="display:contents;">

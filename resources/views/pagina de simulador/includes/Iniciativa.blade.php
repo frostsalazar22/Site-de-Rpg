@@ -124,8 +124,14 @@
   </div>
 
   {{-- Avatar trigger --}}
+  @php
+    $user = session('user');
+    $userName = $user['name'] ?? 'Usuário';
+    $userAvatar = $user['avatar'] ?? 'https://i.pinimg.com/736x/fc/46/bf/fc46bf9e6787067c3cfd08d0bbca831a.jpg';
+  @endphp
+  
   <div class="player-avatar" id="playerAvatar" role="button" aria-label="Abrir menu do jogador" tabindex="0">
-    <img src="https://i.pinimg.com/736x/fc/46/bf/fc46bf9e6787067c3cfd08d0bbca831a.jpg" alt="João Silva">
+    <img src="{{ $userAvatar }}" alt="{{ $userName }}">
     <span class="status-dot"></span>
   </div>
 

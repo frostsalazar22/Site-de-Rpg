@@ -79,21 +79,17 @@ section li { font-size: clamp(1rem, 1.5vw, 1.1rem); line-height: 1.7; color: #dc
  .about-image, .about-text {   flex: 1 1 100%; } }
 
 /* CARROSSEL */
-.carousel-container { position: relative; margin-top: 2rem; }
+.carousel-container { position: relative; margin-top: 2rem; overflow: visible; }
 
-.carousel { display: flex; justify-content: center; align-items: center; overflow: hidden; width: 100%; }
+.carousel { display: flex; justify-content: center; align-items: center; width: 100%; overflow: visible; }
 
-.carousel-item { background-color: #1f2a37; padding: 1.5rem; border-radius: 10px; text-align: center; transition: transform 0.3s ease; margin: 0 10px; margin-bottom: 20px; flex: 0 0 23%; box-sizing: border-box; max-width: 100%; }
+.carousel-item { background-color: #1f2a37; padding: 1.5rem; border-radius: 10px; text-align: center; transition: transform 0.3s ease; margin: 0 10px; margin-bottom: 20px; box-sizing: border-box; min-width: 200px; }
 
 .carousel-item h5 { font-size: clamp(1rem, 1.5vw, 1.2rem); margin-bottom: 1rem; font-weight: 600; }
 
 .carousel-item p { font-size: clamp(0.9rem, 1.3vw, 1rem); line-height: 1.5; color: #ddd; }
 
-@media (max-width: 1024px) { .carousel-item {   flex: 0 0 45%; } }
-
-@media (max-width: 768px) { .carousel-item {   flex: 0 0 80%; } }
-
-@media (max-width: 576px) { .carousel-item {   flex: 0 0 90%; } }
+/* Slick fornece seus próprios responsivos - não use flex media queries */
 
 /* EXPORTAÇÃO */
 .export-container { display: flex; justify-content: space-between; align-items: center; gap: 2rem; flex-wrap: wrap; }

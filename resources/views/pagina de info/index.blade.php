@@ -6,13 +6,15 @@
   <title>Informações - Circuito RPG</title>
   <link rel="stylesheet" href="{{ asset('css/pagina de info/pagina_informacao.css') }}">
 
-<!-- Slick Carousel CSS -->
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.8.1/slick.min.css">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.8.1/slick-theme.min.css">
+  <!-- jQuery (DEVE vir ANTES do Slick) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
 
-<!-- Slick Carousel JS -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.8.1/slick.min.js"></script>
+  <!-- Slick Carousel CSS -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.8.1/slick.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.8.1/slick-theme.min.css">
+
+  <!-- Slick Carousel JS -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/slick-carousel/1.8.1/slick.min.js"></script>
 </head>
 <body>
 
@@ -24,14 +26,14 @@
   <div class="menu-toggle" id="menu-toggle">☰</div>
 
   <nav class="main-nav" id="main-nav">
-    <a href="#">Início</a>
-    <a href="#">Sobre</a>
-    <a href="#">Serviços</a>
+    <a href="{{ route('informacoes') }}">Início</a>
+    <a href="{{ route('info.autores') }}">Sobre autores</a>
+    <a href="{{ route('fichaoffline') }}">Serviços</a>
     <a href="#">Depoimentos</a>
 
     <!-- Botões -->
-    <a href="#" class="nav-btn">Login</a>
-    <a href="#" class="nav-btn">Cadastro</a>
+    <a href="{{ route('login') }}" class="nav-btn">Login</a>
+    <a href="{{ route('login') }}" class="nav-btn">Cadastro</a>
     <a href="{{ route('opcoes') }}" class="nav-btn">Ir para Opções</a>
   </nav>
 </header>
@@ -200,7 +202,7 @@
   <p class="mb-0">© {{ date('Y') }} Circuito RPG — Todos os direitos reservados.</p>
 </footer>
 
-<script src="{{ asset('js/pagina_informacao.js') }}"></script>
+<script src="{{ asset('js/pagina de info/pagina_informacao.js') }}"></script>
 
 </body>
 </html>

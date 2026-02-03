@@ -13,6 +13,7 @@ return new class extends Migration {
 
             $table->string('author_name');
             $table->unsignedBigInteger('author_id')->nullable();
+            $table->unsignedBigInteger('user_id')->nullable(); // Dono da sessão/sala
 
             $table->enum('role', ['player', 'gm', 'system'])->default('player');
             $table->enum('type', ['text', 'dice', 'ficha', 'image'])->default('text');
@@ -24,6 +25,7 @@ return new class extends Migration {
             $table->timestamps();
 
             $table->foreign('author_id')->references('id')->on('users')->onDelete('set null');
+            $table->foreign('user_id')->references('id')->on('users')->onDelete('cascade');
         });
     }
 

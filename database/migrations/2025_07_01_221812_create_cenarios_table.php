@@ -14,10 +14,7 @@ return new class extends Migration
             /* =========================
              * IMAGEM
              * ========================= */
-            // upload | link (controle do formulário)
-            $table->enum('tipo_imagem', ['upload', 'link'])->nullable();
-
-            // arquivo = upload | url = link externo
+            // arquivo | url (padrão standardizado em todas as entidades)
             $table->enum('imagem_tipo', ['arquivo', 'url'])->nullable();
             $table->text('imagem_valor')->nullable();
 

@@ -94,5 +94,14 @@ class Criatura extends Model
         'notas_opcionais',
         'evolucao',
         'impacto_ambiente',
+        'user_id',
     ];
+
+    /**
+     * Relacionamento: Uma criatura pertence a um usuário
+     */
+    public function user()
+    {
+        return $this->belongsTo(User::class);
+    }
 }

@@ -103,4 +103,4 @@
     </section>
 
 </aside>
-<script src="{{ asset('js/biblioteca/painel_resumo.js') }}"></script>
+<script src="{{ asset('js/pagina de biblioteca/painel_resumo.js') }}"></script>

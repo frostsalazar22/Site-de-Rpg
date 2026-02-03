@@ -1,25 +1,51 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\CriaturaController;
-use App\Http\Controllers\EquipamentoController;
-use App\Http\Controllers\MagiaController;
-use App\Http\Controllers\HabilidadeController;
-use App\Http\Controllers\CenarioController;
-use App\Http\Controllers\PersonagemController;
+
+// Controllers de Entidades (pasta entidades/)
+use App\Http\Controllers\entidades\CriaturaController;
+use App\Http\Controllers\entidades\EquipamentoController;
+use App\Http\Controllers\entidades\MagiaController;
+use App\Http\Controllers\entidades\HabilidadeController;
+use App\Http\Controllers\entidades\CenarioController;
+use App\Http\Controllers\entidades\PersonagemController;
+
+// Controllers Gerais
 use App\Http\Controllers\ExportSeederController;
 use App\Http\Controllers\SeederExecController;
-use App\Http\Controllers\PaginasController;
+use App\Http\Controllers\OpcoesController;
+use App\Http\Controllers\PaginasInfoController;
+use App\Http\Controllers\AuthController;
 use App\Http\Controllers\SimuladorController;
 use App\Http\Controllers\PerfilController;
 use App\Http\Controllers\BibliotecaController;
+use App\Http\Controllers\FichaOfflineController;
 
 
-// Página inicial = Informações
-Route::get('/', [PaginasController::class, 'informacoes'])->name('informacoes');
+// ========================================
+// PÁGINAS DE INFORMAÇÃO (Landing Page)
+// ========================================
+Route::get('/', [PaginasInfoController::class, 'informacoes'])->name('informacoes');
+Route::get('/info/autores', [PaginasInfoController::class, 'autores'])->name('info.autores');
 
-// Página Opções
-Route::get('/opcoes', [PaginasController::class, 'opcoes'])->name('opcoes');
+// ========================================
+// FICHA OFFLINE (Serviços)
+// ========================================
+Route::get('/ficha-offline', [FichaOfflineController::class, 'index'])->name('fichaoffline');
+Route::post('/ficha-offline/export', [FichaOfflineController::class, 'export'])->name('fichaoffline.export');
+
+// ========================================
+// AUTENTICAÇÃO (Login/Registro/Logout)
+// ========================================
+Route::get('/login', [AuthController::class, 'login'])->name('login');
+Route::post('/login', [AuthController::class, 'handleLogin'])->name('login.submit');
+Route::post('/register', [AuthController::class, 'handleRegister'])->name('register.submit');
+Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+
+// ========================================
+// PÁGINAS INTERNAS (Menu Principal)
+// ========================================
+Route::get('/opcoes', [OpcoesController::class, 'index'])->name('opcoes');
 
 // Biblioteca
 Route::get('/biblioteca', [BibliotecaController::class, 'index'])->name('biblioteca.home');
@@ -38,21 +64,28 @@ Route::prefix('biblioteca')->name('biblioteca.')->group(function () {
 
 
 
-// Rotas do simulador
+// ========================================
+// SIMULADOR
+// ========================================
 Route::get('/modosimulador', [SimuladorController::class, 'escolherModo'])->name('modosimulador');
 Route::get('/simulador', [SimuladorController::class, 'simulador'])->name('simulador');
 Route::get('/simulador/mestre', [SimuladorController::class, 'mestre'])->name('simulador.mestre');
 
-// Rotas do perfil
+// ========================================
+// PERFIL DO USUÁRIO
+// ========================================
 Route::get('/perfil', [PerfilController::class, 'index'])->name('perfil');
+Route::post('/perfil/atualizar', [PerfilController::class, 'update'])->name('perfil.update');
 
-// Resources dos Controllers (para store, update, destroy)
+// ========================================
+// RESOURCES (CRUD das Entidades)
+// ========================================
 Route::resource('criaturas', CriaturaController::class)->except(['show', 'create', 'edit']);
 Route::resource('equipamentos', EquipamentoController::class)->except(['show', 'create', 'edit']);
 Route::resource('magias', MagiaController::class)->except(['show', 'create', 'edit']);
 Route::resource('habilidades', HabilidadeController::class)->except(['show', 'create', 'edit']);
 Route::resource('cenarios', CenarioController::class)->except(['show', 'create', 'edit']);
-Route::resource('personagens', PersonagemController::class)->except(['show', 'create', 'edit']);
+Route::resource('personagens', PersonagemController::class)->except(['show', 'create', 'edit'])->parameters(['personagens' => 'personagem']);
 
 // Rotas de Backup/Histórico
 Route::get('/historico/exportar', [ExportSeederController::class, 'exportar'])->name('historico.exportar');

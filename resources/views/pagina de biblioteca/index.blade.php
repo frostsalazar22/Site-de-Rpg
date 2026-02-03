@@ -2,8 +2,11 @@
 
 @section('title', 'Biblioteca de Fichas')
 
+@section('css')
     {{-- CSS GLOBAL APENAS DO GRID --}}
     <link rel="stylesheet" href="{{ asset('css/pagina de biblioteca/layout_biblioteca.css') }}">
+@endsection
+
 @section('content')
 <div class="biblioteca-wrapper">
 

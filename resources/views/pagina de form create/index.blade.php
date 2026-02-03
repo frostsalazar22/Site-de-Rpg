@@ -9,10 +9,16 @@
     @include('sidebar.painel-menu')
 
     {{-- PAINEL CENTRAL (DINÂMICO) --}}
-    @include($painelCentral)
+    @include($painelCentral, [
+        'tipoAtual' => $tipoAtual ?? 'criatura',
+        'tipo' => $tipoAtual ?? 'criatura'
+    ])
 
     {{-- PAINEL DIREITO COM ABAS --}}
-    @include('sidebar.painel-contexto')
+    @include('sidebar.painel-contexto', [
+        'tipoAtual' => $tipoAtual ?? 'criatura',
+        'tipo' => $tipoAtual ?? 'criatura'
+    ])
 
 </div>
 @endsection

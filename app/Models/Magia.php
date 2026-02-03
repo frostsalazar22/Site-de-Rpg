@@ -15,8 +15,7 @@ class Magia extends Model
         /* =========================
          * IMAGEM
          * ========================= */
-        'tipo_imagem',     // upload | link
-        'imagem_tipo',     // arquivo | url (usado no update)
+        'imagem_tipo',     // arquivo | url
         'imagem_valor',    // caminho do arquivo ou URL
         
         /* =========================
@@ -72,6 +71,15 @@ class Magia extends Model
         'aprimoramento',
         'vinculo',
         'variacoes_regionais',
+        'user_id',
 
     ];
+
+    /**
+     * Relacionamento: Uma magia pertence a um usuário
+     */
+    public function user()
+    {
+        return $this->belongsTo(User::class);
+    }
 }

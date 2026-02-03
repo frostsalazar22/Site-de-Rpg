@@ -9,9 +9,20 @@ class AbaChatController extends Controller
     /**
      * Retorna as mensagens do chat
      * (usado em include Blade)
+     * Filtrado por usuário se estiver logado
      */
     public function carregar()
     {
-        return ChatMessage::orderBy('created_at')->get();
+        $user = session('user');
+        
+        // Se não houver sessão, retorna coleção vazia
+        if (!$user) {
+            return collect();
+        }
+
+        // Retorna apenas mensagens do usuário logado
+        return ChatMessage::where('user_id', $user['id'])
+            ->orderBy('created_at')
+            ->get();
     }
 }

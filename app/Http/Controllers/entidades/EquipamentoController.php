@@ -1,23 +1,34 @@
 <?php
 
-namespace App\Http\Controllers;
+namespace App\Http\Controllers\entidades;
 
+use App\Http\Controllers\Controller;
 use App\Models\Equipamento;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 
 class EquipamentoController extends Controller
 {
-    // Lista todas as equipamentos
+    // Lista todas as equipamentos DO USUÁRIO LOGADO
     public function index()
     {
-        $equipamentos = Equipamento::all();
-        return view('pagina de form list/equipamento/painel-form-list', compact('equipamentos'));
+        $user = session('user');
+        if (!$user) {
+            return redirect()->route('login');
+        }
+
+        $entidades = Equipamento::where('user_id', $user['id'])->get();
+        return view('pagina de form list/equipamento/painel-form-list', compact('entidades'));
     }
 
     // Formulário de criação
     public function create()
     {
+        $user = session('user');
+        if (!$user) {
+            return redirect()->route('login');
+        }
+
         return view('pagina de form create/equipamento/painel-form-create');
     }
 
@@ -78,43 +89,78 @@ class EquipamentoController extends Controller
             'evolucoes' => 'nullable|string',
 
             // IMAGEM
-            'tipo_imagem' => 'nullable|in:upload,link',
-            'imagem_upload' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
-            'imagem_link' => 'nullable|url',
+            'imagem_tipo' => 'nullable|in:arquivo,url',
+            'imagem_arquivo' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
+            'imagem_url' => 'nullable|url',
         ]);
 
         // Processar imagem
-        if ($request->filled('tipo_imagem')) {
-            if ($request->tipo_imagem === 'upload' && $request->hasFile('imagem_upload')) {
-                $data['imagem_valor'] = $request->file('imagem_upload')->store('equipamentos', 'public');
-                $data['tipo_imagem'] = 'upload';
-            } elseif ($request->tipo_imagem === 'link' && $request->filled('imagem_link')) {
-                $data['imagem_valor'] = $request->imagem_link;
-                $data['tipo_imagem'] = 'link';
+        if ($request->filled('imagem_tipo')) {
+            if ($request->imagem_tipo === 'arquivo' && $request->hasFile('imagem_arquivo')) {
+                $data['imagem_valor'] = $request->file('imagem_arquivo')->store('equipamentos', 'public');
+                $data['imagem_tipo'] = 'arquivo';
+            } elseif ($request->imagem_tipo === 'url' && $request->filled('imagem_url')) {
+                $data['imagem_valor'] = $request->imagem_url;
+                $data['imagem_tipo'] = 'url';
             }
         }
 
+        // Adicionar user_id do usuário logado
+        $user = session('user');
+        if ($user) {
+            $data['user_id'] = $user['id'];
+        }
 
         Equipamento::create($data);
 
-        return redirect()->route('equipamentos.index')->with('success', 'Equipamento criada com sucesso!');
+        return redirect()->route('biblioteca.lista', 'equipamento')->with('success', 'Equipamento criada com sucesso!');
     }
 
     // Exibe os detalhes de uma Equipamento
     public function show(Equipamento $Equipamento)
     {
+        $user = session('user');
+        if (!$user) {
+            return redirect()->route('login');
+        }
+
+        // Validar propriedade
+        if ($Equipamento->user_id !== $user['id']) {
+            abort(404, "Equipamento não encontrado");
+        }
+
         return view('pagina de form show/equipamento/painel-form-show', compact('Equipamento'));
     }
 
     // Formulário para editar uma Equipamento
     public function edit(Equipamento $Equipamento)
     {
+        $user = session('user');
+        if (!$user) {
+            return redirect()->route('login');
+        }
+
+        // Validar propriedade
+        if ($Equipamento->user_id !== $user['id']) {
+            abort(404, "Equipamento não encontrado");
+        }
+
         return view('pagina de form edit/equipamento/painel-form-edit', compact('Equipamento'));
     }
 
     // Atualiza a Equipamento
     public function update(Request $request, Equipamento $Equipamento)
     {
+        $user = session('user');
+        if (!$user) {
+            return redirect()->route('login');
+        }
+
+        // Validar propriedade
+        if ($Equipamento->user_id !== $user['id']) {
+            abort(404, "Equipamento não encontrado");
+        }
+
         $data = $request->validate([
             // IDENTIFICAÇÃO
             'nome' => 'required|string|max:255',
@@ -197,12 +243,22 @@ class EquipamentoController extends Controller
 
         $Equipamento->update($data);
 
-        return redirect()->route('equipamentos.show', $Equipamento)->with('success', 'Equipamento atualizada com sucesso!');
+        return redirect()->route('biblioteca.show', ['tipo' => 'equipamento', 'id' => $Equipamento->id])->with('success', 'Equipamento atualizado com sucesso!');
     }
 
     // Remove a Equipamento
     public function destroy(Equipamento $Equipamento)
     {
+        $user = session('user');
+        if (!$user) {
+            return redirect()->route('login');
+        }
+
+        // Validar propriedade
+        if ($Equipamento->user_id !== $user['id']) {
+            abort(404, "Equipamento não encontrado");
+        }
+
         // Remove imagem do storage se existir (apenas se for arquivo)
         if ($Equipamento->imagem_valor && $Equipamento->imagem_tipo === 'arquivo') {
             Storage::disk('public')->delete($Equipamento->imagem_valor);
@@ -210,7 +266,7 @@ class EquipamentoController extends Controller
 
         $Equipamento->delete();
 
-        return redirect()->route('equipamentos.index')->with('success', 'Equipamento excluída!');
+        return redirect()->route('biblioteca.lista', 'equipamento')->with('success', 'Equipamento excluída!');
     }
 
     // exportarPDF comentado - requer dependência Barryvdh/DomPDF

@@ -1,11 +1,18 @@
 {{-- Popup de informações do Avatar --}}
+@php
+    $user = session('user');
+    $userName = $user['name'] ?? 'Usuário';
+    $userNickname = $user['nickname'] ?? $userName;
+    $userAvatar = $user['avatar'] ?? 'https://i.pinimg.com/736x/fc/46/bf/fc46bf9e6787067c3cfd08d0bbca831a.jpg';
+@endphp
+
 <div class="player-info" id="playerInfo" role="dialog" aria-hidden="true" aria-labelledby="playerName">
 
     {{-- O HEADER AGORA É O HANDLER --}}
     <div class="info-header" id="dragHandle">
-      <img src="https://i.pinimg.com/736x/fc/46/bf/fc46bf9e6787067c3cfd08d0bbca831a.jpg" alt="João Silva">
+      <img src="{{ $userAvatar }}" alt="{{ $userName }}">
       <div>
-        <h3 id="playerName">João Silva</h3>
+        <h3 id="playerName">{{ $userName }}</h3>
         <p><span class="online-dot" aria-hidden="true"></span> Online • Jogador</p>
       </div>
 

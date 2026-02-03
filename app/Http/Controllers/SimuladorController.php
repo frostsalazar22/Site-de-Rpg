@@ -9,12 +9,22 @@ class SimuladorController extends Controller
     // Página inicial para escolher o modo
     public function escolherModo()
     {
+        $user = session('user');
+        if (!$user) {
+            return redirect()->route('login')->with('erro', 'Você precisa estar logado para acessar o simulador.');
+        }
+
         return view('pagina de modosimulador.index');
     }
 
     // Página do simulador com validação
     public function simulador(Request $request)
     {
+        $user = session('user');
+        if (!$user) {
+            return redirect()->route('login')->with('erro', 'Você precisa estar logado para acessar o simulador.');
+        }
+
         $modo = strtolower($request->query('modo', ''));
         $role = strtolower($request->query('role', ''));
 

@@ -30,7 +30,7 @@ return new class extends Migration
             $table->string('classe')->nullable();
             $table->string('subclasse')->nullable();
             $table->integer('nivel')->nullable();
-            $table->integer('experiencia')->nullable();
+            $table->text('experiencia')->nullable();
             $table->string('atributo_principal')->nullable();
             $table->integer('bonus_proficiencia')->nullable();
             $table->string('alinhamento')->nullable();

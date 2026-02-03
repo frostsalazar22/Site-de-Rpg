@@ -15,8 +15,7 @@ class Equipamento extends Model
         /* =========================
          * IMAGEM
          * ========================= */
-        'tipo_imagem',     // upload | link
-        'imagem_tipo',     // arquivo | url (usado no update)
+        'imagem_tipo',     // arquivo | url
         'imagem_valor',    // caminho do arquivo ou URL
 
         /* =========================
@@ -86,5 +85,14 @@ class Equipamento extends Model
         'preco',
         'restricao_uso',
         'evolucoes',
+        'user_id',
     ];
+
+    /**
+     * Relacionamento: Um equipamento pertence a um usuário
+     */
+    public function user()
+    {
+        return $this->belongsTo(User::class);
+    }
 }

@@ -49,13 +49,21 @@
 
 /* =====================================================  COLUNA DE AÇÕES  ===================================================== */
 
-.col-acoes { width: 260px; text-align: center; }
+.col-acoes { width: auto; min-width: 300px; text-align: center; white-space: nowrap; }
 
-.acoes { text-align: center; }
+.acoes { text-align: center; display: flex; justify-content: center; align-items: center; }
 
 /* =====================================================  AÇÕES HORIZONTAIS  ===================================================== */
 
-.acoes-horizontais { display: inline-flex; gap: 10px; align-items: center; justify-content: center; }
+.acoes-horizontais { 
+  display: inline-flex; 
+  gap: 10px; 
+  align-items: center; 
+  justify-content: center;
+  flex-wrap: wrap;
+  white-space: normal;
+}
+
 
 /* =====================================================  BOTÕES – BASE  ===================================================== */
 

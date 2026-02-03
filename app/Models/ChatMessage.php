@@ -9,6 +9,7 @@ class ChatMessage extends Model
     protected $fillable = [
         'author_name',
         'author_id',
+        'user_id',
         'role',
         'type',
         'content',
@@ -20,4 +21,12 @@ class ChatMessage extends Model
         'created_at' => 'datetime',
         'updated_at' => 'datetime',
     ];
+
+    /**
+     * Relacionamento: Uma mensagem pertence a um usuário
+     */
+    public function user()
+    {
+        return $this->belongsTo(User::class);
+    }
 }

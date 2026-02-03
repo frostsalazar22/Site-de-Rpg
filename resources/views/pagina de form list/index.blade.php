@@ -9,7 +9,11 @@
     @include('sidebar.painel-menu')
 
     {{-- PAINEL CENTRAL (DINÂMICO) --}}
-    @include($painelCentral)
+    @include($painelCentral, [
+        'entidades' => $entidades ?? collect(),
+        'tipo' => $tipo ?? 'criatura',
+        'tipoAtual' => $tipoAtual ?? 'criatura'
+    ])
 
     {{-- PAINEL DIREITO - BESTIÁRIO --}}
     @include('sidebar.painel-bestiario')

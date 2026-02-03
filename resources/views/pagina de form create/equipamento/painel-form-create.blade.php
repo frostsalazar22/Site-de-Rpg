@@ -1,6 +1,6 @@
 <link rel="stylesheet" href="{{ asset('css/formulario/painel_formulario_create.css') }}">
 
-<form action="{{ route('equipamentos.store') }}" method="POST" enctype="multipart/form-data">
+<form id="form-criar-equipamento" action="{{ route('equipamentos.store') }}" method="POST" enctype="multipart/form-data">
   @csrf
 
   <aside class="panel panel-form">
@@ -14,16 +14,16 @@
 
       <!-- IMAGEM DA CRIATURA -->
       <div class="form-row image-selector">
-        <label>Imagem da Criatura:</label>
+        <label>Imagem do Equipamento:</label>
 
         <div class="image-options">
           <label>
-            <input type="radio" name="tipo_imagem" value="upload" checked>
+            <input type="radio" name="imagem_tipo" value="arquivo" checked>
             Imagem Física (Upload)
           </label>
 
           <label>
-            <input type="radio" name="tipo_imagem" value="link">
+            <input type="radio" name="imagem_tipo" value="url">
             Imagem por Link
           </label>
         </div>
@@ -32,13 +32,13 @@
       <!-- UPLOAD DE IMAGEM -->
       <div class="form-row image-upload" id="imagem-upload">
         <label>Enviar Imagem:</label>
-        <input type="file" name="imagem_upload" accept="image/*">
+        <input type="file" name="imagem_arquivo" accept="image/*">
       </div>
 
       <!-- LINK DE IMAGEM -->
       <div class="form-row image-link hidden" id="imagem-link">
         <label>Link da Imagem:</label>
-        <input type="url" name="imagem_link" placeholder="https://exemplo.com/imagem.png">
+        <input type="url" name="imagem_url" placeholder="https://exemplo.com/imagem.png">
       </div>
 
       <div class="form-row">
@@ -261,3 +261,4 @@
 </aside>
 
 </form>
+<script src="{{ asset('js/formulario/imagem-toggle.js') }}"></script>

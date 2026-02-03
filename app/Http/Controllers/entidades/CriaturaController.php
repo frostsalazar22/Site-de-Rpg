@@ -1,24 +1,35 @@
 <?php
 
-namespace App\Http\Controllers;
+namespace App\Http\Controllers\entidades;
 
+use App\Http\Controllers\Controller;
 use App\Models\Criatura;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 
 class CriaturaController extends Controller
 {
-    // Lista todas as criaturas
+    // Lista todas as criaturas DO USUÁRIO LOGADO
     public function index()
     {
-        $criaturas = Criatura::all();
-        return view('pagina de form list/criatura/painel-form-list', compact('criaturas'));
+        $user = session('user');
+        if (!$user) {
+            return redirect()->route('login');
+        }
+
+        $entidades = Criatura::where('user_id', $user['id'])->get();
+        return view('pagina de form list/criatura/painel-form-list', compact('entidades'));
 
     }
 
     // Formulário de criação
     public function create()
     {
+        $user = session('user');
+        if (!$user) {
+            return redirect()->route('login');
+        }
+
         return view('pagina de form create/criatura/painel-form-create');
 
     }
@@ -103,21 +114,46 @@ class CriaturaController extends Controller
             }
         }
 
+        // Adicionar user_id do usuário logado
+        $user = session('user');
+        if ($user) {
+            $data['user_id'] = $user['id'];
+        }
+
         Criatura::create($data);
 
-        return redirect()->route('criaturas.index')->with('success', 'Criatura criada com sucesso!');
+        return redirect()->route('biblioteca.lista', 'criatura')->with('success', 'Criatura criada com sucesso!');
     }
 
     // Exibe os detalhes de uma criatura
     public function show(Criatura $criatura)
     {
-        return view('pagina de form show/criatura/painel-form-show', compact('criatura'));
+        $user = session('user');
+        if (!$user) {
+            return redirect()->route('login');
+        }
 
+        // Validar propriedade
+        if ($criatura->user_id !== $user['id']) {
+            abort(404, "Criatura não encontrada");
+        }
+
+        return view('pagina de form show/criatura/painel-form-show', compact('criatura'));
     }
 
     // Formulário para editar uma criatura
     public function edit(Criatura $criatura)
     {
+        $user = session('user');
+        if (!$user) {
+            return redirect()->route('login');
+        }
+
+        // Validar propriedade
+        if ($criatura->user_id !== $user['id']) {
+            abort(404, "Criatura não encontrada");
+        }
+
         return view('pagina de form edit/criatura/painel-form-edit', compact('criatura'));
 
     }
@@ -212,15 +248,34 @@ class CriaturaController extends Controller
             }
         }
 
+        // Validar sessão e propriedade
+        $user = session('user');
+        if (!$user) {
+            return redirect()->route('login');
+        }
+
+        if ($criatura->user_id !== $user['id']) {
+            abort(404, "Criatura não encontrada");
+        }
+
         $criatura->update($data);
 
-        return redirect()->route('criaturas.show', $criatura)->with('success', 'Criatura atualizada com sucesso!');
+        return redirect()->route('biblioteca.show', ['tipo' => 'criatura', 'id' => $criatura->id])->with('success', 'Criatura atualizada com sucesso!');
     }
-
 
     // Remove a criatura
     public function destroy(Criatura $criatura)
     {
+        // Validar sessão e propriedade
+        $user = session('user');
+        if (!$user) {
+            return redirect()->route('login');
+        }
+
+        if ($criatura->user_id !== $user['id']) {
+            abort(404, "Criatura não encontrada");
+        }
+
         // Remove imagem do storage se existir (apenas se for arquivo)
         if ($criatura->imagem_valor && $criatura->imagem_tipo === 'arquivo') {
             Storage::disk('public')->delete($criatura->imagem_valor);
@@ -228,7 +283,7 @@ class CriaturaController extends Controller
 
         $criatura->delete();
 
-        return redirect()->route('criaturas.index')->with('success', 'Criatura excluída!');
+        return redirect()->route('biblioteca.lista', 'criatura')->with('success', 'Criatura excluída!');
     }
 
     // Método de exportação PDF comentado até que a dependência seja instalada

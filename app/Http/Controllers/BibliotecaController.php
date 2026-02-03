@@ -14,16 +14,28 @@ class BibliotecaController extends Controller
 {
     /**
      * Página inicial da biblioteca
-     * Mostra os cards com todas as entidades
+     * Mostra os cards com todas as entidades DO USUÁRIO LOGADO
      */
     public function index()
     {
-        $criaturas = Criatura::all();
-        $equipamentos = Equipamento::all();
-        $personagens = Personagem::all();
-        $magias = Magia::all();
-        $habilidades = Habilidade::all();
-        $cenarios = Cenario::all();
+        // Verificar se usuário está logado
+        $user = session('user');
+        if (!$user) {
+            return redirect()->route('login');
+        }
+
+        $userId = $user['id'];
+
+        // Buscar apenas as entidades do usuário logado
+        $criaturas = Criatura::where('user_id', $userId)->get();
+        $equipamentos = Equipamento::where('user_id', $userId)->get();
+        $personagens = Personagem::where('user_id', $userId)->get();
+        $magias = Magia::where('user_id', $userId)->get();
+        $habilidades = Habilidade::where('user_id', $userId)->get();
+        $cenarios = Cenario::where('user_id', $userId)->get();
+
+        // Montar dados do painel de resumo
+        $resumoData = $this->buildResumoData($userId, $criaturas, $equipamentos, $personagens, $magias, $habilidades, $cenarios);
 
         return view('pagina de biblioteca.index', compact(
             'criaturas',
@@ -31,19 +43,100 @@ class BibliotecaController extends Controller
             'personagens',
             'magias',
             'habilidades',
-            'cenarios'
+            'cenarios',
+            'resumoData'
         ));
     }
 
     /**
+     * Monta os dados para o painel de resumo
+     */
+    private function buildResumoData($userId, $criaturas, $equipamentos, $personagens, $magias, $habilidades, $cenarios)
+    {
+        // Contagens
+        $counts = [
+            'personagens' => $personagens->count(),
+            'equipamentos' => $equipamentos->count(),
+            'magias' => $magias->count(),
+            'criaturas' => $criaturas->count(),
+            'habilidades' => $habilidades->count(),
+            'cenarios' => $cenarios->count(),
+        ];
+
+        $totalItems = array_sum($counts);
+
+        // Combinar todas as entidades para atividades recentes
+        $allEntities = collect();
+
+        foreach ($criaturas as $item) {
+            $allEntities->push(['name' => $item->nome, 'type' => 'criatura', 'created_at' => $item->created_at, 'updated_at' => $item->updated_at]);
+        }
+        foreach ($equipamentos as $item) {
+            $allEntities->push(['name' => $item->nome, 'type' => 'equipamento', 'created_at' => $item->created_at, 'updated_at' => $item->updated_at]);
+        }
+        foreach ($personagens as $item) {
+            $allEntities->push(['name' => $item->nome, 'type' => 'personagem', 'created_at' => $item->created_at, 'updated_at' => $item->updated_at]);
+        }
+        foreach ($magias as $item) {
+            $allEntities->push(['name' => $item->nome, 'type' => 'magia', 'created_at' => $item->created_at, 'updated_at' => $item->updated_at]);
+        }
+        foreach ($habilidades as $item) {
+            $allEntities->push(['name' => $item->nome, 'type' => 'habilidade', 'created_at' => $item->created_at, 'updated_at' => $item->updated_at]);
+        }
+        foreach ($cenarios as $item) {
+            $allEntities->push(['name' => $item->nome, 'type' => 'cenario', 'created_at' => $item->created_at, 'updated_at' => $item->updated_at]);
+        }
+
+        // Atividades recentes (últimas 5 ações)
+        $activities = collect();
+
+        // Últimos editados (updated_at != created_at)
+        $edited = $allEntities->filter(fn($e) => $e['updated_at'] && $e['created_at'] && $e['updated_at']->gt($e['created_at']))
+            ->sortByDesc('updated_at')
+            ->take(3)
+            ->map(fn($e) => ['name' => $e['name'], 'action' => 'editado', 'time' => $e['updated_at']]);
+
+        // Últimos criados
+        $created = $allEntities->sortByDesc('created_at')
+            ->take(3)
+            ->map(fn($e) => ['name' => $e['name'], 'action' => 'criado', 'time' => $e['created_at']]);
+
+        $activities = $edited->merge($created)->sortByDesc('time')->take(5)->values();
+
+        // Alertas (exemplos de possíveis alertas)
+        $alerts = [];
+
+        if ($counts['personagens'] === 0) {
+            $alerts[] = ['title' => 'Nenhum personagem criado', 'count' => 0, 'type' => 'warning'];
+        }
+
+        // Calcular completude (exemplo: ter pelo menos 1 de cada tipo = 100%)
+        $typesWithContent = collect($counts)->filter(fn($c) => $c > 0)->count();
+        $completion = round(($typesWithContent / 6) * 100);
+
+        return [
+            'counts' => $counts,
+            'total_items' => $totalItems,
+            'completion' => $completion,
+            'activities' => $activities,
+            'alerts' => $alerts,
+        ];
+    }
+
+    /**
      * Página de visualização de uma entidade específica
-     * Acessada pelo clique nos cards da biblioteca
+     * Valida que a entidade pertence ao usuário logado
      */
     public function show(string $tipo, int $id)
     {
+        $user = session('user');
+        if (!$user) {
+            return redirect()->route('login');
+        }
+
         $entidade = $this->getEntidade($tipo, $id);
 
-        if (!$entidade) {
+        if (!$entidade || $entidade->user_id !== $user['id']) {
             abort(404, "Entidade não encontrada");
         }
 
@@ -56,11 +149,16 @@ class BibliotecaController extends Controller
 
     /**
      * Página de listagem de entidades por tipo
-     * Acessada pelo sidebar_açoes (Voltar à Lista)
+     * Mostra apenas entidades do usuário logado
      */
     public function lista(string $tipo)
     {
-        $entidades = $this->getTodasEntidades($tipo);
+        $user = session('user');
+        if (!$user) {
+            return redirect()->route('login');
+        }
+
+        $entidades = $this->getTodasEntidades($tipo, $user['id']);
 
         return view('pagina de form list/index', [
             'painelCentral' => "pagina de form list/$tipo/painel-form-list",
@@ -72,10 +170,15 @@ class BibliotecaController extends Controller
 
     /**
      * Página de criação de nova entidade
-     * Acessada pelo menu lateral (Formulários > Tipo)
+     * Cria entidade vinculada ao usuário logado
      */
     public function create(string $tipo)
     {
+        $user = session('user');
+        if (!$user) {
+            return redirect()->route('login');
+        }
+
         $paineisPermitidos = [
             'personagem',
             'criatura',
@@ -97,13 +200,18 @@ class BibliotecaController extends Controller
 
     /**
      * Página de edição de uma entidade
-     * Acessada pelo sidebar_açoes (Editar)
+     * Valida que a entidade pertence ao usuário logado
      */
     public function edit(string $tipo, int $id)
     {
+        $user = session('user');
+        if (!$user) {
+            return redirect()->route('login');
+        }
+
         $entidade = $this->getEntidade($tipo, $id);
 
-        if (!$entidade) {
+        if (!$entidade || $entidade->user_id !== $user['id']) {
             abort(404, "Entidade não encontrada");
         }
 
@@ -131,18 +239,24 @@ class BibliotecaController extends Controller
     }
 
     /**
-     * Obtém todas as entidades de um tipo
+     * Obtém todas as entidades de um tipo (do usuário logado)
      */
-    private function getTodasEntidades(string $tipo)
+    private function getTodasEntidades(string $tipo, int $userId = null)
     {
-        return match ($tipo) {
-            'criatura' => Criatura::all(),
-            'equipamento' => Equipamento::all(),
-            'personagem' => Personagem::all(),
-            'magia' => Magia::all(),
-            'habilidade' => Habilidade::all(),
-            'cenario' => Cenario::all(),
+        $query = match ($tipo) {
+            'criatura' => Criatura::query(),
+            'equipamento' => Equipamento::query(),
+            'personagem' => Personagem::query(),
+            'magia' => Magia::query(),
+            'habilidade' => Habilidade::query(),
+            'cenario' => Cenario::query(),
             default => collect()
         };
+
+        if ($userId) {
+            $query->where('user_id', $userId);
+        }
+
+        return $query->get();
     }
 }

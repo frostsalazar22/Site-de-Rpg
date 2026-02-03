@@ -1,7 +1,8 @@
 <?php
 
-namespace App\Http\Controllers;
+namespace App\Http\Controllers\entidades;
 
+use App\Http\Controllers\Controller;
 use App\Models\Cenario;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
@@ -11,13 +12,23 @@ class CenarioController extends Controller
     // Lista todas as cenarios
     public function index()
     {
-        $cenarios = Cenario::all();
-        return view('pagina de form list/cenario/painel-form-list', compact('cenarios'));
+        $user = session('user');
+        if (!$user) {
+            return redirect()->route('login');
+        }
+        
+        $entidades = Cenario::where('user_id', $user['id'])->get();
+        return view('pagina de form list/cenario/painel-form-list', compact('entidades'));
     }
 
     // Formulário de criação
     public function create()
     {
+        $user = session('user');
+        if (!$user) {
+            return redirect()->route('login');
+        }
+        
         return view('pagina de form create/cenario/painel-form-create');
     }
 
@@ -81,42 +92,75 @@ class CenarioController extends Controller
     'recompensas_tesouros' => 'nullable|string',
 
             // IMAGEM
-            'tipo_imagem' => 'nullable|in:upload,link',
-            'imagem_upload' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
-            'imagem_link' => 'nullable|url',
+            'imagem_tipo' => 'nullable|in:arquivo,url',
+            'imagem_arquivo' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
+            'imagem_url' => 'nullable|url',
         ]);
 
         // Processar imagem
-        if ($request->filled('tipo_imagem')) {
-            if ($request->tipo_imagem === 'upload' && $request->hasFile('imagem_upload')) {
-                $data['imagem_valor'] = $request->file('imagem_upload')->store('cenarios', 'public');
-                $data['tipo_imagem'] = 'upload';
-            } elseif ($request->tipo_imagem === 'link' && $request->filled('imagem_link')) {
-                $data['imagem_valor'] = $request->imagem_link;
-                $data['tipo_imagem'] = 'link';
+        if ($request->filled('imagem_tipo')) {
+            if ($request->imagem_tipo === 'arquivo' && $request->hasFile('imagem_arquivo')) {
+                $data['imagem_valor'] = $request->file('imagem_arquivo')->store('cenarios', 'public');
+                $data['imagem_tipo'] = 'arquivo';
+            } elseif ($request->imagem_tipo === 'url' && $request->filled('imagem_url')) {
+                $data['imagem_valor'] = $request->imagem_url;
+                $data['imagem_tipo'] = 'url';
             }
+        }
+
+        // Adicionar user_id do usuário logado
+        $user = session('user');
+        if ($user) {
+            $data['user_id'] = $user['id'];
         }
 
         Cenario::create($data);
 
-        return redirect()->route('cenarios.index')->with('success', 'Cenario criada com sucesso!');
+        return redirect()->route('biblioteca.lista', 'cenario')->with('success', 'Cenario criada com sucesso!');
     }
 
     // Exibe os detalhes de uma Cenario
     public function show(Cenario $Cenario)
     {
+        $user = session('user');
+        if (!$user) {
+            return redirect()->route('login');
+        }
+        
+        if ($Cenario->user_id !== $user['id']) {
+            abort(404, "Cenario não encontrado");
+        }
+        
         return view('pagina de form show/cenario/painel-form-show', compact('Cenario'));
     }
 
     // Formulário para editar uma Cenario
     public function edit(Cenario $Cenario)
     {
+        $user = session('user');
+        if (!$user) {
+            return redirect()->route('login');
+        }
+        
+        if ($Cenario->user_id !== $user['id']) {
+            abort(404, "Cenario não encontrado");
+        }
+        
         return view('pagina de form edit/cenario/painel-form-edit', compact('Cenario'));
     }
 
     // Atualiza a Cenario
     public function update(Request $request, Cenario $Cenario)
     {
+        $user = session('user');
+        if (!$user) {
+            return redirect()->route('login');
+        }
+        
+        if ($Cenario->user_id !== $user['id']) {
+            abort(404, "Cenario não encontrado");
+        }
+        
         $data = $request->validate([
     /* =========================
      * IDENTIFICAÇÃO
@@ -205,12 +249,22 @@ class CenarioController extends Controller
 
         $Cenario->update($data);
 
-        return redirect()->route('cenarios.show', $Cenario)->with('success', 'Cenario atualizada com sucesso!');
+        return redirect()->route('biblioteca.show', ['tipo' => 'cenario', 'id' => $Cenario->id])->with('success', 'Cenario atualizado com sucesso!');
     }
 
     // Remove a Cenario
     public function destroy(Cenario $Cenario)
     {
+        // Validar sessão e propriedade
+        $user = session('user');
+        if (!$user) {
+            return redirect()->route('login');
+        }
+
+        if ($Cenario->user_id !== $user['id']) {
+            abort(404, "Cenario não encontrado");
+        }
+
         // Remove imagem do storage se existir (apenas se for arquivo)
         if ($Cenario->imagem_valor && $Cenario->imagem_tipo === 'arquivo') {
             Storage::disk('public')->delete($Cenario->imagem_valor);
@@ -218,7 +272,7 @@ class CenarioController extends Controller
 
         $Cenario->delete();
 
-        return redirect()->route('cenarios.index')->with('success', 'Cenario excluída!');
+        return redirect()->route('biblioteca.lista', 'cenario')->with('success', 'Cenario excluído!');
     }
 
     // exportarPDF comentado - requer dependência Barryvdh/DomPDF

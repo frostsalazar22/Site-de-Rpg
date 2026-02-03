@@ -32,7 +32,7 @@
                   Editar
                 </a>
 
-                <form action="{{ route('personagems.destroy', $personagem->id) }}" method="POST" style="display: inline;" onsubmit="return confirm('Tem certeza que deseja excluir este personagem?');">
+                <form action="{{ route('personagens.destroy', $personagem->id) }}" method="POST" style="display: inline;" onsubmit="return confirm('Tem certeza que deseja excluir este personagem?');">
                   @csrf
                   @method('DELETE')
                   <button type="submit" class="btn-acao btn-excluir">

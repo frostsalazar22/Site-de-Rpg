@@ -1,8 +1,10 @@
 <link rel="stylesheet" href="{{ asset('css/formulario/painel_formulario_edit.css') }}">
 
 <form
+  id="form-editar-criatura"
   action="{{ route('criaturas.update', $criatura->id) }}"
   method="POST"
+  enctype="multipart/form-data"
 >
   @csrf
   @method('PUT')
@@ -23,12 +25,12 @@
 
         <div class="image-options">
           <label>
-            <input type="radio" name="tipo_imagem" value="upload" checked>
+            <input type="radio" name="imagem_tipo" value="arquivo" {{ $criatura->imagem_tipo === 'arquivo' ? 'checked' : '' }}>
             Imagem Física (Upload)
           </label>
 
           <label>
-            <input type="radio" name="tipo_imagem" value="link">
+            <input type="radio" name="imagem_tipo" value="url" {{ $criatura->imagem_tipo === 'url' ? 'checked' : '' }}>
             Imagem por Link
           </label>
         </div>
@@ -37,18 +39,18 @@
       <!-- UPLOAD DE IMAGEM -->
       <div class="form-row image-upload" id="imagem-upload">
         <label>Enviar Imagem:</label>
-        <input type="file" name="imagem_upload" accept="image/*">
+        <input type="file" name="imagem_arquivo" accept="image/*">
       </div>
 
       <!-- LINK DE IMAGEM -->
       <div class="form-row image-link hidden" id="imagem-link">
         <label>Link da Imagem:</label>
-        <input type="url" name="imagem_link" placeholder="https://exemplo.com/imagem.png">
+        <input type="url" name="imagem_url" placeholder="https://exemplo.com/imagem.png" value="{{ $criatura->imagem_tipo === 'url' ? $criatura->imagem_valor : '' }}">
       </div>
 
         <div class="form-row">
           <label>Nome:</label>
-          <input type="text" name="nome"
+          <input type="text" name="nome" required
             value="{{ old('nome', $criatura->nome) }}">
         </div>
 
@@ -240,3 +242,4 @@
     </ul>
   </aside>
 </form>
+<script src="{{ asset('js/formulario/imagem-toggle.js') }}"></script>
