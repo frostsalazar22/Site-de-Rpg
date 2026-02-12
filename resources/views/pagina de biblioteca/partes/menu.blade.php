@@ -4,7 +4,8 @@
 
   <div class="menu-content">
 
- <button onclick="window.history.back()" class="menu-link" style="background: none; border: none; cursor: pointer; padding: 0; font-family: inherit; text-align: inherit; width: 100%;">Voltar</button>
+ <a href="{{ route('opcoes') }}" class="menu-link" 
+ style="text-decoration: none; display: block; width: 100%;">Voltar</a>
 
 
   <h2>Guia RPG</h2>

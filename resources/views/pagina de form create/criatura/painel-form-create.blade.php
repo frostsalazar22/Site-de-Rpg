@@ -229,35 +229,6 @@ Ex: Movimento Sombrio: move-se até metade do deslocamento sem provocar ataques 
       </div>
     </li>
 
-    <!-- LORE -->
-    <li class="form-section">
-      <h4>Comportamento e Lore</h4>
-
-      <div class="form-row">
-        <label>Origem:</label>
-        <textarea name="origem" placeholder="Defina de onde vem a criatura.
-Ex: Criada por rituais druidas antigos para proteger florestas corrompidas."></textarea>
-      </div>
-
-      <div class="form-row">
-        <label>Motivações:</label>
-        <textarea name="motivacoes" placeholder="O que impulsiona suas ações?
-Ex: Defender seu território, caçar por instinto ou servir a um mestre sombrio."></textarea>
-      </div>
-
-      <div class="form-row">
-        <label>Hábito Social:</label>
-        <textarea name="habito_social" placeholder="Como a criatura se comporta socialmente.
-Ex: Solitária, vive em bandos, segue uma hierarquia alfa."></textarea>
-      </div>
-
-      <div class="form-row">
-        <label>Impacto no Mundo:</label>
-        <textarea name="impacto_mundo" placeholder="Consequências da existência da criatura no cenário.
-Ex: Vilas abandonadas, rotas comerciais bloqueadas, lendas de terror locais."></textarea>
-      </div>
-    </li>
-
     <!-- RECOMPENSAS -->
     <li class="form-section">
       <h4>Recompensas</h4>

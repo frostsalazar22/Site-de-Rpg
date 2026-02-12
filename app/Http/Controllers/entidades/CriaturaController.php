@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Criatura;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
+use Barryvdh\DomPDF\Facade\Pdf;
 
 class CriaturaController extends Controller
 {
@@ -285,12 +286,5 @@ class CriaturaController extends Controller
 
         return redirect()->route('biblioteca.lista', 'criatura')->with('success', 'Criatura excluída!');
     }
-
-    // Método de exportação PDF comentado até que a dependência seja instalada
-    // public function exportarPDF(Criatura $criatura)
-    // {
-    //     $pdf = Pdf::loadView('criaturas.show-pdf', compact('criatura'));
-    //     return $pdf->download('ficha_' . $criatura->nome . '.pdf');
-    // }
 
 }

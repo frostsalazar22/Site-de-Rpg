@@ -30,6 +30,11 @@
 
 .acao-update:hover { background: rgba(59, 130, 246, 0.1); border-left-color: #3b82f6; color: #3b82f6; }
 
+/* ==================== BOTÃO ESPECIAL - PDF ==================== */
+.acao-pdf { border-left-color: transparent; font-weight: 500; }
+
+.acao-pdf:hover { background: rgba(251, 191, 36, 0.1); border-left-color: #fbbf24; color: #fbbf24; }
+
 /* ==================== SCROLLBAR ==================== */
 .acoes-panel::-webkit-scrollbar { width: 6px; }
 

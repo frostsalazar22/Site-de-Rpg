@@ -53,4 +53,6 @@
     });
 </script>
 
+{{-- Carrega o banco de dados ANTES do painel de referência --}}
+<script src="{{ asset('js/pagina de formulario/Banco de dados Referencia.js') }}"></script>
 <script src="{{ asset('js/pagina de formulario/painel_reference.js') }}"></script>

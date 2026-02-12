@@ -82,4 +82,57 @@ class SimuladorController extends Controller
     {
         return $this->simulador(new Request(['modo' => 'mestre']));
     }
+
+    // Página da ficha do simulador
+    public function ficha()
+    {
+        $user = session('user');
+        if (!$user) {
+            return redirect()->route('login')->with('erro', 'Você precisa estar logado para acessar a ficha.');
+        }
+
+        // Dados de exemplo para a ficha (você pode buscar do banco de dados depois)
+        $personagem = (object) [
+            'avatar_url' => 'https://i.pinimg.com/736x/2b/8e/26/2b8e26f11887ff53dc7e91c41924a411.jpg',
+            'nome' => 'Ashlynn',
+            'raca' => 'Elfa',
+            'classe' => 'Feiticeira',
+            'nivel' => '11',
+            'xp' => '12.068 / 15.000',
+            'tendencia' => 'Neutra Boa',
+            'antecedente' => 'Sábia',
+            'forca' => '10',
+            'forca_mod' => '+0',
+            'destreza' => '14',
+            'destreza_mod' => '+2',
+            'constituicao' => '16',
+            'constituicao_mod' => '+3',
+            'inteligencia' => '12',
+            'inteligencia_mod' => '+1',
+            'sabedoria' => '15',
+            'sabedoria_mod' => '+2',
+            'carisma' => '18',
+            'carisma_mod' => '+4',
+            'ca' => '16',
+            'iniciativa' => '+2',
+            'deslocamento' => '9m',
+            'hp_atual' => '68',
+            'hp_maximo' => '74',
+            'dados_vida' => '11d6',
+            'pv_temporario' => '8',
+            'proficiencia' => '+4',
+            'percepcao' => '14',
+            'tracos' => '',
+            'anotacoes' => '',
+            'pontos_feiticaria' => '6',
+            'metamagia' => 'Potencializar / Distorcer'
+        ];
+
+        $pericias = [];
+        $equipados = [];
+        $inventario = [];
+        $peso_total = '25.7';
+
+        return view('pagina de simulador.includes.Ficha', compact('personagem', 'pericias', 'equipados', 'inventario', 'peso_total'));
+    }
 }

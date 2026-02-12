@@ -5,9 +5,9 @@
   <link rel="stylesheet" href="{{ asset('css/pagina%20de%20simulador/components/user-avatar-card.css') }}">
 
   <div class="initiative-header">
-    <button class="back-btn" title="Voltar">
+    <a href="{{ route('modosimulador') }}" class="back-btn" title="Voltar" style="display: flex; align-items: center; justify-content: center; text-decoration: none;">
       <i class="fa-solid fa-arrow-left"></i>
-    </button>
+    </a>
   </div>
 
   <h2>Ordem de Iniciativa</h2>

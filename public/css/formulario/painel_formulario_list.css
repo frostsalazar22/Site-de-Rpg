@@ -1,44 +1,115 @@
 /* =====================================================  RESET GLOBAL DO PAINEL (INTEGRAÇÃO TOTAL À PÁGINA)  ===================================================== */
 
-.panel-list { all: unset; display: block; width: 100%; margin-top: 0; /* Override base .panel to remove extra padding/border on center column */ padding: 0 !important; border: none !important; border-radius: 0 !important; }
+.panel-list {
+  /* Posicionamento fixo no centro (entre painéis laterais) */
+  position: fixed;
+  left: 20%;
+  right: 20%;
+  top: 0;
+  bottom: 0;
+  width: auto;
+  
+  /* Scroll e background */
+  overflow-y: auto;
+  overflow-x: auto;
+  background-color: transparent;
+  
+  /* Remove padding/border extras */
+  padding: 0 !important;
+  margin: 0;
+  border: none !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  
+  /* Z-index para ficar atrás dos painéis laterais */
+  z-index: 500;
+}
 
 /* hide the extra title so the table header sits at the very top of the center column */
 .panel-list .form-title { display: none; margin: 0; padding: 0; height: 0; overflow: hidden; }
 
 /* =====================================================  WRAPPER DA TABELA (SCROLL HORIZONTAL CONTROLADO)  ===================================================== */
 
-.table-wrapper { width: 100%; overflow-x: auto; overflow-y: hidden; }
+.table-wrapper {
+  width: 100%;
+  height: 100%;
+  overflow-x: auto;
+  overflow-y: auto;
+  padding: 0;
+  background-color: #020617;
+}
 
 /* Ensure the table stretches to the edges of the center column */
-.panel-list .table-wrapper { margin: 0; padding: 0; }
+.panel-list .table-wrapper {
+  margin: 0;
+  padding: 0;
+}
 
-.panel-list .excel-table { margin: 0; border-radius: 0; }
+.panel-list .excel-table {
+  margin: 0;
+  border-radius: 0;
+  width: 100%;
+}
 
 /* Force center grid cell (aside) to have no extra inner padding */
-.biblioteca-wrapper > aside.panel-list { padding: 0 !important; }
+.biblioteca-wrapper > aside.panel-list {
+  padding: 0 !important;
+}
 
 /* =====================================================  TABELA BASE (ESTILO SISTEMA / ADMIN AAA)  ===================================================== */
 
-.excel-table { width: 100%; border-collapse: collapse; min-width: 720px;
- font-size: 14px; line-height: 1.4;
- color: #e5e7eb;
- background-color: #020617; }
+.excel-table { 
+  width: 100%; 
+  border-collapse: collapse; 
+  min-width: 720px;
+  font-size: 14px; 
+  line-height: 1.4;
+  color: #e5e7eb;
+  background-color: #020617;
+  margin: 0;
+  border: none;
+}
 
 /* =====================================================  CABEÇALHO  ===================================================== */
 
 .excel-table thead { background: linear-gradient(180deg, #0f172a, #020617); }
 
-.excel-table th { padding: 14px 18px;
- text-align: left; white-space: nowrap;
- font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
- color: #c7d2fe;
- border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
+.excel-table th { 
+  padding: 14px 18px;
+  text-align: left; 
+  white-space: nowrap;
+  font-size: 11px; 
+  font-weight: 700; 
+  letter-spacing: 0.12em; 
+  text-transform: uppercase;
+  color: #c7d2fe;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08); 
+}
+
+.excel-table th:first-child {
+  padding-left: 24px;
+}
+
+.excel-table th:last-child {
+  padding-right: 24px;
+}
 
 /* =====================================================  CÉLULAS  ===================================================== */
 
-.excel-table td { padding: 14px 18px;
- white-space: nowrap; vertical-align: middle;
- border-bottom: 1px solid rgba(255, 255, 255, 0.04); }
+.excel-table td { 
+  padding: 14px 18px;
+  white-space: nowrap; 
+  vertical-align: middle;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04); 
+}
+
+.excel-table td:first-child {
+  padding-left: 24px;
+}
+
+.excel-table td:last-child {
+  padding-right: 24px;
+}
 
 /* =====================================================  LINHAS  ===================================================== */
 
@@ -60,8 +131,8 @@
   gap: 10px; 
   align-items: center; 
   justify-content: center;
-  flex-wrap: wrap;
-  white-space: normal;
+  flex-wrap: nowrap;
+  white-space: nowrap;
 }
 
 

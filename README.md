@@ -99,15 +99,52 @@ Caso você tenha acabado de clonar este repositório, siga os passos abaixo para
 
 ### 1 Instale as dependências do PHP
 composer install
+
 ### 2 Configure o arquivo `.env`
 Copie o arquivo de exemplo e edite as informações do banco de dados conforme necessário:
 cp .env.example .env
+
 ### 3 Gere a chave da aplicação
 php artisan key:generate
+
 ### 4 Execute as migrações para criar as tabelas no banco "tem que estar com o xammp ativo"
 php artisan migrate
+
 ### 5 Inicie o servidor local
 php artisan serve
+
+### 6 (Opcional) Configurar Exportação de PDF
+
+O projeto utiliza **Spatie Browsershot** para gerar PDFs de alta qualidade das fichas.
+
+**Requisitos:**
+- Node.js (versão 14 ou superior)
+- Puppeteer
+
+**Instalação:**
+
+```bash
+# Instalar Node.js (se ainda não tiver)
+# Baixe em: https://nodejs.org/
+
+# Instalar Puppeteer globalmente
+npm install -g puppeteer
+
+# Ou instalar localmente no projeto
+npm install puppeteer
+```
+
+**Verificar instalação:**
+```bash
+node --version
+npm --version
+```
+
+**Como usar:**
+1. Acesse qualquer entidade (criatura, personagem, etc.) na biblioteca
+2. Clique em "Visualizar"
+3. Clique no botão "Exportar PDF"
+4. O arquivo será baixado automaticamente
 
 ---
 

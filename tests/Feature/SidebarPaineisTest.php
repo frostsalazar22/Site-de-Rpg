@@ -697,26 +697,30 @@ class SidebarPaineisTest extends TestCase
         $response->assertSee('Demônio');
     }
 
-    public function test_painel_reference_filtro_elemento(): void
-    {
-        $response = $this->withSession($this->getUserSession())
-                         ->get(route('biblioteca.create', 'criatura'));
+    /**
+     * NOTA: Filtro de Elemento foi removido do painel de referência
+     * pois o campo "elemento" não existe na migração de criaturas
+     */
+    // public function test_painel_reference_filtro_elemento(): void
+    // {
+    //     $response = $this->withSession($this->getUserSession())
+    //                      ->get(route('biblioteca.create', 'criatura'));
+    //
+    //     $response->assertStatus(200);
+    //     $response->assertSee('filterElement');
+    //     $response->assertSee('Elemento');
+    // }
 
-        $response->assertStatus(200);
-        $response->assertSee('filterElement');
-        $response->assertSee('Elemento');
-    }
-
-    public function test_painel_reference_opcoes_elemento(): void
-    {
-        $response = $this->withSession($this->getUserSession())
-                         ->get(route('biblioteca.create', 'criatura'));
-
-        $response->assertStatus(200);
-        $response->assertSee('Fogo');
-        $response->assertSee('Gelo');
-        $response->assertSee('Sombras');
-    }
+    // public function test_painel_reference_opcoes_elemento(): void
+    // {
+    //     $response = $this->withSession($this->getUserSession())
+    //                      ->get(route('biblioteca.create', 'criatura'));
+    //
+    //     $response->assertStatus(200);
+    //     $response->assertSee('Fogo');
+    //     $response->assertSee('Gelo');
+    //     $response->assertSee('Sombras');
+    // }
 
     public function test_painel_reference_filtro_tamanho(): void
     {
@@ -857,8 +861,8 @@ class SidebarPaineisTest extends TestCase
                          ->get(route('biblioteca.create', 'criatura'));
 
         $response->assertStatus(200);
-        $response->assertSee('⚔️');
-        $response->assertSee('sticas F');
+        $response->assertSee('Características Físicas', false);
+        $response->assertSee('Velocidade');
     }
 
     public function test_painel_reference_bloco_atributos(): void
@@ -892,15 +896,19 @@ class SidebarPaineisTest extends TestCase
         $response->assertSee('cias');
     }
 
-    public function test_painel_reference_bloco_combate(): void
-    {
-        $response = $this->withSession($this->getUserSession())
-                         ->get(route('biblioteca.create', 'criatura'));
-
-        $response->assertStatus(200);
-        $response->assertSee('⚡');
-        $response->assertSee('Combate');
-    }
+    /**
+     * NOTA: Bloco de Combate foi removido do painel de referência
+     * pois os campos não existem na migração de criaturas
+     */
+    // public function test_painel_reference_bloco_combate(): void
+    // {
+    //     $response = $this->withSession($this->getUserSession())
+    //                      ->get(route('biblioteca.create', 'criatura'));
+    //
+    //     $response->assertStatus(200);
+    //     $response->assertSee('⚡');
+    //     $response->assertSee('Combate');
+    // }
 
     public function test_painel_reference_bloco_habilidades(): void
     {
@@ -908,7 +916,7 @@ class SidebarPaineisTest extends TestCase
                          ->get(route('biblioteca.create', 'criatura'));
 
         $response->assertStatus(200);
-        $response->assertSee('🎯');
+        $response->assertSee('Habilidades e Ações', false);
         $response->assertSee('ability-list');
     }
 

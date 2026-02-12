@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Habilidade;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
+use Barryvdh\DomPDF\Facade\Pdf;
 
 class HabilidadeController extends Controller
 {
@@ -256,12 +257,5 @@ class HabilidadeController extends Controller
 
         return redirect()->route('biblioteca.lista', 'habilidade')->with('success', 'Habilidade excluída!');
     }
-
-    // exportarPDF comentado - requer dependência Barryvdh/DomPDF
-    // public function exportarPDF(Habilidade $Habilidade)
-    // {
-    //     $pdf = Pdf::loadView('habilidades.show-pdf', compact('Habilidade'));
-    //     return $pdf->download('ficha_' . $Habilidade->nome . '.pdf');
-    // }
 
 }

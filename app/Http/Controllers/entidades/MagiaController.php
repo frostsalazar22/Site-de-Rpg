@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Magia;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
+use Barryvdh\DomPDF\Facade\Pdf;
 
 class MagiaController extends Controller
 {
@@ -275,12 +276,5 @@ class MagiaController extends Controller
 
         return redirect()->route('biblioteca.lista', 'magia')->with('success', 'Magia excluída!');
     }
-
-    // exportarPDF comentado - requer dependência Barryvdh/DomPDF
-    // public function exportarPDF(Magia $Magia)
-    // {
-    //     $pdf = Pdf::loadView('magias.show-pdf', compact('Magia'));
-    //     return $pdf->download('ficha_' . $Magia->nome . '.pdf');
-    // }
 
 }

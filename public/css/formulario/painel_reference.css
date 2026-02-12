@@ -17,6 +17,13 @@
 
 .filters select option { background: var(--bg-main); color: var(--text); }
 
+
+
+
+
+
+
+
 /* ==============  CONTEÚDO ============== */
 .panel-content { flex: 1; padding: 14px; overflow-y: auto; }
 
@@ -95,6 +102,10 @@
 .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
 
 .stats-grid div { background: var(--bg-card); border-radius: 8px; padding: 6px; text-align: center; font-size: 0.7em; font-weight: 600; }
+
+.stats-grid div strong { display: block; color: var(--gold); font-size: 0.7em; margin-bottom: 2px; }
+
+.stats-grid div span { display: block; color: var(--text); font-size: 0.9em; }
 
 /* ==============  HABILIDADES ============== */
 .ability-list { list-style: none; }

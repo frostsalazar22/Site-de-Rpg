@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Personagem;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
+use Barryvdh\DomPDF\Facade\Pdf;
 
 class PersonagemController extends Controller
 {
@@ -363,12 +364,5 @@ class PersonagemController extends Controller
 
         return redirect()->route('biblioteca.lista', 'personagem')->with('success', 'Personagem excluída!');
     }
-
-    // exportarPDF comentado - requer dependência Barryvdh/DomPDF
-    // public function exportarPDF(Personagem $Personagem)
-    // {
-    //     $pdf = Pdf::loadView('personagens.show-pdf', compact('Personagem'));
-    //     return $pdf->download('ficha_' . $Personagem->nome . '.pdf');
-    // }
 
 }

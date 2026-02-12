@@ -38,7 +38,7 @@
       </div>
 
       <div class="info-actions">
-        <a href="{{ route('perfil') }}" class="perfil-btn" id="openFicha">👤 Ficha</a>
+        <a href="{{ route('simulador.ficha') }}" class="perfil-btn" id="openFicha">👤 Ficha</a>
 
         @if(Route::has('logout'))
         <form id="logoutForm" method="POST" action="{{ route('logout') }}" style="display:none;">

@@ -12,9 +12,9 @@
     <li class="form-section">
       <h4>Identificação</h4>
 
-      <!-- IMAGEM DA CRIATURA -->
+      <!-- IMAGEM DA HABILIDADE -->
       <div class="form-row image-selector">
-        <label>Imagem da Criatura:</label>
+        <label>Imagem da Habilidade:</label>
 
         <div class="image-options">
           <label>
@@ -41,99 +41,251 @@
         <input type="url" name="imagem_url" placeholder="https://exemplo.com/imagem.png">
       </div>
 
-        <div class="form-row">
-          <label>Nome:</label>
-          <input type="text" name="nome" placeholder="Nome da habilidade" required>
-        </div>
+      <div class="form-row">
+        <label>Nome da Habilidade:</label>
+        <input type="text" name="nome" placeholder="Ex: Fúria Controlada, Ataque Furtivo, Cura Espiritual" required>
+      </div>
 
-        <div class="form-row">
-          <label>Tipo:</label>
-          <input type="text" name="tipo" placeholder="Passiva, Ativa, Mágica...">
-        </div>
+      <div class="form-row">
+        <label>Tipo de Habilidade:</label>
+        <input type="text" name="tipo" placeholder="Passiva, Ativa, Reação, Ação Bônus, Lendária, Especial">
+      </div>
 
-        <div class="form-row">
-          <label>Classe Usuário:</label>
-          <input type="text" name="classe_usuario" placeholder="Guerreiro, Mago...">
-        </div>
+      <div class="form-row">
+        <label>Subtipo/Categoria:</label>
+        <input type="text" name="subtipo" placeholder="Ataque, Defesa, Utilidade, Cura, Controle, Movimento, Social">
+      </div>
 
-        <div class="form-row">
-          <label>Nível Necessário:</label>
-          <input type="number" name="nivel_necessario" min="0">
-        </div>
-      </li>
+      <div class="form-row">
+        <label>Alinhamento Requerido:</label>
+        <input type="text" name="alinhamento" placeholder="Qualquer, Bom, Mau, Leal, Caótico (se aplicável)">
+      </div>
 
-      <!-- EFEITOS -->
-      <li class="form-section">
-        <h4>Efeitos</h4>
+      <div class="form-row">
+        <label>Nível/Tier da Habilidade:</label>
+        <input type="text" name="classe_desafio" placeholder="Básico, Intermediário, Avançado, Lendário">
+      </div>
 
-        <div class="form-row">
-          <label>Descrição:</label>
-          <textarea name="descricao" placeholder="Descrição completa da habilidade" required></textarea>
-        </div>
+      <div class="form-row">
+        <label>Categoria de Perigo:</label>
+        <input type="text" name="categoria_perigo" placeholder="Seguro, Moderado, Perigoso (risco ao usar)">
+      </div>
+    </li>
 
-        <div class="form-row">
-          <label>Dano ou Benefício:</label>
-          <input type="text" name="dano_beneficio" placeholder="Ex: 2d6, +5 CA, Cura 10">
-        </div>
+    <!-- MECÂNICAS DE USO -->
+    <li class="form-section">
+      <h4>Mecânicas de Uso</h4>
 
-        <div class="form-row">
-          <label>Área de Ação:</label>
-          <input type="text" name="area_acao" placeholder="Alvo único, cone, área...">
-        </div>
+      <div class="form-row">
+        <label>Alcance/Área de Efeito:</label>
+        <input type="text" name="tamanho" placeholder="Toque, 9m, 18m, Cone 9m, Esfera 6m">
+      </div>
 
-        <div class="form-row">
-          <label>Duração:</label>
-          <input type="text" name="duracao" placeholder="Instantâneo, 1 turno, 1 minuto...">
-        </div>
-      </li>
+      <div class="form-row">
+        <label>Velocidade de Ativação:</label>
+        <input type="text" name="velocidade" placeholder="Ação, Ação Bônus, Reação, 1 minuto">
+      </div>
 
-      <!-- DETALHES AVANÇADOS -->
-      <li class="form-section">
-        <h4>Detalhes Avançados</h4>
+      <div class="form-row">
+        <label>Duração/Peso do Efeito:</label>
+        <input type="text" name="peso_altura" placeholder="Instantâneo, 1 turno, 1 minuto, Concentração até 10 minutos">
+      </div>
 
-        <div class="form-row">
-          <label>Condições de Ativação:</label>
-          <textarea name="condicoes_ativacao" placeholder="Requisitos para ativar a habilidade"></textarea>
-        </div>
+      <div class="form-row">
+        <label>Aparência do Efeito Visual:</label>
+        <textarea name="aparencia" placeholder="Descreva como a habilidade se manifesta visualmente quando ativada.
+Ex: Uma aura dourada envolve o usuário, olhos brilham em azul, chamas negras surgem das mãos."></textarea>
+      </div>
 
-        <div class="form-row">
-          <label>Interações:</label>
-          <textarea name="interacoes" placeholder="Combos, sinergias, reações"></textarea>
-        </div>
+      <div class="form-row">
+        <label>Presença/Manifestação:</label>
+        <textarea name="presenca_ambiental" placeholder="Como o ambiente reage ou é afetado pela habilidade.
+Ex: O ar esfria, objetos levitam, plantas murcham, animais fogem."></textarea>
+      </div>
 
-        <div class="form-row">
-          <label>Aprimoramentos:</label>
-          <textarea name="aprimoramentos" placeholder="Evoluções em níveis mais altos"></textarea>
-        </div>
+      <div class="form-row">
+        <label>Melhor Situação de Uso:</label>
+        <input type="text" name="localizacao_preferida" placeholder="Combate, Exploração, Social, Subterrâneo, Ao ar livre">
+      </div>
+    </li>
 
-        <div class="form-row">
-          <label>Restrições:</label>
-          <textarea name="restricoes" placeholder="Limitações de uso"></textarea>
-        </div>
-      </li>
+    <!-- REQUISITOS DE ATRIBUTOS -->
+    <li class="form-section">
+      <h4>Requisitos de Atributos</h4>
 
-      <!-- RISCOS E CONSEQUÊNCIAS -->
-      <li class="form-section">
-        <h4>Riscos e Consequências</h4>
+      <div class="atributos-row">
+        <div class="atributo"><label>FOR</label><span>=</span><input type="number" name="for" placeholder="0"></div>
+        <div class="atributo"><label>DES</label><span>=</span><input type="number" name="des" placeholder="0"></div>
+        <div class="atributo"><label>CON</label><span>=</span><input type="number" name="con" placeholder="0"></div>
+        <div class="atributo"><label>INT</label><span>=</span><input type="number" name="int" placeholder="0"></div>
+        <div class="atributo"><label>SAB</label><span>=</span><input type="number" name="sab" placeholder="0"></div>
+        <div class="atributo"><label>CAR</label><span>=</span><input type="number" name="car" placeholder="0"></div>
+      </div>
+    </li>
 
-        <div class="form-row">
-          <label>Custo Adicional:</label>
-          <input type="text" name="custo_adicional" placeholder="Mana, vida, exaustão...">
-        </div>
+    <!-- MECÂNICAS GERAIS -->
+    <li class="form-section">
+      <h4>Mecânicas Gerais</h4>
 
-        <div class="form-row">
-          <label>Falha:</label>
-          <textarea name="falha" placeholder="O que acontece em caso de falha"></textarea>
-        </div>
+      <div class="form-row">
+        <label>Modificador de Iniciativa:</label>
+        <input type="number" name="iniciativa" placeholder="Bônus ou penalidade na iniciativa">
+      </div>
 
-        <div class="form-row">
-          <label>Contraindicações:</label>
-          <textarea name="contraindicacoes" placeholder="Situações onde não pode ser usada"></textarea>
-        </div>
-      </li>
+      <div class="form-row">
+        <label>Sentidos Necessários:</label>
+        <textarea name="sentidos" placeholder="Visão, audição, tato, olfato necessários para usar.
+Ex: Requer visão do alvo, funciona mesmo cego, precisa ouvir."></textarea>
+      </div>
 
-    </ul>
-  </aside>
+      <div class="form-row">
+        <label>Percepção Passiva Afetada:</label>
+        <input type="number" name="percepcao_passiva" placeholder="Modificador na percepção (+5, -2, etc)">
+      </div>
+
+      <div class="form-row">
+        <label>Idiomas Relacionados:</label>
+        <input type="text" name="idiomas" placeholder="Se a habilidade envolve comunicação ou conjurações verbais">
+      </div>
+
+      <div class="form-row">
+        <label>Forma de Comunicação:</label>
+        <input type="text" name="forma_comunicacao" placeholder="Verbal, gestual, telepática, simbólica">
+      </div>
+    </li>
+
+    <!-- EFEITOS E MODIFICADORES -->
+    <li class="form-section">
+      <h4>Efeitos e Modificadores</h4>
+
+      <div class="form-row">
+        <label>Resistências Concedidas:</label>
+        <textarea name="resistencias" placeholder="Resistências que a habilidade concede ao usuário.
+Ex: Resistência a dano de fogo, resistência a veneno."></textarea>
+      </div>
+
+      <div class="form-row">
+        <label>Imunidades Concedidas:</label>
+        <textarea name="imunidades" placeholder="Imunidades temporárias ou permanentes.
+Ex: Imune a medo enquanto ativa, imune a encantamento."></textarea>
+      </div>
+
+      <div class="form-row">
+        <label>Vulnerabilidades ou Fraquezas:</label>
+        <textarea name="vulnerabilidades" placeholder="Vulnerabilidades criadas pelo uso da habilidade.
+Ex: Vulnerável a dano psíquico, fraco contra ataques surpresa."></textarea>
+      </div>
+
+      <div class="form-row">
+        <label>Bônus em Testes de Resistência:</label>
+        <input type="text" name="testes_resistencia" placeholder="+2 em FOR, vantagem em SAB, etc">
+      </div>
+
+      <div class="form-row">
+        <label>Perícias Afetadas:</label>
+        <textarea name="pericias" placeholder="Bônus ou vantagem em perícias específicas.
+Ex: +5 em Furtividade, vantagem em Persuasão."></textarea>
+      </div>
+    </li>
+
+    <!-- CONTEXTO E ORIGEM -->
+    <li class="form-section">
+      <h4>Contexto e Origem</h4>
+
+      <div class="form-row">
+        <label>Origem da Habilidade:</label>
+        <input type="text" name="origem" placeholder="Treinamento, Dom Divino, Mutação, Pacto, Ancestral">
+      </div>
+
+      <div class="form-row">
+        <label>Motivação/Propósito:</label>
+        <textarea name="motivacoes" placeholder="Por que essa habilidade existe ou foi criada.
+Ex: Proteger aliados, vingança, sobrevivência, poder."></textarea>
+      </div>
+
+      <div class="form-row">
+        <label>Uso Social:</label>
+        <input type="text" name="habito_social" placeholder="Como é vista pela sociedade (aceita, temida, proibida)">
+      </div>
+
+      <div class="form-row">
+        <label>Impacto no Mundo:</label>
+        <textarea name="impacto_mundo" placeholder="Consequências do uso frequente ou em larga escala.
+Ex: Altera o clima, atrai atenção de entidades, deixa marcas permanentes."></textarea>
+      </div>
+    </li>
+
+    <!-- AÇÕES E APLICAÇÕES -->
+    <li class="form-section">
+      <h4>Ações e Aplicações</h4>
+
+      <div class="form-row">
+        <label>Uso em Combate:</label>
+        <textarea name="ataques_comuns" placeholder="Como a habilidade é usada em combate.
+Ex: Ataque corpo a corpo com +6 para acertar, dano 2d8+4 radiante."></textarea>
+      </div>
+
+      <div class="form-row">
+        <label>Aplicações Especiais:</label>
+        <textarea name="acoes_especiais" placeholder="Usos criativos ou situacionais da habilidade.
+Ex: Criar cobertura, quebrar portas, intimidar, curar feridas leves."></textarea>
+      </div>
+
+      <div class="form-row">
+        <label>Versão Lendária/Aprimorada:</label>
+        <textarea name="acoes_lendarias" placeholder="Versão mais poderosa da habilidade (nível alto).
+Ex: Afeta área maior, dano dobrado, efeito permanente."></textarea>
+      </div>
+    </li>
+
+    <!-- BENEFÍCIOS E CONHECIMENTO -->
+    <li class="form-section">
+      <h4>Benefícios e Conhecimento</h4>
+
+      <div class="form-row">
+        <label>Recompensa por Aprender:</label>
+        <textarea name="tesouro" placeholder="Benefícios ao adquirir a habilidade.
+Ex: Item mágico relacionado, técnica secreta, conhecimento antigo."></textarea>
+      </div>
+
+      <div class="form-row">
+        <label>Conhecimento Obtido:</label>
+        <textarea name="conhecimento_obtido" placeholder="Informações reveladas ao dominar a habilidade.
+Ex: Fraqueza de criaturas, história antiga, localização de artefatos."></textarea>
+      </div>
+
+      <div class="form-row">
+        <label>Benefícios Temporários:</label>
+        <textarea name="beneficios_temporarios" placeholder="Efeitos temporários após usar a habilidade.
+Ex: +2 em CA por 1 hora, visão no escuro por 8 horas, voo por 10 minutos."></textarea>
+      </div>
+    </li>
+
+    <!-- NOTAS FINAIS -->
+    <li class="form-section">
+      <h4>Notas Finais</h4>
+
+      <div class="form-row">
+        <label>Observações Adicionais:</label>
+        <textarea name="notas_opcionais" placeholder="Notas do mestre, restrições, dicas de interpretação.
+Ex: Pode ser cancelada se concentração for quebrada."></textarea>
+      </div>
+
+      <div class="form-row">
+        <label>Evolução da Habilidade:</label>
+        <textarea name="evolucao" placeholder="Como a habilidade pode evoluir ou ser aprimorada.
+Ex: No nível 10 atinge 2 alvos, no nível 15 ignora resistências."></textarea>
+      </div>
+
+      <div class="form-row">
+        <label>Impacto Ambiental:</label>
+        <textarea name="impacto_ambiente" placeholder="Efeitos no ambiente após uso.
+Ex: Gelo persiste por 1 hora, plantas crescem, solo fica estéril."></textarea>
+      </div>
+    </li>
+
+  </ul>
+</aside>
 
 </form>
 <script src="{{ asset('js/formulario/imagem-toggle.js') }}"></script>

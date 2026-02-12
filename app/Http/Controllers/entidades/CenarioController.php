@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Cenario;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
+use Barryvdh\DomPDF\Facade\Pdf;
 
 class CenarioController extends Controller
 {
@@ -275,11 +276,5 @@ class CenarioController extends Controller
         return redirect()->route('biblioteca.lista', 'cenario')->with('success', 'Cenario excluído!');
     }
 
-    // exportarPDF comentado - requer dependência Barryvdh/DomPDF
-    // public function exportarPDF(Cenario $Cenario)
-    // {
-    //     $pdf = Pdf::loadView('cenarios.show-pdf', compact('Cenario'));
-    //     return $pdf->download('ficha_' . $Cenario->nome . '.pdf');
-    // }
 
 }

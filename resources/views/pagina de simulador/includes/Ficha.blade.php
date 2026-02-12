@@ -11,7 +11,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
 
   <!-- CSS principal -->
-  <link rel="stylesheet" href="{{ asset('css/pages/character-sheet.css') }}">
+  <link rel="stylesheet" href="{{ asset('css/pagina%20de%20simulador/pages/character-sheet.css') }}">
 
   <!-- Chart.js -->
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>

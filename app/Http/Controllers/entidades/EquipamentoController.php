@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Equipamento;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
+use Barryvdh\DomPDF\Facade\Pdf;
 
 class EquipamentoController extends Controller
 {
@@ -268,12 +269,5 @@ class EquipamentoController extends Controller
 
         return redirect()->route('biblioteca.lista', 'equipamento')->with('success', 'Equipamento excluída!');
     }
-
-    // exportarPDF comentado - requer dependência Barryvdh/DomPDF
-    // public function exportarPDF(Equipamento $Equipamento)
-    // {
-    //     $pdf = Pdf::loadView('equipamentos.show-pdf', compact('Equipamento'));
-    //     return $pdf->download('ficha_' . $Equipamento->nome . '.pdf');
-    // }
 
 }

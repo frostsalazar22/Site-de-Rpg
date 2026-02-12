@@ -20,6 +20,7 @@ use App\Http\Controllers\SimuladorController;
 use App\Http\Controllers\PerfilController;
 use App\Http\Controllers\BibliotecaController;
 use App\Http\Controllers\FichaOfflineController;
+use App\Http\Controllers\PdfController;
 
 
 // ========================================
@@ -70,6 +71,7 @@ Route::prefix('biblioteca')->name('biblioteca.')->group(function () {
 Route::get('/modosimulador', [SimuladorController::class, 'escolherModo'])->name('modosimulador');
 Route::get('/simulador', [SimuladorController::class, 'simulador'])->name('simulador');
 Route::get('/simulador/mestre', [SimuladorController::class, 'mestre'])->name('simulador.mestre');
+Route::get('/simulador/ficha', [SimuladorController::class, 'ficha'])->name('simulador.ficha');
 
 // ========================================
 // PERFIL DO USUÁRIO
@@ -87,6 +89,107 @@ Route::resource('habilidades', HabilidadeController::class)->except(['show', 'cr
 Route::resource('cenarios', CenarioController::class)->except(['show', 'create', 'edit']);
 Route::resource('personagens', PersonagemController::class)->except(['show', 'create', 'edit'])->parameters(['personagens' => 'personagem']);
 
+// ========================================
+// EXPORTAÇÃO PDF
+// ========================================
+Route::get('/criaturas/{criatura}/exportar-pdf', [PdfController::class, 'exportarCriatura'])->name('criaturas.exportar.pdf');
+Route::get('/cenarios/{cenario}/exportar-pdf', [PdfController::class, 'exportarCenario'])->name('cenarios.exportar.pdf');
+Route::get('/equipamentos/{equipamento}/exportar-pdf', [PdfController::class, 'exportarEquipamento'])->name('equipamentos.exportar.pdf');
+Route::get('/habilidades/{habilidade}/exportar-pdf', [PdfController::class, 'exportarHabilidade'])->name('habilidades.exportar.pdf');
+Route::get('/magias/{magia}/exportar-pdf', [PdfController::class, 'exportarMagia'])->name('magias.exportar.pdf');
+Route::get('/personagens/{personagem}/exportar-pdf', [PdfController::class, 'exportarPersonagem'])->name('personagens.exportar.pdf');
+
+// ========================================
+// PREVIEW PDF (Debug)
+// ========================================
+Route::get('/pdf/preview/criatura/{criatura}', [PdfController::class, 'previewCriatura'])->name('pdf.preview.criatura');
+Route::get('/pdf/preview/cenario/{cenario}', [PdfController::class, 'previewCenario'])->name('pdf.preview.cenario');
+Route::get('/pdf/preview/equipamento/{equipamento}', [PdfController::class, 'previewEquipamento'])->name('pdf.preview.equipamento');
+Route::get('/pdf/preview/habilidade/{habilidade}', [PdfController::class, 'previewHabilidade'])->name('pdf.preview.habilidade');
+Route::get('/pdf/preview/magia/{magia}', [PdfController::class, 'previewMagia'])->name('pdf.preview.magia');
+Route::get('/pdf/preview/personagem/{personagem}', [PdfController::class, 'previewPersonagem'])->name('pdf.preview.personagem');
+
+// Rota de teste: Gera PDF simples para verificar se Browsershot funciona
+Route::get('/test-pdf-simple', function() {
+    $html = '<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+        body { 
+            background: #000; 
+            color: #fff; 
+            padding: 40px;
+            font-family: Arial, sans-serif;
+        }
+        .box { 
+            background: #222; 
+            border: 3px solid #4a647c; 
+            padding: 20px; 
+            margin: 20px 0;
+        }
+        h1 { color: #c9a961; }
+    </style>
+</head>
+<body>
+    <h1>Teste de PDF com Browsershot</h1>
+    <div class="box">
+        <p>Se você está vendo fundos pretos/cinzas e bordas azuis, o CSS está funcionando!</p>
+        <p>Background desta caixa: #222</p>
+        <p>Borda: #4a647c (azul-acinzentado)</p>
+    </div>
+</body>
+</html>';
+    
+    $pdf = \Spatie\Browsershot\Browsershot::html($html)
+        ->showBackground()
+        ->delay(500)
+        ->emulateMedia('screen')
+        ->noSandbox()
+        ->setOption('printBackground', true)
+        ->pdf();
+    
+    return response($pdf, 200, [
+        'Content-Type' => 'application/pdf',
+        'Content-Disposition' => 'inline; filename="teste.pdf"'
+    ]);
+});
+
+// Rota de debug: Mostra o HTML que será usado para gerar o PDF
+Route::get('/debug-pdf-html/criatura/{id}', function($id) {
+    $criatura = \App\Models\Criatura::findOrFail($id);
+    
+    $user = session('user');
+    if (!$user || $criatura->user_id !== $user['id']) {
+        abort(404);
+    }
+    
+    // Resolve imagem
+    $imageSrc = '';
+    if ($criatura->imagem_valor) {
+        if ($criatura->imagem_tipo === 'url') {
+            $imageSrc = $criatura->imagem_valor;
+        } else {
+            $imagePath = storage_path('app/public/' . $criatura->imagem_valor);
+            if (file_exists($imagePath)) {
+                $imageData = base64_encode(file_get_contents($imagePath));
+                $mimeType = mime_content_type($imagePath);
+                $imageSrc = 'data:' . $mimeType . ';base64,' . $imageData;
+            }
+        }
+    }
+    
+    $entityColor = '#d45d5d';
+    
+    // Renderiza a view e retorna o HTML puro
+    return view('pdf.criatura', [
+        'criatura'    => $criatura,
+        'imageSrc'    => $imageSrc,
+        'entityColor' => $entityColor,
+    ]);
+});
+
 // Rotas de Backup/Histórico
 Route::get('/historico/exportar', [ExportSeederController::class, 'exportar'])->name('historico.exportar');
 Route::post('/historico/importar', [SeederExecController::class, 'importarSeeder'])->name('historico.importar');
@@ -101,12 +204,3 @@ Route::post('/criatura/clear-base', function () {
     session()->forget('criatura_base');
     return back();
 });
-
-
-// PDFs
-Route::get('/criaturas/{criatura}/pdf', [CriaturaController::class, 'exportarPDF'])->name('criaturas.exportar.pdf');
-Route::get('/personagens/{personagem}/pdf', [PersonagemController::class, 'exportarPDF'])->name('personagens.exportar.pdf');
-Route::get('/magias/{magia}/pdf', [MagiaController::class, 'exportarPDF'])->name('magias.exportar.pdf');
-Route::get('/equipamentos/{equipamento}/pdf', [EquipamentoController::class, 'exportarPDF'])->name('equipamentos.exportar.pdf');
-Route::get('/habilidades/{habilidade}/pdf', [HabilidadeController::class, 'exportarPDF'])->name('habilidades.exportar.pdf');
-Route::get('/cenarios/{cenario}/pdf', [CenarioController::class, 'exportarPDF'])->name('cenarios.exportar.pdf');

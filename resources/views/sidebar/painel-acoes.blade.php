@@ -2,10 +2,17 @@
 
 <nav class="acoes-panel">
     {{-- BOTÕES COMUNS --}}
-    <a href="{{ route('biblioteca.home') }}" class="acao-btn">
-        <span class="acao-btn-icon">⬅</span>
-        <span class="acao-btn-text">Voltar ao Menu</span>
-    </a>
+    @if (request()->routeIs('biblioteca.lista'))
+        <a href="{{ route('opcoes') }}" class="acao-btn">
+            <span class="acao-btn-icon">⬅</span>
+            <span class="acao-btn-text">Voltar ao Menu</span>
+        </a>
+    @else
+        <a href="{{ route('biblioteca.home') }}" class="acao-btn">
+            <span class="acao-btn-icon">⬅</span>
+            <span class="acao-btn-text">Voltar ao Menu</span>
+        </a>
+    @endif
     
     <a href="{{ route('biblioteca.lista', $tipoAtual ?? 'criatura') }}" class="acao-btn">
         <span class="acao-btn-icon">📄</span>
@@ -81,6 +88,11 @@
                 <span class="acao-btn-text">Editar</span>
             </button>
         </form>
+
+        <a href="{{ route($tipoPlural . '.exportar.pdf', $entityId) }}" class="acao-btn acao-pdf" target="_blank">
+            <span class="acao-btn-icon">📄</span>
+            <span class="acao-btn-text">Exportar PDF</span>
+        </a>
 
         <hr class="acoes-divisor">
 
