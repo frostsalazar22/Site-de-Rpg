@@ -127,16 +127,16 @@
       <div class="form-row">
         <label>Verbal:</label>
         <select name="verbal">
-          <option>Não</option>
-          <option>Sim</option>
+          <option value="0" {{ old('verbal', $magia->verbal) == 0 ? 'selected' : '' }}>Não</option>
+          <option value="1" {{ old('verbal', $magia->verbal) == 1 ? 'selected' : '' }}>Sim</option>
         </select>
       </div>
 
       <div class="form-row">
         <label>Somático:</label>
         <select name="somatico">
-          <option>Não</option>
-          <option>Sim</option>
+          <option value="0" {{ old('somatico', $magia->somatico) == 0 ? 'selected' : '' }}>Não</option>
+          <option value="1" {{ old('somatico', $magia->somatico) == 1 ? 'selected' : '' }}>Sim</option>
         </select>
       </div>
 

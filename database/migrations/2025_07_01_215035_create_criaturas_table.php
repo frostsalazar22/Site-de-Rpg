@@ -32,6 +32,8 @@ return new class extends Migration {
             $table->string('tamanho')->nullable();
             $table->string('velocidade')->nullable();
             $table->string('peso_altura')->nullable();
+            $table->string('pontos_vida')->nullable();
+            $table->string('classe_armadura')->nullable();
             $table->text('aparencia')->nullable();
             $table->text('presenca_ambiental')->nullable();
             $table->string('localizacao_preferida')->nullable();

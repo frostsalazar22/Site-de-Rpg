@@ -122,6 +122,9 @@ return new class extends Migration
              * ========================= */
             $table->text('frases_efeito')->nullable();
 
+            // Multi-tenancy: controle de usuário
+            $table->unsignedBigInteger('user_id')->nullable();
+
             $table->timestamps();
         });
     }

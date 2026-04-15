@@ -113,29 +113,29 @@
     @endif
 
     <!-- HABILIDADES -->
-    @if($equipamento->habilidade_passiva || $equipamento->habilidade_ativa || $equipamento->custo_habilidade || $equipamento->recarga || $equipamento->acao_combate || $equipamento->encantamentos)
+    @if($equipamento->habilidades_passivas || $equipamento->habilidades_ativas || $equipamento->custo_ativacao || $equipamento->recarga || $equipamento->acao_combate || $equipamento->encantamentos)
     <section class="block">
       <h2>Habilidades do Equipamento</h2>
 
-      @if($equipamento->habilidade_passiva)
+      @if($equipamento->habilidades_passivas)
       <div class="subsection">
         <h3>Passivas</h3>
-        <p>{{ $equipamento->habilidade_passiva }}</p>
+        <p>{{ $equipamento->habilidades_passivas }}</p>
       </div>
       @endif
 
-      @if($equipamento->habilidade_ativa)
+      @if($equipamento->habilidades_ativas)
       <div class="subsection">
         <h3>Ativas</h3>
-        <p>{{ $equipamento->habilidade_ativa }}</p>
+        <p>{{ $equipamento->habilidades_ativas }}</p>
       </div>
       @endif
 
-      @if($equipamento->custo_habilidade || $equipamento->recarga)
+      @if($equipamento->custo_ativacao || $equipamento->recarga)
       <div class="two-col">
-        @if($equipamento->custo_habilidade)
+        @if($equipamento->custo_ativacao)
         <div class="info-box">
-          <strong>Custo:</strong> {{ $equipamento->custo_habilidade }}
+          <strong>Custo:</strong> {{ $equipamento->custo_ativacao }}
         </div>
         @endif
         
@@ -162,13 +162,13 @@
     @endif
 
     <!-- RISCOS -->
-    @if($equipamento->efeito_colateral || $equipamento->atencao_indesejada || $equipamento->preco_narrativo)
+    @if($equipamento->efeitos_colaterais || $equipamento->atencao_indesejada || $equipamento->preco_narrativo)
     <section class="block">
       <h2>Riscos & Custos</h2>
 
-      @if($equipamento->efeito_colateral)
+      @if($equipamento->efeitos_colaterais)
       <div class="info-line">
-        <strong>Efeitos Colaterais:</strong> {{ $equipamento->efeito_colateral }}
+        <strong>Efeitos Colaterais:</strong> {{ $equipamento->efeitos_colaterais }}
       </div>
       @endif
 
@@ -187,7 +187,7 @@
     @endif
 
     <!-- VÍNCULO -->
-    @if($equipamento->escolha_portador || $equipamento->reacao_emocional || $equipamento->progressao_vinculo)
+    @if($equipamento->escolha_portador || $equipamento->reacao_emocional || $equipamento->progressao)
     <section class="block">
       <h2>Vínculo com o Portador</h2>
 
@@ -203,16 +203,16 @@
       </div>
       @endif
 
-      @if($equipamento->progressao_vinculo)
+      @if($equipamento->progressao)
       <div class="info-line">
-        <strong>Progressão:</strong> {{ $equipamento->progressao_vinculo }}
+        <strong>Progressão:</strong> {{ $equipamento->progressao }}
       </div>
       @endif
     </section>
     @endif
 
     <!-- HISTÓRIA -->
-    @if($equipamento->historia || $equipamento->local_origem || $equipamento->curiosidades || $equipamento->conexoes_npcs)
+    @if($equipamento->historia || $equipamento->local_origem || $equipamento->curiosidades || $equipamento->conexoes)
     <section class="block">
       <h2>História & Origem</h2>
 
@@ -234,16 +234,16 @@
       </div>
       @endif
 
-      @if($equipamento->conexoes_npcs)
+      @if($equipamento->conexoes)
       <div class="info-line">
-        <strong>Conexões:</strong> {{ $equipamento->conexoes_npcs }}
+        <strong>Conexões:</strong> {{ $equipamento->conexoes }}
       </div>
       @endif
     </section>
     @endif
 
     <!-- ECONOMIA -->
-    @if($equipamento->preco || $equipamento->restricao_uso || $equipamento->evolucao_item)
+    @if($equipamento->preco || $equipamento->restricao_uso || $equipamento->evolucoes)
     <section class="block">
       <h2>Economia & Evolução</h2>
 
@@ -259,9 +259,9 @@
       </div>
       @endif
 
-      @if($equipamento->evolucao_item)
+      @if($equipamento->evolucoes)
       <div class="info-line">
-        <strong>Evolução:</strong> {{ $equipamento->evolucao_item }}
+        <strong>Evolução:</strong> {{ $equipamento->evolucoes }}
       </div>
       @endif
     </section>
@@ -273,3 +273,4 @@
 
 </body>
 </html>
+

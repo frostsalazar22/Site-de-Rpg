@@ -120,16 +120,16 @@
       <div class="form-row">
         <label>Verbal:</label>
         <select name="verbal">
-          <option>Não</option>
-          <option>Sim</option>
+          <option value="0">Não</option>
+          <option value="1">Sim</option>
         </select>
       </div>
 
       <div class="form-row">
         <label>Somático:</label>
         <select name="somatico">
-          <option>Não</option>
-          <option>Sim</option>
+          <option value="0">Não</option>
+          <option value="1">Sim</option>
         </select>
       </div>
 

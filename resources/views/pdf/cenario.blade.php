@@ -117,7 +117,7 @@
     @endif
 
     <!-- HISTÓRIA E POLÍTICA -->
-    @if($cenario->eventos_importantes || $cenario->conflitos_atuais || $cenario->lideres_figuras || $cenario->aliancas_inimizades)
+    @if($cenario->eventos_importantes || $cenario->conflitos_atuais || $cenario->lideres_personagens || $cenario->aliancas_inimizades)
     <section class="block">
       <h2>História e Política</h2>
 
@@ -135,10 +135,10 @@
       </div>
       @endif
 
-      @if($cenario->lideres_figuras)
+      @if($cenario->lideres_personagens)
       <div class="info-line">
         <strong>Líderes e Figuras Importantes:</strong><br>
-        {{ $cenario->lideres_figuras }}
+        {{ $cenario->lideres_personagens }}
       </div>
       @endif
 
@@ -152,7 +152,7 @@
     @endif
 
     <!-- MAGIA E TECNOLOGIA -->
-    @if($cenario->nivel_tecnologico || $cenario->presenca_magia || $cenario->instituicoes_misticas)
+    @if($cenario->nivel_tecnologico || $cenario->presenca_magia || $cenario->instituicoes_magicas_cientificas)
     <section class="block">
       <h2>Magia e Tecnologia</h2>
 
@@ -206,14 +206,14 @@
     @endif
 
     <!-- EXPLORAÇÃO E INTERAÇÃO -->
-    @if($cenario->locais_aventura || $cenario->npcs_importantes || $cenario->recompensas_recursos)
+    @if($cenario->locais_aventuras || $cenario->npcs_importantes || $cenario->recompensas_tesouros)
     <section class="block">
       <h2>Exploração e Interação</h2>
 
-      @if($cenario->locais_aventura)
+      @if($cenario->locais_aventuras)
       <div class="info-line">
-        <strong>Locais de Aventura:</strong><br>
-        {{ $cenario->locais_aventura }}
+        <strong>Locais para Aventuras:</strong><br>
+        {{ $cenario->locais_aventuras }}
       </div>
       @endif
 
@@ -224,10 +224,10 @@
       </div>
       @endif
 
-      @if($cenario->recompensas_recursos)
+      @if($cenario->recompensas_tesouros)
       <div class="info-line">
         <strong>Recompensas e Recursos:</strong><br>
-        {{ $cenario->recompensas_recursos }}
+        {{ $cenario->recompensas_tesouros }}
       </div>
       @endif
     </section>

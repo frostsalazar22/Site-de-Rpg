@@ -120,7 +120,7 @@ class MagiaController extends Controller
     }
 
     // Exibe os detalhes de uma Magia
-    public function show(Magia $Magia)
+    public function show(Magia $magia)
     {
         $user = session('user');
         if (!$user) {
@@ -128,15 +128,15 @@ class MagiaController extends Controller
         }
 
         // Validar propriedade
-        if ($Magia->user_id !== $user['id']) {
+        if ($magia->user_id !== $user['id']) {
             abort(404, "Magia não encontrada");
         }
 
-        return view('pagina de form show/magia/painel-form-show', compact('Magia'));
+        return view('pagina de form show/magia/painel-form-show', compact('magia'));
     }
 
     // Formulário para editar uma Magia
-    public function edit(Magia $Magia)
+    public function edit(Magia $magia)
     {
         $user = session('user');
         if (!$user) {
@@ -144,15 +144,15 @@ class MagiaController extends Controller
         }
 
         // Validar propriedade
-        if ($Magia->user_id !== $user['id']) {
+        if ($magia->user_id !== $user['id']) {
             abort(404, "Magia não encontrada");
         }
 
-        return view('pagina de form edit/magia/painel-form-edit', compact('Magia'));
+        return view('pagina de form edit/magia/painel-form-edit', compact('magia'));
     }
 
     // Atualiza a Magia
-    public function update(Request $request, Magia $Magia)
+    public function update(Request $request, Magia $magia)
     {
         $data = $request->validate([
             /* =========================
@@ -222,16 +222,16 @@ class MagiaController extends Controller
         if ($request->filled('imagem_tipo')) {
             if ($request->imagem_tipo === 'arquivo' && $request->hasFile('imagem_arquivo')) {
                 // Remove imagem anterior se era arquivo
-                if ($Magia->imagem_valor && $Magia->imagem_tipo === 'arquivo') {
-                    Storage::disk('public')->delete($Magia->imagem_valor);
+                if ($magia->imagem_valor && $magia->imagem_tipo === 'arquivo') {
+                    Storage::disk('public')->delete($magia->imagem_valor);
                 }
 
                 $data['imagem_valor'] = $request->file('imagem_arquivo')->store('magias', 'public');
                 $data['imagem_tipo'] = 'arquivo';
             } elseif ($request->imagem_tipo === 'url' && $request->filled('imagem_url')) {
                 // Remove imagem anterior se era arquivo
-                if ($Magia->imagem_valor && $Magia->imagem_tipo === 'arquivo') {
-                    Storage::disk('public')->delete($Magia->imagem_valor);
+                if ($magia->imagem_valor && $magia->imagem_tipo === 'arquivo') {
+                    Storage::disk('public')->delete($magia->imagem_valor);
                 }
 
                 $data['imagem_valor'] = $request->imagem_url;
@@ -245,17 +245,17 @@ class MagiaController extends Controller
             return redirect()->route('login');
         }
 
-        if ($Magia->user_id !== $user['id']) {
+        if ($magia->user_id !== $user['id']) {
             abort(404, "Magia não encontrada");
         }
 
-        $Magia->update($data);
+        $magia->update($data);
 
-        return redirect()->route('biblioteca.show', ['tipo' => 'magia', 'id' => $Magia->id])->with('success', 'Magia atualizada com sucesso!');
+        return redirect()->route('biblioteca.show', ['tipo' => 'magia', 'id' => $magia->id])->with('success', 'Magia atualizada com sucesso!');
     }
 
     // Remove a Magia
-    public function destroy(Magia $Magia)
+    public function destroy(Magia $magia)
     {
         $user = session('user');
         if (!$user) {
@@ -263,18 +263,19 @@ class MagiaController extends Controller
         }
 
         // Validar propriedade
-        if ($Magia->user_id !== $user['id']) {
+        if ($magia->user_id !== $user['id']) {
             abort(404, "Magia não encontrada");
         }
 
         // Remove imagem do storage se existir (apenas se for arquivo)
-        if ($Magia->imagem_valor && $Magia->imagem_tipo === 'arquivo') {
-            Storage::disk('public')->delete($Magia->imagem_valor);
+        if ($magia->imagem_valor && $magia->imagem_tipo === 'arquivo') {
+            Storage::disk('public')->delete($magia->imagem_valor);
         }
 
-        $Magia->delete();
+        $magia->delete();
 
         return redirect()->route('biblioteca.lista', 'magia')->with('success', 'Magia excluída!');
     }
 
 }
+

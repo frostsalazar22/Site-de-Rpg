@@ -76,6 +76,11 @@ return new class extends Migration
             $table->text('vinculo')->nullable();
             $table->text('variacoes_regionais')->nullable();
 
+            /* =========================
+             * RELACIONAMENTO
+             * ========================= */
+            $table->unsignedBigInteger('user_id');
+
             $table->timestamps();
         });
     }

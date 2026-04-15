@@ -118,7 +118,7 @@ class EquipamentoController extends Controller
     }
 
     // Exibe os detalhes de uma Equipamento
-    public function show(Equipamento $Equipamento)
+    public function show(Equipamento $equipamento)
     {
         $user = session('user');
         if (!$user) {
@@ -126,15 +126,15 @@ class EquipamentoController extends Controller
         }
 
         // Validar propriedade
-        if ($Equipamento->user_id !== $user['id']) {
+        if ($equipamento->user_id !== $user['id']) {
             abort(404, "Equipamento não encontrado");
         }
 
-        return view('pagina de form show/equipamento/painel-form-show', compact('Equipamento'));
+        return view('pagina de form show/equipamento/painel-form-show', compact('equipamento'));
     }
 
     // Formulário para editar uma Equipamento
-    public function edit(Equipamento $Equipamento)
+    public function edit(Equipamento $equipamento)
     {
         $user = session('user');
         if (!$user) {
@@ -142,15 +142,15 @@ class EquipamentoController extends Controller
         }
 
         // Validar propriedade
-        if ($Equipamento->user_id !== $user['id']) {
+        if ($equipamento->user_id !== $user['id']) {
             abort(404, "Equipamento não encontrado");
         }
 
-        return view('pagina de form edit/equipamento/painel-form-edit', compact('Equipamento'));
+        return view('pagina de form edit/equipamento/painel-form-edit', compact('equipamento'));
     }
 
     // Atualiza a Equipamento
-    public function update(Request $request, Equipamento $Equipamento)
+    public function update(Request $request, Equipamento $equipamento)
     {
         $user = session('user');
         if (!$user) {
@@ -158,7 +158,7 @@ class EquipamentoController extends Controller
         }
 
         // Validar propriedade
-        if ($Equipamento->user_id !== $user['id']) {
+        if ($equipamento->user_id !== $user['id']) {
             abort(404, "Equipamento não encontrado");
         }
 
@@ -225,16 +225,16 @@ class EquipamentoController extends Controller
         if ($request->filled('imagem_tipo')) {
             if ($request->imagem_tipo === 'arquivo' && $request->hasFile('imagem_arquivo')) {
                 // Remove imagem anterior se era arquivo
-                if ($Equipamento->imagem_valor && $Equipamento->imagem_tipo === 'arquivo') {
-                    Storage::disk('public')->delete($Equipamento->imagem_valor);
+                if ($equipamento->imagem_valor && $equipamento->imagem_tipo === 'arquivo') {
+                    Storage::disk('public')->delete($equipamento->imagem_valor);
                 }
 
                 $data['imagem_valor'] = $request->file('imagem_arquivo')->store('equipamentos', 'public');
                 $data['imagem_tipo'] = 'arquivo';
             } elseif ($request->imagem_tipo === 'url' && $request->filled('imagem_url')) {
                 // Remove imagem anterior se era arquivo
-                if ($Equipamento->imagem_valor && $Equipamento->imagem_tipo === 'arquivo') {
-                    Storage::disk('public')->delete($Equipamento->imagem_valor);
+                if ($equipamento->imagem_valor && $equipamento->imagem_tipo === 'arquivo') {
+                    Storage::disk('public')->delete($equipamento->imagem_valor);
                 }
 
                 $data['imagem_valor'] = $request->imagem_url;
@@ -242,13 +242,13 @@ class EquipamentoController extends Controller
             }
         }
 
-        $Equipamento->update($data);
+        $equipamento->update($data);
 
-        return redirect()->route('biblioteca.show', ['tipo' => 'equipamento', 'id' => $Equipamento->id])->with('success', 'Equipamento atualizado com sucesso!');
+        return redirect()->route('biblioteca.show', ['tipo' => 'equipamento', 'id' => $equipamento->id])->with('success', 'Equipamento atualizado com sucesso!');
     }
 
     // Remove a Equipamento
-    public function destroy(Equipamento $Equipamento)
+    public function destroy(Equipamento $equipamento)
     {
         $user = session('user');
         if (!$user) {
@@ -256,16 +256,16 @@ class EquipamentoController extends Controller
         }
 
         // Validar propriedade
-        if ($Equipamento->user_id !== $user['id']) {
+        if ($equipamento->user_id !== $user['id']) {
             abort(404, "Equipamento não encontrado");
         }
 
         // Remove imagem do storage se existir (apenas se for arquivo)
-        if ($Equipamento->imagem_valor && $Equipamento->imagem_tipo === 'arquivo') {
-            Storage::disk('public')->delete($Equipamento->imagem_valor);
+        if ($equipamento->imagem_valor && $equipamento->imagem_tipo === 'arquivo') {
+            Storage::disk('public')->delete($equipamento->imagem_valor);
         }
 
-        $Equipamento->delete();
+        $equipamento->delete();
 
         return redirect()->route('biblioteca.lista', 'equipamento')->with('success', 'Equipamento excluída!');
     }

@@ -125,7 +125,7 @@ class HabilidadeController extends Controller
     }
 
     // Exibe os detalhes de uma Habilidade
-    public function show(Habilidade $Habilidade)
+    public function show(Habilidade $habilidade)
     {
         $user = session('user');
         if (!$user) {
@@ -133,15 +133,15 @@ class HabilidadeController extends Controller
         }
 
         // Validar propriedade
-        if ($Habilidade->user_id !== $user['id']) {
-            abort(404, "Habilidade não encontrada");
+        if ($habilidade->user_id !== $user['id']) {
+            return abort(403, 'Acesso negado.');
         }
 
-        return view('pagina de form show/habilidade/painel-form-show', compact('Habilidade'));
+        return view('pagina de form show/habilidade/painel-form-show', compact('habilidade'));
     }
 
     // Formulário para editar uma Habilidade
-    public function edit(Habilidade $Habilidade)
+    public function edit(Habilidade $habilidade)
     {
         $user = session('user');
         if (!$user) {
@@ -149,73 +149,99 @@ class HabilidadeController extends Controller
         }
 
         // Validar propriedade
-        if ($Habilidade->user_id !== $user['id']) {
-            abort(404, "Habilidade não encontrada");
+        if ($habilidade->user_id !== $user['id']) {
+            return abort(403, 'Acesso negado.');
         }
 
-        return view('pagina de form edit/habilidade/painel-form-edit', compact('Habilidade'));
+        return view('pagina de form edit/habilidade/painel-form-edit', compact('habilidade'));
     }
 
     // Atualiza a Habilidade
-    public function update(Request $request, Habilidade $Habilidade)
+    public function update(Request $request, Habilidade $habilidade)
     {
         $data = $request->validate([
-            /* =========================
-             * IDENTIFICAÇÃO
-             * ========================= */
+            // IDENTIFICAÇÃO
             'nome' => 'required|string|max:255',
             'tipo' => 'nullable|string|max:255',
-            'classe_usuario' => 'nullable|string|max:255',
-            'nivel_necessario' => 'nullable|integer|min:0',
+            'subtipo' => 'nullable|string|max:255',
+            'alinhamento' => 'nullable|string|max:255',
+            'classe_desafio' => 'nullable|string|max:255',
+            'categoria_perigo' => 'nullable|string|max:255',
 
-            /* =========================
-             * EFEITOS
-             * ========================= */
-            'descricao' => 'required|string',
-            'dano_beneficio' => 'nullable|string|max:255',
-            'area_acao' => 'nullable|string|max:255',
-            'duracao' => 'nullable|string|max:255',
+            // FÍSICO
+            'tamanho' => 'nullable|string|max:255',
+            'velocidade' => 'nullable|string|max:255',
+            'peso_altura' => 'nullable|string|max:255',
+            'aparencia' => 'nullable|string',
+            'presenca_ambiental' => 'nullable|string',
+            'localizacao_preferida' => 'nullable|string|max:255',
 
-            /* =========================
-             * DETALHES AVANÇADOS
-             * ========================= */
-            'condicoes_ativacao' => 'nullable|string',
-            'interacoes' => 'nullable|string',
-            'aprimoramentos' => 'nullable|string',
-            'restricoes' => 'nullable|string',
+            // ATRIBUTOS
+            'for' => 'nullable|integer',
+            'des' => 'nullable|integer',
+            'con' => 'nullable|integer',
+            'int' => 'nullable|integer',
+            'sab' => 'nullable|integer',
+            'car' => 'nullable|integer',
 
-            /* =========================
-             * RISCOS E CONSEQUÊNCIAS
-             * ========================= */
-            'custo_adicional' => 'nullable|string|max:255',
-            'falha' => 'nullable|string',
-            'contraindicacoes' => 'nullable|string',
+            // MECÂNICAS
+            'iniciativa' => 'nullable|string|max:255',
+            'sentidos' => 'nullable|string',
+            'percepcao_passiva' => 'nullable|string|max:255',
+            'idiomas' => 'nullable|string|max:255',
+            'forma_comunicacao' => 'nullable|string',
 
-            /* =========================
-             * IMAGEM (opcional)
-             * ========================= */
-            'imagem_tipo' => 'nullable|in:arquivo,url',
-            'imagem_arquivo' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
-            'imagem_url' => 'nullable|url',
+            // RESISTÊNCIAS
+            'resistencias' => 'nullable|string',
+            'imunidades' => 'nullable|string',
+            'vulnerabilidades' => 'nullable|string',
+            'testes_resistencia' => 'nullable|string|max:255',
+            'pericias' => 'nullable|string',
+
+            // COMPORTAMENTO
+            'origem' => 'nullable|string',
+            'motivacoes' => 'nullable|string',
+            'habito_social' => 'nullable|string',
+            'impacto_mundo' => 'nullable|string',
+
+            // AÇÕES
+            'ataques_comuns' => 'nullable|string',
+            'acoes_especiais' => 'nullable|string',
+            'acoes_lendarias' => 'nullable|string',
+
+            // RECOMPENSAS
+            'tesouro' => 'nullable|string',
+            'conhecimento_obtido' => 'nullable|string',
+            'beneficios_temporarios' => 'nullable|string',
+
+            // NOTAS
+            'notas_opcionais' => 'nullable|string',
+            'evolucao' => 'nullable|string',
+            'impacto_ambiente' => 'nullable|string',
+
+            // IMAGEM
+            'tipo_imagem' => 'nullable|in:upload,link',
+            'imagem_upload' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
+            'imagem_link' => 'nullable|url',
         ]);
         
         // Processar imagem
-        if ($request->filled('imagem_tipo')) {
-            if ($request->imagem_tipo === 'arquivo' && $request->hasFile('imagem_arquivo')) {
+        if ($request->filled('tipo_imagem')) {
+            if ($request->tipo_imagem === 'upload' && $request->hasFile('imagem_upload')) {
                 // Remove imagem anterior se era arquivo
-                if ($Habilidade->imagem_valor && $Habilidade->imagem_tipo === 'arquivo') {
-                    Storage::disk('public')->delete($Habilidade->imagem_valor);
+                if ($habilidade->imagem_valor && $habilidade->imagem_tipo === 'arquivo') {
+                    Storage::disk('public')->delete($habilidade->imagem_valor);
                 }
 
-                $data['imagem_valor'] = $request->file('imagem_arquivo')->store('habilidades', 'public');
+                $data['imagem_valor'] = $request->file('imagem_upload')->store('habilidades', 'public');
                 $data['imagem_tipo'] = 'arquivo';
-            } elseif ($request->imagem_tipo === 'url' && $request->filled('imagem_url')) {
+            } elseif ($request->tipo_imagem === 'link' && $request->filled('imagem_link')) {
                 // Remove imagem anterior se era arquivo
-                if ($Habilidade->imagem_valor && $Habilidade->imagem_tipo === 'arquivo') {
-                    Storage::disk('public')->delete($Habilidade->imagem_valor);
+                if ($habilidade->imagem_valor && $habilidade->imagem_tipo === 'arquivo') {
+                    Storage::disk('public')->delete($habilidade->imagem_valor);
                 }
 
-                $data['imagem_valor'] = $request->imagem_url;
+                $data['imagem_valor'] = $request->imagem_link;
                 $data['imagem_tipo'] = 'url';
             }
         }
@@ -226,17 +252,17 @@ class HabilidadeController extends Controller
             return redirect()->route('login');
         }
 
-        if ($Habilidade->user_id !== $user['id']) {
-            abort(404, "Habilidade não encontrada");
+        if ($habilidade->user_id !== $user['id']) {
+            return abort(403, 'Acesso negado.');
         }
 
-        $Habilidade->update($data);
+        $habilidade->update($data);
 
-        return redirect()->route('biblioteca.show', ['tipo' => 'habilidade', 'id' => $Habilidade->id])->with('success', 'Habilidade atualizada com sucesso!');
+        return redirect()->route('biblioteca.show', ['tipo' => 'habilidade', 'id' => $habilidade->id])->with('success', 'Habilidade atualizada com sucesso!');
     }
 
     // Remove a Habilidade
-    public function destroy(Habilidade $Habilidade)
+    public function destroy(Habilidade $habilidade)
     {
         // Validar sessão e propriedade
         $user = session('user');
@@ -244,16 +270,16 @@ class HabilidadeController extends Controller
             return redirect()->route('login');
         }
 
-        if ($Habilidade->user_id !== $user['id']) {
-            abort(404, "Habilidade não encontrada");
+        if ($habilidade->user_id !== $user['id']) {
+            return abort(403, 'Acesso negado.');
         }
 
         // Remove imagem do storage se existir (apenas se for arquivo)
-        if ($Habilidade->imagem_valor && $Habilidade->imagem_tipo === 'arquivo') {
-            Storage::disk('public')->delete($Habilidade->imagem_valor);
+        if ($habilidade->imagem_valor && $habilidade->imagem_tipo === 'arquivo') {
+            Storage::disk('public')->delete($habilidade->imagem_valor);
         }
 
-        $Habilidade->delete();
+        $habilidade->delete();
 
         return redirect()->route('biblioteca.lista', 'habilidade')->with('success', 'Habilidade excluída!');
     }

@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🧪 Test - Entrar na Sessão RPG</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        
+        .container {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+        
+        h1 {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+        
+        input, select {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.9);
+            color: #333;
+            font-size: 16px;
+        }
+        
+        button {
+            width: 100%;
+            padding: 15px;
+            background: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+        
+        button:hover {
+            background: #45a049;
+        }
+        
+        .status-area {
+            margin-top: 30px;
+            padding: 15px;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 8px;
+            min-height: 100px;
+        }
+        
+        .success {
+            color: #4CAF50;
+            font-weight: bold;
+        }
+        
+        .error {
+            color: #f44336;
+            font-weight: bold;
+        }
+        
+        .info {
+            color: #2196F3;
+        }
+        
+        .note {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 20px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔗 Entrar na Sessão RPG</h1>
+        
+        <p>Esta página simula como alguém entraria em uma sessão RPG usando o código fornecido pelo Mestre.</p>
+        
+        <form id="joinForm">
+            <div class="form-group">
+                <label for="sessionCode">📋 Código da Sessão</label>
+                <input type="text" id="sessionCode" placeholder="Ex: ABC123" maxlength="12" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="playerName">👤 Seu Nome</label>
+                <input type="text" id="playerName" placeholder="Digite seu nome" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="playerRole">⚔️ Seu Papel</label>
+                <select id="playerRole">
+                    <option value="jogador">Jogador</option>
+                    <option value="mestre">Mestre</option>
+                </select>
+            </div>
+            
+            <button type="submit">🚀 Entrar na Sessão</button>
+        </form>
+        
+        <div class="status-area" id="statusArea">
+            <p class="info">💡 Digite o código da sessão que você recebeu do Mestre para entrar.</p>
+            <p><strong>Como testar:</strong></p>
+            <ol>
+                <li>Abra o simulador principal em outra aba</li>
+                <li>Copie o código da sessão que aparece lá</li>
+                <li>Cole aqui e clique em "Entrar na Sessão"</li>
+                <li>Volte ao simulador e veja seu nome aparecer na lista!</li>
+            </ol>
+        </div>
+        
+        <div class="note">
+            <strong>📝 Nota:</strong> Este é um sistema de teste usando localStorage. 
+            Em produção, isso seria feito através de uma API real no servidor 
+            para permitir que dispositivos diferentes se comuniquem.
+        </div>
+    </div>
+
+    <script>
+        // Script para testar entrada na sessão
+        document.getElementById('joinForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const sessionCode = document.getElementById('sessionCode').value.toUpperCase();
+            const playerName = document.getElementById('playerName').value;
+            const playerRole = document.getElementById('playerRole').value;
+            const statusArea = document.getElementById('statusArea');
+            
+            // Validar inputs
+            if (!sessionCode || !playerName) {
+                showStatus('❌ Por favor, preencha todos os campos!', 'error');
+                return;
+            }
+            
+            // Dados do novo jogador
+            const playerData = {
+                id: 'player_' + Date.now() + '_' + Math.random().toString(36).substr(2, 9),
+                name: playerName,
+                role: playerRole,
+                avatar: '/images/player1.jpg'
+            };
+            
+            showStatus('⏳ Tentando entrar na sessão...', 'info');
+            
+            // Tentar entrar na sessão
+            try {
+                // Verificar se a sessão existe
+                const sessionKey = `rpg_session_${sessionCode}`;
+                const existingSession = localStorage.getItem(sessionKey);
+                
+                if (!existingSession) {
+                    showStatus(`❌ Sessão "${sessionCode}" não encontrada. Verifique o código!`, 'error');
+                    return;
+                }
+                
+                // Simular entrada usando o método estático
+                const success = joinSession(sessionCode, playerData);
+                
+                if (success) {
+                    showStatus(`✅ Entrada realizada com sucesso!<br>
+                              👤 Nome: ${playerName}<br>
+                              🔑 Código: ${sessionCode}<br>
+                              ⚔️ Papel: ${playerRole === 'mestre' ? 'Mestre' : 'Jogador'}<br><br>
+                              🎉 Agora volte ao simulador e veja seu nome na lista de jogadores!`, 'success');
+                    
+                    // Limpar formulário
+                    document.getElementById('joinForm').reset();
+                } else {
+                    showStatus('❌ Erro ao entrar na sessão. Tente novamente.', 'error');
+                }
+                
+            } catch (error) {
+                console.error('Erro:', error);
+                showStatus('❌ Erro inesperado: ' + error.message, 'error');
+            }
+        });
+        
+        function showStatus(message, type) {
+            const statusArea = document.getElementById('statusArea');
+            statusArea.innerHTML = `<p class="${type}">${message}</p>`;
+        }
+        
+        // Método para entrar na sessão (replica o método do SessionManager)
+        function joinSession(sessionCode, playerData) {
+            const sessionKey = `rpg_session_${sessionCode}`;
+            
+            try {
+                let sessionInfo = JSON.parse(localStorage.getItem(sessionKey) || '{"players": []}');
+                
+                // Verificar se jogador já existe
+                const existingPlayer = sessionInfo.players.find(p => p.id === playerData.id);
+                if (existingPlayer) {
+                    console.log('ℹ️ Jogador já está na sessão:', playerData.name);
+                    return true;
+                }
+                
+                // Adicionar novo jogador
+                sessionInfo.players.push({
+                    id: playerData.id,
+                    name: playerData.name,
+                    role: playerData.role || 'jogador',
+                    avatar: playerData.avatar || '/images/player1.jpg',
+                    online: true,
+                    lastSeen: new Date().toISOString()
+                });
+                
+                sessionInfo.lastUpdated = new Date().getTime();
+                localStorage.setItem(sessionKey, JSON.stringify(sessionInfo));
+                
+                console.log('🎉 Jogador adicionado via código:', playerData.name);
+                return true;
+                
+            } catch (e) {
+                console.error('❌ Erro ao entrar na sessão:', e);
+                return false;
+            }
+        }
+        
+        // Auto-preencher código se passado na URL
+        const urlParams = new URLSearchParams(window.location.search);
+        const codeFromUrl = urlParams.get('code');
+        if (codeFromUrl) {
+            document.getElementById('sessionCode').value = codeFromUrl;
+        }
+    </script>
+</body>
+</html>

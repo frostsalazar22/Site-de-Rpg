@@ -151,3 +151,44 @@
 @media (max-width: 1200px) { .reference-panel {   width: 300px; } }
 
 @media (max-width: 768px) { .reference-panel {   display: none; } }
+
+/* ============== NOTIFICAÇÕES DE FEEDBACK ============== */
+.copy-feedback {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  padding: 15px 25px;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+  font-weight: bold;
+  font-size: 16px;
+  z-index: 10000;
+  animation: slideInFeedback 0.3s ease-out;
+  line-height: 1.4;
+  max-width: 350px;
+}
+
+.copy-feedback.success {
+  background: #4CAF50;
+  color: white;
+}
+
+.copy-feedback.error {
+  background: var(--danger);
+  color: white;
+}
+
+.copy-feedback small {
+  font-weight: normal;
+  opacity: 0.9;
+}
+
+@keyframes slideInFeedback {
+  from { transform: translateX(400px); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}
+
+@keyframes slideOutFeedback {
+  from { transform: translateX(0); opacity: 1; }
+  to { transform: translateX(400px); opacity: 0; }
+}

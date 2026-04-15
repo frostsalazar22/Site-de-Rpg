@@ -13,9 +13,9 @@
           <th data-coluna="alinhamento">Alinhamento</th>
           <th data-coluna="classe_desafio">Classe de Desafio</th>
           <th data-coluna="categoria_perigo">Categoria Perigo</th>
+          <th data-coluna="pontos_vida">Pontos de Vida</th>
+          <th data-coluna="classe_armadura">Classe de Armadura</th>
           <th data-coluna="velocidade">Velocidade</th>
-          <th data-coluna="for">FOR</th>
-          <th data-coluna="des">DES</th>
           <th class="col-acoes">Ações</th>
         </tr>
       </thead>
@@ -29,9 +29,9 @@
             <td data-coluna="alinhamento">{{ $criatura->alinhamento ?? '-' }}</td>
             <td data-coluna="classe_desafio">{{ $criatura->classe_desafio }}</td>
             <td data-coluna="categoria_perigo">{{ $criatura->categoria_perigo ?? '-' }}</td>
+            <td data-coluna="pontos_vida">{{ $criatura->pontos_vida ?? '-' }}</td>
+            <td data-coluna="classe_armadura">{{ $criatura->classe_armadura ?? '-' }}</td>
             <td data-coluna="velocidade">{{ $criatura->velocidade ?? '-' }}</td>
-            <td data-coluna="for">{{ $criatura->for ?? '-' }}</td>
-            <td data-coluna="des">{{ $criatura->des ?? '-' }}</td>
             <td class="acoes">
               <div class="acoes-horizontais">
                 <a href="{{ route('biblioteca.show', ['tipo' => 'criatura', 'id' => $criatura->id]) }}" class="btn-acao btn-mostrar">Visualizar</a>

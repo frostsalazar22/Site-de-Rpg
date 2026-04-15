@@ -97,7 +97,7 @@
     @endif
 
     <!-- EFEITOS -->
-    @if($magia->alvo || $magia->area_efeito || $magia->duracao || $magia->tipo_efeito || $magia->descricao_efeito)
+    @if($magia->alvo || $magia->area_efeito || $magia->duracao || $magia->tipo_efeito || $magia->efeito_principal)
     <section class="block">
       <h2>Efeitos</h2>
 
@@ -125,14 +125,14 @@
       </div>
       @endif
 
-      @if($magia->descricao_efeito)
-      <p>{{ $magia->descricao_efeito }}</p>
+      @if($magia->efeito_principal)
+      <p>{{ $magia->efeito_principal }}</p>
       @endif
     </section>
     @endif
 
     <!-- RESISTÊNCIAS -->
-    @if($magia->resistencia || $magia->limite_uso || $magia->interrupcao)
+    @if($magia->resistencia || $magia->limites_uso || $magia->interrupcoes)
     <section class="block">
       <h2>Resistências e Limites</h2>
 
@@ -142,15 +142,15 @@
       </div>
       @endif
       
-      @if($magia->limite_uso)
+      @if($magia->limites_uso)
       <div class="info-line">
-        <strong>Limite:</strong> {{ $magia->limite_uso }}
+        <strong>Limite:</strong> {{ $magia->limites_uso }}
       </div>
       @endif
       
-      @if($magia->interrupcao)
+      @if($magia->interrupcoes)
       <div class="info-line">
-        <strong>Interrupção:</strong> {{ $magia->interrupcao }}
+        <strong>Interrupção:</strong> {{ $magia->interrupcoes }}
       </div>
       @endif
     </section>
@@ -180,17 +180,17 @@
     @endif
 
     <!-- EVOLUÇÃO -->
-    @if($magia->evolucao_niveis || $magia->vinculo_conjurador || $magia->variacoes_regionais)
+    @if($magia->aprimoramento || $magia->vinculo || $magia->variacoes_regionais)
     <section class="block">
       <h2>Evolução e Vínculo</h2>
 
-      @if($magia->evolucao_niveis)
-      <p>{{ $magia->evolucao_niveis }}</p>
+      @if($magia->aprimoramento)
+      <p>{{ $magia->aprimoramento }}</p>
       @endif
 
-      @if($magia->vinculo_conjurador)
+      @if($magia->vinculo)
       <div class="info-line">
-        <strong>Vínculo:</strong> {{ $magia->vinculo_conjurador }}
+        <strong>Vínculo:</strong> {{ $magia->vinculo }}
       </div>
       @endif
       
@@ -208,3 +208,4 @@
 
 </body>
 </html>
+

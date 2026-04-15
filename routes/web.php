@@ -21,6 +21,11 @@ use App\Http\Controllers\PerfilController;
 use App\Http\Controllers\BibliotecaController;
 use App\Http\Controllers\FichaOfflineController;
 use App\Http\Controllers\PdfController;
+use App\Http\Controllers\PreferencesController;
+
+
+
+
 
 
 // ========================================
@@ -36,12 +41,32 @@ Route::get('/ficha-offline', [FichaOfflineController::class, 'index'])->name('fi
 Route::post('/ficha-offline/export', [FichaOfflineController::class, 'export'])->name('fichaoffline.export');
 
 // ========================================
-// AUTENTICAÇÃO (Login/Registro/Logout)
+// AUTENTICAÇÃO (Login/Registro/2FA/Recuperação)
 // ========================================
+
+// Páginas de autenticação
 Route::get('/login', [AuthController::class, 'login'])->name('login');
+Route::get('/register', [AuthController::class, 'register'])->name('register');
+Route::get('/recover', [AuthController::class, 'recover'])->name('recover');
+
+// Processamento de login/registro
 Route::post('/login', [AuthController::class, 'handleLogin'])->name('login.submit');
-Route::post('/register', [AuthController::class, 'handleRegister'])->name('register.submit');
+Route::post('/register', [AuthController::class, 'handleRegister'])->name('register.step1');
+Route::post('/recover', [AuthController::class, 'handleRecover'])->name('recover.submit');
+
+// 2FA - Setup e confirmação
+Route::get('/2fa/setup', [AuthController::class, 'show2FASetup'])->name('setup.2fa');
+Route::post('/2fa/setup/confirm', [AuthController::class, 'confirm2FA'])->name('register.2fa.confirm');
+
+// 2FA - Verificação no login
+Route::get('/2fa/verify', [AuthController::class, 'show2FA'])->name('verify.2fa');
+Route::post('/2fa/verify', [AuthController::class, 'verify2FA'])->name('verify.2fa.submit');
+
+// Logout
 Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+
+
+
 
 // ========================================
 // PÁGINAS INTERNAS (Menu Principal)
@@ -78,6 +103,11 @@ Route::get('/simulador/ficha', [SimuladorController::class, 'ficha'])->name('sim
 // ========================================
 Route::get('/perfil', [PerfilController::class, 'index'])->name('perfil');
 Route::post('/perfil/atualizar', [PerfilController::class, 'update'])->name('perfil.update');
+
+// ========================================
+// PREFERÊNCIAS DO USUÁRIO
+// ========================================
+Route::post('/user/preferences', [PreferencesController::class, 'update'])->name('user.preferences.update');
 
 // ========================================
 // RESOURCES (CRUD das Entidades)
@@ -204,3 +234,79 @@ Route::post('/criatura/clear-base', function () {
     session()->forget('criatura_base');
     return back();
 });
+
+// ========================================
+// API ENDPOINTS (para GameStateManager)
+// ========================================
+
+// Retornar dados de personagem em JSON
+Route::get('/api/personagens/{id}', function ($id) {
+    $user = session('user');
+    if (!$user) {
+        return response()->json(['error' => 'Não autenticado'], 401);
+    }
+
+    $personagem = \App\Models\Personagem::where('id', $id)
+        ->where('user_id', $user['id'])
+        ->first();
+
+    if (!$personagem) {
+        return response()->json(['error' => 'Personagem não encontrado'], 404);
+    }
+
+    return response()->json([
+        'id' => $personagem->id,
+        'nome' => $personagem->nome,
+        'classe' => $personagem->classe,
+        'raca' => $personagem->raca,
+        'nivel' => $personagem->nivel,
+        'imagen' => $personagem->imagem_valor, // URL da imagem
+        'forca' => $personagem->forca,
+        'destreza' => $personagem->destreza,
+        'constituicao' => $personagem->constituicao,
+        'inteligencia' => $personagem->inteligencia,
+        'sabedoria' => $personagem->sabedoria,
+        'carisma' => $personagem->carisma,
+        'hp' => $personagem->pontos_vida_atual,
+        'maxHp' => $personagem->pontos_vida_max,
+        'classe_armadura' => $personagem->classe_armadura,
+        'habilidades_ativas' => $personagem->habilidades_ativas,
+        'habilidades_passivas' => $personagem->habilidades_passivas,
+        'magias_preparadas' => $personagem->magias_preparadas,
+        'equipamentos_basicos' => $personagem->equipamentos_basicos,
+        'itens_utilizaveis' => $personagem->itens_utilizaveis,
+        'descricao' => $personagem->aparencia // Campo de descrição
+    ]);
+})->name('api.personagem');
+
+// Retornar dados de criatura em JSON
+Route::get('/api/criaturas/{id}', function ($id) {
+    $user = session('user');
+    if (!$user) {
+        return response()->json(['error' => 'Não autenticado'], 401);
+    }
+
+    $criatura = \App\Models\Criatura::where('id', $id)
+        ->where('user_id', $user['id'])
+        ->first();
+
+    if (!$criatura) {
+        return response()->json(['error' => 'Criatura não encontrada'], 404);
+    }
+
+    return response()->json([
+        'id' => $criatura->id,
+        'nome' => $criatura->nome,
+        'tipo' => $criatura->tipo,
+        'imagen' => $criatura->imagem_valor,
+        'for' => $criatura->for,
+        'des' => $criatura->des,
+        'con' => $criatura->con,
+        'int' => $criatura->int,
+        'sab' => $criatura->sab,
+        'car' => $criatura->car,
+        'ataques_comuns' => $criatura->ataques_comuns,
+        'acoes_especiais' => $criatura->acoes_especiais,
+        'descricao' => $criatura->aparencia
+    ]);
+})->name('api.criatura');

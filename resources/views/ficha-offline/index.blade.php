@@ -88,6 +88,8 @@
                 <input type="text" name="tamanho" placeholder="Tamanho" data-entity="criatura">
                 <input type="text" name="velocidade" placeholder="Velocidade" data-entity="criatura">
                 <input type="text" name="peso_altura" placeholder="Peso/Altura" data-entity="criatura">
+                <input type="text" name="pontos_vida" placeholder="Pontos de Vida" data-entity="criatura">
+                <input type="text" name="classe_armadura" placeholder="Classe de Armadura" data-entity="criatura">
                 <textarea name="aparencia" placeholder="Aparência" data-entity="criatura"></textarea>
                 
                 <input type="number" name="for" placeholder="Força" min="1" max="20" data-entity="criatura">

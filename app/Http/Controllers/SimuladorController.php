@@ -3,6 +3,15 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
+use App\Models\Personagem;
+use App\Models\Criatura;
+use App\Models\Equipamento;
+use App\Models\Magia;
+use App\Models\Habilidade;
+use App\Models\Cenario;
+use Illuminate\Support\Facades\File;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 
 class SimuladorController extends Controller
 {
@@ -25,6 +34,8 @@ class SimuladorController extends Controller
             return redirect()->route('login')->with('erro', 'Você precisa estar logado para acessar o simulador.');
         }
 
+        $userId = $user['id'];
+
         $modo = strtolower($request->query('modo', ''));
         $role = strtolower($request->query('role', ''));
 
@@ -38,43 +49,109 @@ class SimuladorController extends Controller
             return redirect()->route('modosimulador')->with('erro', 'Escolha um cargo.');
         }
 
-        // Configurar dados do mapa
+        // Configurar dados do mapa (sem totens fixos; usuário adiciona via painel de fichas)
         $gridSize = 50;
-        $totems = [
-            [
-                'id' => 1,
-                'name' => 'Player 1',
-                'type' => 'player',
-                'border' => '#00ffff',
-                'image' => 'player1.jpg',
-                'x' => 5,
-                'y' => 15,
-                'movable' => true,
-            ],
-            [
-                'id' => 2,
-                'name' => 'Player 2',
-                'type' => 'player',
-                'border' => '#00ff00',
-                'image' => 'player2.jpg',
-                'x' => 8,
-                'y' => 15,
-                'movable' => true,
-            ],
-            [
-                'id' => 3,
-                'name' => 'Inimigo',
-                'type' => 'enemy',
-                'border' => '#ff0000',
-                'image' => 'enemy.jpg',
-                'x' => 10,
-                'y' => 3,
-                'movable' => true,
-            ],
-        ];
+        $totems = [];
+
+        $personagens = Personagem::where('user_id', $userId)->get();
+        $criaturas = Criatura::where('user_id', $userId)->get();
+        $equipamentos = Equipamento::where('user_id', $userId)->get();
+        $magias = Magia::where('user_id', $userId)->get();
+        $habilidades = Habilidade::where('user_id', $userId)->get();
+        $cenarios = Cenario::where('user_id', $userId)->get();
+
+        $mapasBiblioteca = $cenarios
+            ->filter(fn ($cenario) => !empty($cenario->imagem_valor))
+            ->map(function ($cenario) {
+                $src = null;
+
+                if ($cenario->imagem_tipo === 'arquivo') {
+                    $src = Storage::url($cenario->imagem_valor);
+                }
+
+                if ($cenario->imagem_tipo === 'url') {
+                    $src = $cenario->imagem_valor;
+                }
+
+                if (!$src) {
+                    return null;
+                }
+
+                return [
+                    'name' => $cenario->nome ?: 'Mapa sem nome',
+                    'origin' => 'biblioteca',
+                    'src' => $src,
+                    'thumb' => $src,
+                    'description' => $cenario->ambientacao ?: ($cenario->tipo ?: 'Mapa importado da biblioteca'),
+                ];
+            })
+            ->filter()
+            ->values();
+
+        $manualDir = public_path('images');
+        $manualFiles = collect();
+
+        if (File::isDirectory($manualDir)) {
+            $manualFiles = collect(File::files($manualDir))
+                ->filter(function ($file) {
+                    return in_array(strtolower($file->getExtension()), ['jpg', 'jpeg', 'png', 'webp'], true);
+                })
+                ->filter(function ($file) {
+                    $name = strtolower(pathinfo($file->getFilename(), PATHINFO_FILENAME));
+                    $blocked = ['player', 'enemy', 'favicon', 'logo', 'icon', 'avatar'];
+
+                    foreach ($blocked as $token) {
+                        if (str_contains($name, $token)) {
+                            return false;
+                        }
+                    }
+
+                    return true;
+                })
+                ->values();
+        }
+
+        $mapasManual = $manualFiles
+            ->map(function ($file) {
+                $filename = $file->getFilename();
+
+                return [
+                    'name' => Str::title(str_replace(['-', '_'], ' ', pathinfo($filename, PATHINFO_FILENAME))),
+                    'origin' => 'manual',
+                    'src' => asset('images/' . $filename),
+                    'thumb' => asset('images/' . $filename),
+                    'description' => 'Mapa disponível localmente no manual.',
+                ];
+            })
+            ->values();
+
+        if ($mapasManual->isEmpty()) {
+            $mapasManual = collect([
+                [
+                    'name' => 'Mapa Principal',
+                    'origin' => 'manual',
+                    'src' => asset('images/map.jpg'),
+                    'thumb' => asset('images/map.jpg'),
+                    'description' => 'Mapa padrão do sistema.',
+                ],
+            ]);
+        }
 
         // Passa os dados para a view do simulador
-        return view('pagina de simulador.index', compact('modo', 'role', 'gridSize', 'totems'));
+        return view('pagina de simulador.index', compact(
+            'modo',
+            'role',
+            'gridSize',
+            'totems',
+            'personagens',
+            'criaturas',
+            'equipamentos',
+            'magias',
+            'habilidades',
+            'cenarios',
+            'mapasBiblioteca',
+            'mapasManual'
+        ));
     }
 
     // Rota direta para modo mestre
@@ -133,6 +210,6 @@ class SimuladorController extends Controller
         $inventario = [];
         $peso_total = '25.7';
 
-        return view('pagina de simulador.includes.Ficha', compact('personagem', 'pericias', 'equipados', 'inventario', 'peso_total'));
+        return view('pagina de simulador.pagina de ficha.index', compact('personagem', 'pericias', 'equipados', 'inventario', 'peso_total'));
     }
 }

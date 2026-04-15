@@ -39,8 +39,8 @@
         });
     </script>
 
-    <script src="{{ asset('js/pagina%20de%20simulador/scale-fix.js') }}"></script>
-    <script src="{{ asset('js/pagina%20de%20simulador/css-loader.js') }}"></script>
+    <script src="{{ asset('js/pagina%20de%20simulador/funcao%20de%20loader/scale-fix.js') }}"></script>
+    <script src="{{ asset('js/pagina%20de%20simulador/funcao%20de%20loader/css-loader.js') }}"></script>
 
     @stack('scripts')
 </body>

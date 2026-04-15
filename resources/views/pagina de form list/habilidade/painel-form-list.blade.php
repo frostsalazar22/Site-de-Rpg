@@ -8,8 +8,8 @@
         <tr>
           <th data-coluna="nome">Nome</th>
           <th data-coluna="tipo">Tipo</th>
-          <th data-coluna="classe_usuario">Classe Usuária</th>
-          <th data-coluna="nivel_necessario">Nível Necessário</th>
+          <th data-coluna="subtipo">Subtipo</th>
+          <th data-coluna="categoria_perigo">Categoria de Perigo</th>
           <th class="col-acoes">Ações</th>
         </tr>
       </thead>
@@ -19,8 +19,8 @@
           <tr>
             <td data-coluna="nome">{{ $habilidade->nome }}</td>
             <td data-coluna="tipo">{{ $habilidade->tipo }}</td>
-            <td data-coluna="classe_usuario">{{ $habilidade->classe_usuario }}</td>
-            <td data-coluna="nivel_necessario">{{ $habilidade->nivel_necessario }}</td>
+            <td data-coluna="subtipo">{{ $habilidade->subtipo }}</td>
+            <td data-coluna="categoria_perigo">{{ $habilidade->categoria_perigo }}</td>
 
             <td class="acoes">
               <div class="acoes-horizontais">

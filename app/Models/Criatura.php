@@ -34,6 +34,8 @@ class Criatura extends Model
         'tamanho',
         'velocidade',
         'peso_altura',
+        'pontos_vida',
+        'classe_armadura',
         'aparencia',
         'presenca_ambiental',
         'localizacao_preferida',

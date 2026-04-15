@@ -1,55 +1,121 @@
-// Espera o DOM carregar
-$(document).ready(function() {
-  // === MENU HAMBÚRGUER ===
-  const toggle = document.getElementById("menu-toggle");
-  const nav = document.getElementById("main-nav");
+/**
+ * CIRCUITO RPG - Main JavaScript
+ * Funcionalidades: Navegação Mobile, Carrossel, Animações de Scroll
+ */
 
-  if (toggle && nav) {
-    toggle.addEventListener("click", () => {
-      nav.classList.toggle("active");
+document.addEventListener('DOMContentLoaded', function() {
+  
+  // ========== NAVEGAÇÃO MOBILE ==========
+  const navToggle = document.getElementById('navToggle');
+  const navLinks = document.querySelector('.nav-links');
+  const navActions = document.querySelector('.nav-actions');
+  
+  if (navToggle) {
+    navToggle.addEventListener('click', function() {
+      this.classList.toggle('active');
+      navLinks.classList.toggle('active');
+      navActions.classList.toggle('active');
     });
   }
 
-  // === CARROSSEL DE FUNCIONALIDADES (Slick) ===
-  if (typeof $ !== "undefined" && $.fn.slick) {
-    const carouselElement = $("#funcionalidadesCarousel .carousel");
+  // ========== SLIDER DE IMAGENS DO HERO (Loop 30s) ==========
+  const heroSlider = document.querySelector('.hero-image-slider');
+  if (heroSlider) {
+    const heroImages = heroSlider.querySelectorAll('.slide-img');
+    let currentHeroImage = 0;
     
-    if (carouselElement.length > 0) {
-      carouselElement.slick({
-        slidesToShow: 4, // Mostra 4 cards por vez
-        slidesToScroll: 1, // Desliza 1 card por vez
-        infinite: true, // Loop infinito
-        speed: 2000, // Velocidade de transição
-        autoplay: true, // Ativa o autoplay
-        autoplaySpeed: 3000, // Intervalo de 3 segundos
-        draggable: true, // Permite arrastar
-        centerMode: false,
-        focusOnSelect: true,
-        variableWidth: false,
-        dots: true, // Adiciona indicadores de slide
-        arrows: true, // Adiciona setas de navegação
-        responsive: [
-          {
-            breakpoint: 1024, // Tablets
-            settings: {
-              slidesToShow: 2,
-              slidesToScroll: 1
-            }
-          },
-          {
-            breakpoint: 768, // Celulares
-            settings: {
-              slidesToShow: 1,
-              slidesToScroll: 1
-            }
-          }
-        ]
-      });
-      console.log("✅ Carrossel inicializado com sucesso!");
-    } else {
-      console.error("❌ Elemento #funcionalidadesCarousel .carousel não encontrado.");
+    function switchHeroImage() {
+      heroImages[currentHeroImage].classList.remove('active');
+      currentHeroImage = (currentHeroImage + 1) % heroImages.length;
+      heroImages[currentHeroImage].classList.add('active');
     }
-  } else {
-    console.error("❌ jQuery ou Slick não carregados.");
+    
+    // Troca a cada 30 segundos
+    setInterval(switchHeroImage, 30000);
   }
+
+  // ========== CARROSSEL SHOWCASE (Rolagem Infinita) ==========
+  const track = document.querySelector('.showcase-track');
+  const cards = document.querySelectorAll('.showcase-card');
+  const prevBtn = document.getElementById('prevCard');
+  const nextBtn = document.getElementById('nextCard');
+  const dotsContainer = document.getElementById('navDots');
+  
+  if (track && cards.length > 0) {
+    let currentIndex = 0;
+    const totalCards = cards.length;
+    let isTransitioning = false;
+
+    // Ocultar container de dots (sem marcadores)
+    if (dotsContainer) {
+      dotsContainer.style.display = 'none';
+    }
+
+    function updateSlider() {
+      // Atualizar classes dos cards
+      cards.forEach((card, i) => {
+        card.classList.remove('active', 'prev', 'next');
+        if (i === currentIndex) {
+          card.classList.add('active');
+        } else if (i === (currentIndex - 1 + totalCards) % totalCards) {
+          card.classList.add('prev');
+        } else if (i === (currentIndex + 1) % totalCards) {
+          card.classList.add('next');
+        }
+      });
+      
+      // Mover o track
+      const offset = -currentIndex * 100;
+      track.style.transform = `translateX(${offset}%)`;
+    }
+
+    function nextCard() {
+      if (isTransitioning) return;
+      isTransitioning = true;
+      
+      currentIndex = (currentIndex + 1) % totalCards;
+      updateSlider();
+      
+      setTimeout(() => { isTransitioning = false; }, 500);
+    }
+
+    function prevCard() {
+      if (isTransitioning) return;
+      isTransitioning = true;
+      
+      currentIndex = (currentIndex - 1 + totalCards) % totalCards;
+      updateSlider();
+      
+      setTimeout(() => { isTransitioning = false; }, 500);
+    }
+
+    if (prevBtn) prevBtn.addEventListener('click', prevCard);
+    if (nextBtn) nextBtn.addEventListener('click', nextCard);
+
+    // Auto-play (6 segundos)
+    setInterval(nextCard, 6000);
+
+    // Estado inicial
+    updateSlider();
+  }
+
+  // ========== ANIMAÇÕES DE SCROLL (Intersection Observer) ==========
+  const observerOptions = {
+    threshold: 0.1,
+    rootMargin: '0px 0px -50px 0px'
+  };
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, observerOptions);
+
+  // Observar elementos com classe .animate para animações de entrada
+  document.querySelectorAll('.section-header.animate, .objetivo-card.animate, .feature-item.animate, .tech-card.animate').forEach(el => {
+    observer.observe(el);
+  });
+
 });

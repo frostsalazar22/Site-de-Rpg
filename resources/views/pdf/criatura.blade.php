@@ -34,6 +34,14 @@
           <span class="value">{{ $criatura->categoria_perigo ?? 'N/A' }}</span>
         </div>
         <div class="stat-item">
+          <span class="label">PV</span>
+          <span class="value">{{ $criatura->pontos_vida ?? 'N/A' }}</span>
+        </div>
+        <div class="stat-item">
+          <span class="label">CA</span>
+          <span class="value">{{ $criatura->classe_armadura ?? 'N/A' }}</span>
+        </div>
+        <div class="stat-item">
           <span class="label">Velocidade</span>
           <span class="value">{{ $criatura->velocidade ?? 'N/A' }}</span>
         </div>

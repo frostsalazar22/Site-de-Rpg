@@ -108,6 +108,18 @@
         </div>
 
         <div class="form-row">
+          <label>Pontos de Vida:</label>
+          <input type="text" name="pontos_vida"
+            value="{{ old('pontos_vida', $criatura->pontos_vida) }}">
+        </div>
+
+        <div class="form-row">
+          <label>Classe de Armadura:</label>
+          <input type="text" name="classe_armadura"
+            value="{{ old('classe_armadura', $criatura->classe_armadura) }}">
+        </div>
+
+        <div class="form-row">
           <label>Aparência:</label>
           <textarea name="aparencia">{{ old('aparencia', $criatura->aparencia) }}</textarea>
         </div>

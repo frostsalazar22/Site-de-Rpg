@@ -121,37 +121,37 @@ class CenarioController extends Controller
     }
 
     // Exibe os detalhes de uma Cenario
-    public function show(Cenario $Cenario)
+    public function show(Cenario $cenario)
     {
         $user = session('user');
         if (!$user) {
             return redirect()->route('login');
         }
         
-        if ($Cenario->user_id !== $user['id']) {
-            abort(404, "Cenario não encontrado");
+        if ($cenario->user_id !== $user['id']) {
+            return abort(403, 'Acesso negado.');
         }
         
-        return view('pagina de form show/cenario/painel-form-show', compact('Cenario'));
+        return view('pagina de form show/cenario/painel-form-show', compact('cenario'));
     }
 
     // Formulário para editar uma Cenario
-    public function edit(Cenario $Cenario)
+    public function edit(Cenario $cenario)
     {
         $user = session('user');
         if (!$user) {
             return redirect()->route('login');
         }
         
-        if ($Cenario->user_id !== $user['id']) {
-            abort(404, "Cenario não encontrado");
+        if ($cenario->user_id !== $user['id']) {
+            return abort(403, 'Acesso negado.');
         }
         
-        return view('pagina de form edit/cenario/painel-form-edit', compact('Cenario'));
+        return view('pagina de form edit/cenario/painel-form-edit', compact('cenario'));
     }
 
     // Atualiza a Cenario
-    public function update(Request $request, Cenario $Cenario)
+    public function update(Request $request, Cenario $cenario)
     {
         $user = session('user');
         if (!$user) {
@@ -231,16 +231,16 @@ class CenarioController extends Controller
         if ($request->filled('imagem_tipo')) {
             if ($request->imagem_tipo === 'arquivo' && $request->hasFile('imagem_arquivo')) {
                 // Remove imagem anterior se era arquivo
-                if ($Cenario->imagem_valor && $Cenario->imagem_tipo === 'arquivo') {
-                    Storage::disk('public')->delete($Cenario->imagem_valor);
+                if ($cenario->imagem_valor && $cenario->imagem_tipo === 'arquivo') {
+                    Storage::disk('public')->delete($cenario->imagem_valor);
                 }
 
                 $data['imagem_valor'] = $request->file('imagem_arquivo')->store('cenarios', 'public');
                 $data['imagem_tipo'] = 'arquivo';
             } elseif ($request->imagem_tipo === 'url' && $request->filled('imagem_url')) {
                 // Remove imagem anterior se era arquivo
-                if ($Cenario->imagem_valor && $Cenario->imagem_tipo === 'arquivo') {
-                    Storage::disk('public')->delete($Cenario->imagem_valor);
+                if ($cenario->imagem_valor && $cenario->imagem_tipo === 'arquivo') {
+                    Storage::disk('public')->delete($cenario->imagem_valor);
                 }
 
                 $data['imagem_valor'] = $request->imagem_url;
@@ -248,13 +248,17 @@ class CenarioController extends Controller
             }
         }
 
-        $Cenario->update($data);
+        if ($cenario->user_id !== $user['id']) {
+            return abort(403, 'Acesso negado.');
+        }
 
-        return redirect()->route('biblioteca.show', ['tipo' => 'cenario', 'id' => $Cenario->id])->with('success', 'Cenario atualizado com sucesso!');
+        $cenario->update($data);
+
+        return redirect()->route('biblioteca.show', ['tipo' => 'cenario', 'id' => $cenario->id])->with('success', 'Cenario atualizado com sucesso!');
     }
 
     // Remove a Cenario
-    public function destroy(Cenario $Cenario)
+    public function destroy(Cenario $cenario)
     {
         // Validar sessão e propriedade
         $user = session('user');
@@ -262,16 +266,16 @@ class CenarioController extends Controller
             return redirect()->route('login');
         }
 
-        if ($Cenario->user_id !== $user['id']) {
-            abort(404, "Cenario não encontrado");
+        if ($cenario->user_id !== $user['id']) {
+            return abort(403, 'Acesso negado.');
         }
 
         // Remove imagem do storage se existir (apenas se for arquivo)
-        if ($Cenario->imagem_valor && $Cenario->imagem_tipo === 'arquivo') {
-            Storage::disk('public')->delete($Cenario->imagem_valor);
+        if ($cenario->imagem_valor && $cenario->imagem_tipo === 'arquivo') {
+            Storage::disk('public')->delete($cenario->imagem_valor);
         }
 
-        $Cenario->delete();
+        $cenario->delete();
 
         return redirect()->route('biblioteca.lista', 'cenario')->with('success', 'Cenario excluído!');
     }

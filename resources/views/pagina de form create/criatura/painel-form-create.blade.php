@@ -91,8 +91,16 @@
         <input type="text" name="peso_altura" placeholder="Ex: 120kg / 2,3m">
       </div>
 
+      <div class="form-row">        <label>Pontos de Vida:</label>
+        <input type="text" name="pontos_vida" placeholder="Ex: 45 (7d8 + 14)">
+      </div>
+
       <div class="form-row">
-        <label>Aparência:</label>
+        <label>Classe de Armadura:</label>
+        <input type="text" name="classe_armadura" placeholder="Ex: 16 (Armadura Natural)">
+      </div>
+
+      <div class="form-row">        <label>Aparência:</label>
         <textarea name="aparencia" placeholder="Descreva a aparência física da criatura"></textarea>
       </div>
 

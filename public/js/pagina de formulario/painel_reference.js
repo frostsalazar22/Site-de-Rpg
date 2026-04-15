@@ -7,8 +7,8 @@ if (window.PainelReferenceLoaded) {
   window.PainelReferenceLoaded = true;
 
   /* ========== IMPORTAÇÃO DE DADOS DO BANCO DE DADOS ========== */
-  // Carrega todos os dados do banco de dados de referência
-  const REFERENCE_DATA = window.REFERENCE_DATABASE || {
+  // Inicializa dados vazios (serão populados quando a API carregar)
+  let REFERENCE_DATA = {
     criatura: [],
     personagem: [],
     equipamento: [],
@@ -18,27 +18,39 @@ if (window.PainelReferenceLoaded) {
   };
   
   // Mescla todas as entidades em um único array, adicionando propriedade 'categoria' e 'uniqueId'
-  const ALL_ENTITIES = [
-    ...REFERENCE_DATA.criatura.map(item => ({ ...item, categoria: 'criatura', uniqueId: `criatura_${item.id}` })),
-    ...REFERENCE_DATA.personagem.map(item => ({ ...item, categoria: 'personagem', uniqueId: `personagem_${item.id}` })),
-    ...REFERENCE_DATA.equipamento.map(item => ({ ...item, categoria: 'equipamento', uniqueId: `equipamento_${item.id}` })),
-    ...REFERENCE_DATA.magia.map(item => ({ ...item, categoria: 'magia', uniqueId: `magia_${item.id}` })),
-    ...REFERENCE_DATA.habilidade.map(item => ({ ...item, categoria: 'habilidade', uniqueId: `habilidade_${item.id}` })),
-    ...REFERENCE_DATA.cenario.map(item => ({ ...item, categoria: 'cenario', uniqueId: `cenario_${item.id}` }))
-  ];
+  let ALL_ENTITIES = [];
   
-  console.log(`[Painel Reference] ${ALL_ENTITIES.length} entidades carregadas:
-    - ${REFERENCE_DATA.criatura.length} criaturas
-    - ${REFERENCE_DATA.personagem.length} personagens
-    - ${REFERENCE_DATA.equipamento.length} equipamentos
-    - ${REFERENCE_DATA.magia.length} magias
-    - ${REFERENCE_DATA.habilidade.length} habilidades
-    - ${REFERENCE_DATA.cenario.length} cenários
-  `);
+  // Função para atualizar entidades quando dados da API estiverem disponíveis
+  function updateEntitiesFromAPI() {
+    ALL_ENTITIES = [
+      ...REFERENCE_DATA.criatura.map(item => ({ ...item, categoria: 'criatura', uniqueId: `criatura_${item.id}` })),
+      ...REFERENCE_DATA.personagem.map(item => ({ ...item, categoria: 'personagem', uniqueId: `personagem_${item.id}` })),
+      ...REFERENCE_DATA.equipamento.map(item => ({ ...item, categoria: 'equipamento', uniqueId: `equipamento_${item.id}` })),
+      ...REFERENCE_DATA.magia.map(item => ({ ...item, categoria: 'magia', uniqueId: `magia_${item.id}` })),
+      ...REFERENCE_DATA.habilidade.map(item => ({ ...item, categoria: 'habilidade', uniqueId: `habilidade_${item.id}` })),
+      ...REFERENCE_DATA.cenario.map(item => ({ ...item, categoria: 'cenario', uniqueId: `cenario_${item.id}` }))
+    ];
+    
+    // Atualiza o store com as novas entidades
+    store.entities = ALL_ENTITIES;
+    
+    console.log(`[Painel Reference] ${ALL_ENTITIES.length} entidades carregadas da API:
+      - ${REFERENCE_DATA.criatura.length} criaturas
+      - ${REFERENCE_DATA.personagem.length} personagens
+      - ${REFERENCE_DATA.equipamento.length} equipamentos
+      - ${REFERENCE_DATA.magia.length} magias
+      - ${REFERENCE_DATA.habilidade.length} habilidades
+      - ${REFERENCE_DATA.cenario.length} cenários
+    `);
+    
+    // Re-aplica filtros e re-renderiza
+    filterCreatures();
+    renderList();
+  }
 
   /* ========== STATE ========== */
   const store = {
-    entities: ALL_ENTITIES,  // Todas as entidades
+    entities: ALL_ENTITIES,  // Todas as entidades (inicializado vazio)
     filtered: [],
     selected: null,
     base: null,
@@ -112,8 +124,8 @@ if (window.PainelReferenceLoaded) {
   const FILTER_CONFIGS = {
     todos: {
       filter1: { label: 'Categoria', options: ['criatura', 'equipamento', 'personagem', 'magia', 'habilidade', 'cenario'] },
-      filter2: { label: 'Tipo', options: [] },
-      filter3: { label: 'CR/Nível', options: [] }
+      filter2: { label: 'Filtro 2', options: [] },
+      filter3: { label: 'Filtro 3', options: [] }
     },
     criatura: {
       filter1: { label: 'Tipo', options: ['dragão', 'elemental', 'demônio', 'aberração', 'morto-vivo', 'besta', 'humanoide', 'gigante', 'celestial', 'construto', 'monstruosidade', 'fada'], field: 'tipo' },
@@ -152,21 +164,27 @@ if (window.PainelReferenceLoaded) {
     
     // Atualiza Filter 1
     el.filterDynamic1.innerHTML = `<option value="">${config.filter1.label}</option>`;
-    config.filter1.options.forEach(opt => {
-      el.filterDynamic1.innerHTML += `<option value="${opt}">${opt.charAt(0).toUpperCase() + opt.slice(1)}</option>`;
-    });
+    if (config.filter1.options && config.filter1.options.length > 0) {
+      config.filter1.options.forEach(opt => {
+        el.filterDynamic1.innerHTML += `<option value="${opt}">${opt.charAt(0).toUpperCase() + opt.slice(1)}</option>`;
+      });
+    }
 
     // Atualiza Filter 2
     el.filterDynamic2.innerHTML = `<option value="">${config.filter2.label}</option>`;
-    config.filter2.options.forEach(opt => {
-      el.filterDynamic2.innerHTML += `<option value="${opt}">${opt.charAt(0).toUpperCase() + opt.slice(1)}</option>`;
-    });
+    if (config.filter2.options && config.filter2.options.length > 0) {
+      config.filter2.options.forEach(opt => {
+        el.filterDynamic2.innerHTML += `<option value="${opt}">${opt.charAt(0).toUpperCase() + opt.slice(1)}</option>`;
+      });
+    }
 
     // Atualiza Filter 3
     el.filterDynamic3.innerHTML = `<option value="">${config.filter3.label}</option>`;
-    config.filter3.options.forEach(opt => {
-      el.filterDynamic3.innerHTML += `<option value="${opt}">${opt.charAt(0).toUpperCase() + opt.slice(1)}</option>`;
-    });
+    if (config.filter3.options && config.filter3.options.length > 0) {
+      config.filter3.options.forEach(opt => {
+        el.filterDynamic3.innerHTML += `<option value="${opt}">${opt.charAt(0).toUpperCase() + opt.slice(1)}</option>`;
+      });
+    }
 
     // Reseta valores dos filtros
     store.filters.dynamic1 = "";
@@ -208,11 +226,16 @@ if (window.PainelReferenceLoaded) {
         return false;
 
       // Filtros dinâmicos
-      if (store.filters.dynamic1 && config.filter1.field) {
-        const fieldValue = normalize(c[config.filter1.field] ?? "");
-        const filterValue = normalize(store.filters.dynamic1);
-        
-        if (fieldValue !== filterValue) return false;
+      if (store.filters.dynamic1) {
+        if (store.filters.categoria === 'todos') {
+          // Para "todos", filtro 1 é categoria
+          if (store.filters.dynamic1 !== c.categoria) return false;
+        } else if (config.filter1.field) {
+          const fieldValue = normalize(c[config.filter1.field] ?? "");
+          const filterValue = normalize(store.filters.dynamic1);
+          
+          if (fieldValue !== filterValue) return false;
+        }
       }
 
       if (store.filters.dynamic2 && config.filter2.field) {
@@ -252,7 +275,12 @@ if (window.PainelReferenceLoaded) {
     el.list.innerHTML = "";
 
     if (!store.filtered.length) {
-      el.list.innerHTML = '<li class="empty">Nenhuma criatura encontrada</li>';
+      // Verifica se ainda está carregando dados da API
+      if (store.entities.length === 0) {
+        el.list.innerHTML = '<li class="empty">📡 Carregando dados da API...</li>';
+      } else {
+        el.list.innerHTML = '<li class="empty">Nenhuma entidade encontrada com os filtros aplicados</li>';
+      }
       return;
     }
 
@@ -349,6 +377,8 @@ if (window.PainelReferenceLoaded) {
         <h4>⚔️ Características Físicas</h4>
         <div class="detail-row"><strong>Velocidade:</strong> ${c.velocidade || '—'}</div>
         <div class="detail-row"><strong>Peso/Altura:</strong> ${c.peso_altura || '—'}</div>
+        <div class="detail-row"><strong>Pontos de Vida:</strong> ${c.pontos_vida || '—'}</div>
+        <div class="detail-row"><strong>Classe de Armadura:</strong> ${c.classe_armadura || '—'}</div>
         <div class="detail-row"><strong>Aparência:</strong> ${c.aparencia || '—'}</div>
         <div class="detail-row"><strong>Presença Ambiental:</strong> ${c.presenca_ambiental || '—'}</div>
         <div class="detail-row"><strong>Localização Preferida:</strong> ${c.localizacao_preferida || '—'}</div>
@@ -929,6 +959,8 @@ if (window.PainelReferenceLoaded) {
             ["CR", getCR(a), getCR(b)],
             ["Tamanho", getSize(a), getSize(b)],
             ["Alinhamento", getAlign(a), getAlign(b)],
+            ["Pontos de Vida", a.pontos_vida || '—', b.pontos_vida || '—'],
+            ["Classe de Armadura", a.classe_armadura || '—', b.classe_armadura || '—'],
             ["Atributos", 
               `FOR:${a.for} DES:${a.des} CON:${a.con} INT:${a.int} SAB:${a.sab} CAR:${a.car}`,
               `FOR:${b.for} DES:${b.des} CON:${b.con} INT:${b.int} SAB:${b.sab} CAR:${b.car}`
@@ -1100,11 +1132,9 @@ if (window.PainelReferenceLoaded) {
 
     // Verifica se a categoria corresponde ao formulário
     if (entity.categoria !== formType) {
-      const confirmCopy = confirm(
-        `⚠️ Você está tentando copiar uma ${entity.categoria} para o formulário de ${formType}.\n\n` +
-        `Isso pode resultar em campos incompatíveis. Deseja continuar mesmo assim?`
-      );
-      if (!confirmCopy) return;
+      console.log(`❌ [INCOMPATÍVEL] Tentativa de copiar ${entity.categoria} para formulário de ${formType}`);
+      showErrorFeedback(form, `Somente fichas compatíveis`, `Você está no formulário de ${formType}, mas tentou copiar dados de ${entity.categoria}`);
+      return;
     }
 
     let fieldsSet = 0;
@@ -1157,6 +1187,8 @@ if (window.PainelReferenceLoaded) {
     if (setFormValue(form, 'tamanho', e.tamanho)) count++;
     if (setFormValue(form, 'velocidade', e.velocidade)) count++;
     if (setFormValue(form, 'peso_altura', e.peso_altura)) count++;
+    if (setFormValue(form, 'pontos_vida', e.pontos_vida)) count++;
+    if (setFormValue(form, 'classe_armadura', e.classe_armadura)) count++;
     if (setFormValue(form, 'aparencia', e.aparencia)) count++;
     if (setFormValue(form, 'presenca_ambiental', e.presenca_ambiental)) count++;
     if (setFormValue(form, 'localizacao_preferida', e.localizacao_preferida)) count++;
@@ -1448,7 +1480,76 @@ if (window.PainelReferenceLoaded) {
     }
   }
 
-  /* ========== FEEDBACK VISUAL ========== */
+  /* ========== FEEDBACK DE ERRO ========== */
+  function showErrorFeedback(form, title, message) {
+    // Scroll suave até o formulário se disponível
+    if (form) {
+      form.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      
+      // Efeito de destaque de erro no formulário
+      form.style.transition = 'all 0.3s ease';
+      form.style.outline = '3px solid #ff5c5c';
+      form.style.outlineOffset = '5px';
+      
+      setTimeout(() => {
+        form.style.outline = '';
+        form.style.outlineOffset = '';
+      }, 2000);
+    }
+
+    // Cria notificação de erro temporária
+    const notification = document.createElement('div');
+    notification.className = 'copy-feedback error';
+    notification.innerHTML = `
+      <strong>❌ ${title}</strong><br>
+      <small>${message}</small>
+    `;
+    notification.style.cssText = `
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      background: #ff5c5c;
+      color: white;
+      padding: 15px 25px;
+      border-radius: 8px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+      font-weight: bold;
+      font-size: 16px;
+      z-index: 10000;
+      animation: slideInFeedback 0.3s ease-out;
+      line-height: 1.4;
+      max-width: 350px;
+    `;
+
+    // Adiciona animação se ainda não foi criada
+    if (!document.getElementById('copy-feedback-styles')) {
+      const style = document.createElement('style');
+      style.id = 'copy-feedback-styles';
+      style.textContent = `
+        @keyframes slideInFeedback {
+          from { transform: translateX(400px); opacity: 0; }
+          to { transform: translateX(0); opacity: 1; }
+        }
+        @keyframes slideOutFeedback {
+          from { transform: translateX(0); opacity: 1; }
+          to { transform: translateX(400px); opacity: 0; }
+        }
+      `;
+      document.head.appendChild(style);
+    }
+
+    document.body.appendChild(notification);
+
+    // Remove após 4 segundos (tempo maior para leitura)
+    setTimeout(() => {
+      notification.style.animation = 'slideOutFeedback 0.3s ease-in';
+      setTimeout(() => notification.remove(), 300);
+    }, 4000);
+
+    console.log(`❌ [ERRO] ${title}: ${message}`);
+  }
+
+  /* ========== FEEDBACK VISUAL DE SUCESSO ========== */
   function showCopyFeedback(form, fieldsSet) {
     // Scroll suave até o formulário
     if (form) {
@@ -1467,7 +1568,7 @@ if (window.PainelReferenceLoaded) {
 
     // Cria notificação temporária
     const notification = document.createElement('div');
-    notification.className = 'copy-feedback';
+    notification.className = 'copy-feedback success';
     notification.innerHTML = `✅ ${fieldsSet} campos copiados para o formulário!`;
     notification.style.cssText = `
       position: fixed;
@@ -1481,28 +1582,31 @@ if (window.PainelReferenceLoaded) {
       font-weight: bold;
       font-size: 16px;
       z-index: 10000;
-      animation: slideIn 0.3s ease-out;
+      animation: slideInFeedback 0.3s ease-out;
     `;
 
-    // Adiciona animação
-    const style = document.createElement('style');
-    style.textContent = `
-      @keyframes slideIn {
-        from { transform: translateX(400px); opacity: 0; }
-        to { transform: translateX(0); opacity: 1; }
-      }
-      @keyframes slideOut {
-        from { transform: translateX(0); opacity: 1; }
-        to { transform: translateX(400px); opacity: 0; }
-      }
-    `;
-    document.head.appendChild(style);
+    // Adiciona animação se ainda não foi criada
+    if (!document.getElementById('copy-feedback-styles')) {
+      const style = document.createElement('style');
+      style.id = 'copy-feedback-styles';
+      style.textContent = `
+        @keyframes slideInFeedback {
+          from { transform: translateX(400px); opacity: 0; }
+          to { transform: translateX(0); opacity: 1; }
+        }
+        @keyframes slideOutFeedback {
+          from { transform: translateX(0); opacity: 1; }
+          to { transform: translateX(400px); opacity: 0; }
+        }
+      `;
+      document.head.appendChild(style);
+    }
 
     document.body.appendChild(notification);
 
     // Remove após 3 segundos
     setTimeout(() => {
-      notification.style.animation = 'slideOut 0.3s ease-in';
+      notification.style.animation = 'slideOutFeedback 0.3s ease-in';
       setTimeout(() => notification.remove(), 300);
     }, 3000);
 
@@ -1593,13 +1697,26 @@ if (window.PainelReferenceLoaded) {
 
   /* ========== INIT ========== */
   function init() {
-    store.filtered = store.entities;
+    console.log("🎯 [Painel Reference] Aguardando dados da API...");
+    store.filtered = store.entities; // Inicializa vazio
     updateDynamicFilters('todos'); // Inicializa filtros dinâmicos
-    filterCreatures();
     setViewMode("compact");
-    renderList();
-    updateView();
+    updateView(); // Mostra interface mesmo sem dados
+    
+    // Verifica se os dados já foram carregados
+    if (window.REFERENCE_DATABASE && Object.keys(window.REFERENCE_DATABASE).length > 0) {
+      console.log("📡 [Painel Reference] Dados da API já disponíveis, carregando...");
+      REFERENCE_DATA = window.REFERENCE_DATABASE;
+      updateEntitiesFromAPI();
+    }
   }
+
+  // Escuta o evento de carregamento dos dados da API
+  window.addEventListener('dadosCarregados', function(event) {
+    console.log("🎉 [Painel Reference] Dados da API recebidos!");
+    REFERENCE_DATA = event.detail;
+    updateEntitiesFromAPI();
+  });
 
   init();
 
