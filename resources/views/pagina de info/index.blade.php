@@ -1,10 +1,13 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-br" data-theme="{{ data_get(session('user'), 'dark_mode', false) ? 'dark' : 'light' }}" data-dark-mode="{{ data_get(session('user'), 'dark_mode', false) ? 'true' : 'false' }}" data-authenticated="{{ session('user') ? 'true' : 'false' }}">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Circuito RPG — Sistema de RPG Digital</title>
-  <link rel="stylesheet" href="{{ asset('css/pagina de info/pagina_informacao.css') }}">
+  <meta name="csrf-token" content="{{ csrf_token() }}">
+  <title>Broken Forge — Plataforma de RPG</title>
+  <!-- <link rel="stylesheet" href="{{ asset('css/pagina de info/pagina_informacao_escuro.css') }}"> -->
+  <link rel="stylesheet" href="{{ asset('css/pagina de info/' . (data_get(session('user'), 'dark_mode', false) ? 'pagina_informacao_escuro.css' : 'pagina_informacao_claro.css')) }}">
+  <link rel="stylesheet" href="{{ asset('css/theme-toggle/' . (data_get(session('user'), 'dark_mode', false) ? '_escuro.css' : '_claro.css')) }}">
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
@@ -17,16 +20,30 @@
 <nav class="nav-hud">
   <div class="nav-brand">
     <span class="brand-icon">◆</span>
-    <span class="brand-text">CIRCUITO<span class="accent">RPG</span></span>
+    <span class="brand-text">BROKEN<span class="accent">FORGE</span></span>
   </div>
   <div class="nav-links">
     <a href="{{ route('informacoes') }}" class="nav-link">Início</a>
     <a href="{{ route('info.autores') }}" class="nav-link">Sobre autores</a>
     <a href="{{ route('fichaoffline') }}" class="nav-link">Serviços</a>
+    <!-- Apenas visual por enquanto; a troca de tema será implementada depois. -->
+    <button class="theme-toggle" id="themeToggle" type="button" aria-label="Trocar tema">
+      <span class="theme-toggle-icon" aria-hidden="true">☾</span>
+      <span class="theme-toggle-copy">Trocar tema</span>
+    </button>
   </div>
   <div class="nav-actions">
-    <a href="{{ route('login') }}" class="nav-btn">Login</a>
-    <a href="{{ route('register') }}" class="nav-btn">Cadastro</a>
+    @if (session('user'))
+      <span class="nav-link nav-user">Olá, {{ data_get(session('user'), 'name') }}</span>
+      <a href="{{ route('opcoes') }}" class="nav-link">Opções</a>
+      <form action="{{ route('logout') }}" method="POST">
+        @csrf
+        <button type="submit" class="nav-link nav-logout">Sair</button>
+      </form>
+    @else
+      <a href="{{ route('login') }}" class="nav-link">Entrar</a>
+      <a href="{{ route('register') }}" class="nav-link">Cadastrar</a>
+    @endif
   </div>
   <div class="nav-mobile-toggle" id="navToggle">
     <span></span><span></span><span></span>
@@ -60,19 +77,19 @@
   <div class="hero-content">
     <div class="hero-badge">
       <span class="badge-icon">⚔</span>
-      PLATAFORMA DE RPG DE MESA
+      A FORJA DIGITAL PARA RPG
       <span class="badge-icon">⚔</span>
     </div>
     
     <h1 class="hero-title">
-      <span class="line-1">CIRCUITO</span>
-      <span class="line-2">RPG</span>
-      <span class="title-tagline">Sua Mesa. Seu Mundo. Digitalizado.</span>
+      <span class="line-1">Broken</span>
+      <span class="line-2">Forge</span>
+      <span class="title-tagline">Uma forja quebrada ou Um mundo para reconstruir.</span>
     </h1>
     
     <p class="hero-subtitle">
-      Uma plataforma completa para suas aventuras de RPG de mesa. <br>
-      Seja você um mestre experiente ou alguém descobrindo esse universo, aqui você encontra tudo para criar, organizar e jogar suas campanhas.
+      O Broken Forge é uma plataforma completa para criar, organizar e simular suas aventuras de RPG de mesa. <br>
+      Aqui, mestres e jogadores encontram as ferramentas necessárias para reconstruir seus mundos e dar vida às suas campanhas.
     </p>
     
     <div class="hero-cta">
@@ -104,8 +121,8 @@
       </div>
       <div class="portal-core">
         <div class="hero-image-slider">
-          <img src="{{ asset('imagens/sobre-projeto.jpg') }}" alt="Circuito RPG" class="hero-image slide-img active">
-          <img src="{{ asset('imagens/your-banner-image.jpg') }}" alt="Circuito RPG" class="hero-image slide-img">
+          <img src="{{ asset('imagens/sobre-projeto.jpg') }}" alt="Broken Forge" class="hero-image slide-img active">
+          <img src="{{ asset('imagens/your-banner-image.jpg') }}" alt="Broken Forge" class="hero-image slide-img">
         </div>
         <div class="portal-glow"></div>
       </div>
@@ -123,7 +140,7 @@
   <div class="objetivo-grid">
     <div class="objetivo-image">
       <div class="image-frame">
-        <img src="{{ asset('imagens/imagem.png') }}" alt="Sistema Circuito RPG" class="objetivo-img">
+        <img src="{{ asset('imagens/imagem.png') }}" alt="Sistema Broken Forge" class="objetivo-img">
         <div class="image-scanline"></div>
       </div>
     </div>
@@ -144,9 +161,9 @@
             <line x1="18" y1="12" x2="22" y2="12"/>
           </svg>
         </div>
-        <h3>Centralização Total</h3>
+        <h3>A Forja Quebrada</h3>
         <p>
-          O <strong>Circuito RPG</strong> foi projetado para unificar a criação, organização e simulação de campanhas de RPG em uma única plataforma digital estruturada e de alto desempenho.
+          O <strong>Broken Forge</strong> representa uma forja que precisa ser reconstruída. Assim como uma forja serve para criar e transformar, o sistema reúne criação, organização e simulação de campanhas de RPG em uma única plataforma digital.
         </p>
       </div>
     </div>
@@ -408,10 +425,10 @@
   <div class="footer-content">
     <div class="footer-brand">
       <span class="brand-icon">◆</span>
-      <span>CIRCUITO<span class="accent">RPG</span></span>
+      <span>BROKEN<span class="accent">FORGE</span></span>
     </div>
     <div class="footer-copy">
-      © {{ date('Y') }} Circuito RPG — Todos os direitos reservados.
+      © {{ date('Y') }} Broken Forge — Todos os direitos reservados.
     </div>
     <div class="footer-links">
       <a href="{{ route('informacoes') }}">Início</a>
@@ -424,6 +441,7 @@
 
 <!-- ========== SCRIPTS ========== -->
 <script src="{{ asset('js/pagina de info/pagina_informacao.js') }}"></script>
+<script src="{{ asset('js/thema/thema.js') }}"></script>
 
 </body>
 </html>

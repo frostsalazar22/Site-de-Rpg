@@ -4,6 +4,8 @@ namespace Tests\Feature;
 
 use Tests\TestCase;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Facades\Storage;
 use App\Models\User;
 use App\Models\Criatura;
 use App\Models\Personagem;
@@ -47,7 +49,10 @@ class CrudFichasTest extends TestCase
      */
     private function createUser(): User
     {
-        return User::factory()->create(['id' => 1]);
+        return User::factory()->create([
+            'id' => 1,
+            'username' => 'usuario_teste',
+        ]);
     }
 
     // ==========================================
@@ -733,6 +738,56 @@ class CrudFichasTest extends TestCase
 
         $response->assertStatus(200);
         $response->assertSee('REGISTRAR HABILIDADE');
+    }
+
+    /**
+     * Testa se consegue criar uma habilidade com imagem e salvar o caminho corretamente
+     */
+    public function test_criar_habilidade_com_imagem_salva_caminho(): void
+    {
+        $this->createUser();
+        Storage::fake('public');
+
+        $response = $this->withSession($this->getUserSession())
+            ->post(route('habilidades.store'), [
+                'nome' => 'Fúria do Bárbaro',
+                'tipo' => 'Ativa',
+                'imagem_tipo' => 'arquivo',
+                'imagem_upload' => UploadedFile::fake()->image('habilidade.jpg'),
+            ]);
+
+        $response->assertRedirect(route('biblioteca.lista', 'habilidade'));
+        $this->assertDatabaseHas('habilidades', [
+            'nome' => 'Fúria do Bárbaro',
+            'imagem_tipo' => 'arquivo',
+        ]);
+        $this->assertDatabaseHas('habilidades', [
+            'nome' => 'Fúria do Bárbaro',
+        ]);
+        $this->assertNotNull(Habilidade::where('nome', 'Fúria do Bárbaro')->first()->imagem_valor ?? null);
+    }
+
+    /**
+     * Testa se consegue criar uma habilidade com link de imagem e salvar a URL corretamente
+     */
+    public function test_criar_habilidade_com_link_de_imagem_salva_url(): void
+    {
+        $this->createUser();
+
+        $response = $this->withSession($this->getUserSession())
+            ->post(route('habilidades.store'), [
+                'nome' => 'Lâmina de Sombra',
+                'tipo' => 'Ativa',
+                'imagem_tipo' => 'url',
+                'imagem_link' => 'https://exemplo.com/imagem-habilidade.jpg',
+            ]);
+
+        $response->assertRedirect(route('biblioteca.lista', 'habilidade'));
+        $this->assertDatabaseHas('habilidades', [
+            'nome' => 'Lâmina de Sombra',
+            'imagem_tipo' => 'url',
+            'imagem_valor' => 'https://exemplo.com/imagem-habilidade.jpg',
+        ]);
     }
 
     /**

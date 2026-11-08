@@ -1,3 +1,5 @@
+> Atualização de salas: consulte **LEIA-ME-ATUALIZACAO-SESSOES.md** para mapa vazio, código obrigatório e escolha Local/Rede no iniciador.
+
 # 🌟 Projeto Site de RPG — Enciclopédia Interativa
 
 Enciclopédia interativa para campanhas de RPG, desenvolvida com **Laravel**, focada em organização de conteúdo, gestão de entidades e um **Simulador de Sessões** integrado.
@@ -93,25 +95,127 @@ Algumas páginas encontram-se em estágio **beta**, já estilizadas e com conte�
 
 ---
 
-## 🚀 Como rodar o projeto localmente
+## 🚀 Como rodar o projeto
 
-Caso você tenha acabado de clonar este repositório, siga os passos abaixo para configurar o ambiente:
+### 1. Preparar o projeto pela primeira vez
 
-### 1 Instale as dependências do PHP
+Caso você tenha acabado de clonar este repositório, siga estes passos no computador que funcionará como servidor:
+
+### Pré-requisitos (Laravel Herd)
+- Instale e abra o **Laravel Herd**
+- Garanta que o Herd esteja com **PHP** e **Composer** ativos
+
+### Instale as dependências do projeto
+```bash
 composer install
+```
 
-### 2 Configure o arquivo `.env`
-Copie o arquivo de exemplo e edite as informações do banco de dados conforme necessário:
+### Configure o arquivo de ambiente
+Se ainda nao existir, copie o arquivo de exemplo:
+
+No Linux/macOS:
+```bash
 cp .env.example .env
+```
 
-### 3 Gere a chave da aplicação
+No Windows PowerShell:
+```powershell
+Copy-Item .env.example .env
+```
+
+### Gere a chave da aplicação
+```bash
 php artisan key:generate
+```
 
-### 4 Execute as migrações para criar as tabelas no banco "tem que estar com o xammp ativo"
+### Configure o banco local
+O Laravel Herd executa o PHP/Laravel, enquanto o MySQL deve ser iniciado pelo
+**DBngin**. O projeto usa a base **`TCC`** em `127.0.0.1:3306`, com o usuário
+`root`, conforme o arquivo `.env`.
+
+Antes de migrar, inicie o serviço MySQL no DBngin e crie a base `TCC` pelo
+HeidiSQL caso ela ainda não exista. Se o DBngin estiver usando outra porta ou
+credenciais, ajuste `DB_PORT`, `DB_USERNAME` e `DB_PASSWORD` no `.env` para que
+os dados sejam os mesmos usados na conexão do HeidiSQL.
+
+### Rode as migrações
+```bash
 php artisan migrate
+```
 
-### 5 Inicie o servidor local
+No Windows, também é possível executar `MIGRAR_BANCO.bat`; ele limpa o cache de
+configuração e aplica as migrations exclusivamente no MySQL definido no `.env`.
+
+### 2. Iniciar o servidor e abrir a página correta
+
+No Windows, dentro da pasta `Site-de-Rpg-Parte-html`, execute:
+
+```powershell
+php artisan serve --host=0.0.0.0 --port=8000
+```
+
+Esse comando mantém o servidor ativo para outros computadores da mesma rede. Ele não deve abrir a Arena diretamente: a página inicial é acessada em `http://localhost:8000` e o usuário chega à Arena somente depois de escolher o perfil e entrar em uma sessão.
+
+Para iniciar e abrir automaticamente a página inicial no computador servidor, dê duplo clique no arquivo `INICIAR_SERVIDOR_REDE.bat`.
+
+> Mantenha a janela do terminal aberta enquanto o sistema estiver sendo usado. Para encerrar o servidor, pressione `Ctrl+C` nessa janela.
+
+### 3. Descobrir o IP do computador servidor
+
+No computador que está executando o comando, abra o PowerShell e execute:
+
+```powershell
+ipconfig
+```
+
+Procure o adaptador conectado à rede e copie o valor de **Endereço IPv4**, por exemplo `192.168.1.25`. Não use `127.0.0.1` ou `localhost` nos outros computadores, pois esses endereços apontam para o próprio computador de quem está acessando.
+
+### 4. Acessar a partir de outro computador
+
+1. Conecte todos os computadores à mesma rede Wi-Fi ou cabo de rede.
+2. Deixe o servidor rodando no computador principal.
+3. No outro computador, abra o navegador e digite:
+
+```text
+http://IP_DO_SERVIDOR:8000
+```
+
+Exemplo:
+
+```text
+http://192.168.1.25:8000
+```
+
+Todos devem começar pela página inicial. Depois, cada pessoa escolhe seu perfil, entra na mesma sessão e abre a Arena. Os jogadores aparecem na aba **Configurações > Sessão** automaticamente.
+
+### 5. Se aparecer “não é possível acessar este site”
+
+Verifique na ordem:
+
+1. Confirme que o servidor está rodando e que a janela do `artisan serve` continua aberta.
+2. No próprio computador servidor, teste `http://localhost:8000`.
+3. Nos outros computadores, use o IPv4 correto com `:8000`, por exemplo `http://192.168.1.25:8000`.
+4. Confirme que os computadores estão na mesma rede. Redes de visitante podem impedir a comunicação entre máquinas.
+5. Quando o Windows Firewall perguntar, permita o PHP nas redes **Privada**. Se a pergunta não aparecer, abra “Firewall e proteção de rede”, permita o aplicativo PHP na rede privada ou crie uma regra de entrada TCP para a porta `8000`.
+6. Teste temporariamente outra porta se necessário:
+
+```powershell
+php artisan serve --host=0.0.0.0 --port=8080
+```
+
+Nesse caso, os acessos deverão usar `http://IP_DO_SERVIDOR:8080`.
+
+### Execução somente no próprio computador
+
+Use uma destas opções quando não precisar compartilhar com outros computadores:
+
+```bash
 php artisan serve
+```
+
+```bash
+php -S localhost:8020 -t public
+```
 
 ### 6 (Opcional) Configurar Exportação de PDF
 
@@ -152,7 +256,7 @@ npm --version
 
 * Laravel
 * PHP
-* XAMPP
+* Laravel Herd
 * HTML
 * CSS
 * JavaScript

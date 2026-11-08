@@ -1,0 +1,34 @@
+/* Fundo do painel esquerdo */
+.panel-menu {
+	background: #ffffff;
+	color: #241017;
+}
+
+/* Header */
+.menu-header { margin-bottom: 28px; }
+
+.menu-title { margin: 0; font-size: 18px; letter-spacing: 0.08em; text-transform: uppercase; color: #241017; }
+
+.menu-subtitle { margin-top: 4px; font-size: 12px; color: #735560; }
+
+/* Lista */
+.menu-lista { display: flex; flex-direction: column; gap: 18px; }
+
+/* Seção */
+.menu-section { display: flex; flex-direction: column; gap: 6px; }
+
+.menu-section-title { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: #96707a; margin-bottom: 6px; }
+
+/* Links */
+.menu-link { display: block; padding: 10px 12px; text-decoration: none; color: #735560; font-size: 14px; border-radius: 6px; transition: background 0.2s ease, color 0.2s ease; }
+
+/* Hover sutil */
+.menu-link:hover { background: rgba(179, 18, 45, 0.07); color: #241017; }
+
+/* Ativo */
+.menu-link.ativo { background: linear-gradient(   90deg,   rgba(179, 18, 45, 0.14),   rgba(179, 18, 45, 0.05) ); color: #241017; border-left: 3px solid #b3122d; padding-left: 9px; /* compensa a borda */ cursor: default; }
+
+/* Botão voltar */
+.menu-link-back { color: #735560; font-size: 13px; }
+
+.menu-link-back:hover { color: #241017; }

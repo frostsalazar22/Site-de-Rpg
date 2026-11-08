@@ -924,6 +924,13 @@ a {
   font-weight: 800;
   color: var(--text);
 }
+/* Quando o valor e um texto longo (ex.: bonus), reduz a tipografia para nao estourar o card */
+.stat-tile--long strong {
+  font-size: 18px;
+  line-height: 1.35;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
 
 .stat-tile .cyan-text {
   color: var(--cyan);

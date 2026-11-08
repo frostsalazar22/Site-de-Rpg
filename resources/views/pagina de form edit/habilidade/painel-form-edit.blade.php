@@ -33,13 +33,13 @@
       <!-- UPLOAD DE IMAGEM -->
       <div class="form-row image-upload" id="imagem-upload">
         <label>Enviar Imagem:</label>
-        <input type="file" name="imagem_arquivo" accept="image/*">
+        <input type="file" name="imagem_upload" accept="image/*">
       </div>
 
       <!-- LINK DE IMAGEM -->
       <div class="form-row image-link hidden" id="imagem-link">
         <label>Link da Imagem:</label>
-        <input type="url" name="imagem_url" placeholder="https://exemplo.com/imagem.png" value="{{ old('imagem_url', $habilidade->imagem_tipo === 'url' ? $habilidade->imagem_valor : '') }}">
+        <input type="url" name="imagem_link" placeholder="https://exemplo.com/imagem.png" value="{{ old('imagem_link', $habilidade->imagem_tipo === 'url' ? $habilidade->imagem_valor : '') }}">
       </div>
 
       <div class="form-row">

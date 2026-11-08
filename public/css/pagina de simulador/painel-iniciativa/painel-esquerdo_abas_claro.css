@@ -1,0 +1,575 @@
+.left-summary-card {
+	background: var(--bg-card);
+	border: 1px solid var(--border);
+	border-radius: 10px;
+	padding: 12px;
+	margin-bottom: 8px;
+}
+
+.left-summary-card.danger {
+	border-color: var(--danger);
+	background: rgba(180, 35, 53, 0.08);
+}
+
+.left-summary-title {
+	font-size: 11px;
+	text-transform: uppercase;
+	color: var(--text-secondary);
+	letter-spacing: 0.8px;
+	margin-bottom: 8px;
+}
+
+.left-summary-value {
+	font-size: 24px;
+	font-weight: 700;
+	line-height: 1;
+	margin-bottom: 6px;
+}
+
+.left-list {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+}
+
+.left-list-item {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	background: var(--bg-card);
+	border: 1px solid var(--border);
+	border-radius: 8px;
+	padding: 10px;
+}
+
+.left-list-item i {
+	color: var(--accent);
+	width: 16px;
+	text-align: center;
+}
+
+.left-list-item div {
+	display: flex;
+	flex-direction: column;
+	gap: 2px;
+}
+
+.left-list-item strong {
+	font-size: 13px;
+}
+
+.left-list-item span {
+	font-size: 11px;
+	color: var(--text-secondary);
+}
+
+.left-summary-grid {
+	display: grid;
+	grid-template-columns: repeat(2, 1fr);
+	gap: 8px;
+}
+
+.left-mini {
+	border: 1px solid var(--border);
+	border-radius: 8px;
+	background: var(--bg-card);
+	padding: 10px;
+}
+
+.left-mini span {
+	font-size: 11px;
+	color: var(--text-secondary);
+}
+
+.left-mini strong {
+	display: block;
+	margin-top: 6px;
+	font-size: 18px;
+}
+
+.left-initiative-active {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+}
+
+.left-token {
+	width: 34px;
+	height: 34px;
+	border-radius: 50%;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	font-weight: 700;
+	background: var(--accent-dim);
+	color: var(--accent);
+	border: 1px solid var(--accent);
+}
+
+.left-track {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+}
+
+.left-track-item {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	padding: 8px 10px;
+	border-radius: 8px;
+	border: 1px solid var(--border);
+	background: var(--bg-card);
+}
+
+.left-track-item.active {
+	border-color: var(--accent);
+	background: var(--accent-dim);
+}
+
+.left-track-item span {
+	display: inline-flex;
+	width: 24px;
+	justify-content: center;
+	color: var(--text-secondary);
+	font-size: 12px;
+}
+
+.left-inline-actions {
+	display: flex;
+	gap: 8px;
+	margin-top: 12px;
+}
+
+.left-inline-actions .btn-sm {
+	flex: 1;
+}
+
+/* Ajuste estrutural do painel esquerdo para comportar os layouts internos */
+#panel-left {
+	width: clamp(420px, 34vw, 560px);
+	max-width: calc(100vw - 112px);
+}
+
+#panel-left-sections {
+	height: 100%;
+}
+
+#panel-left-sections .panel-section {
+	height: 100%;
+	display: flex;
+	flex-direction: column;
+}
+
+@media (max-width: 1180px) {
+	#panel-left {
+		width: clamp(360px, 42vw, 500px);
+	}
+}
+
+@media (max-width: 900px) {
+	#panel-left {
+		width: min(92vw, 440px);
+		max-width: calc(100vw - 56px);
+	}
+}
+
+
+/* ============================================================
+   Normalização final do shell depois dos CSS de páginas antigas
+   ============================================================ */
+html, body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+}
+body {
+  display: block !important;
+  background:
+    radial-gradient(circle at top left, rgba(0, 71, 171, 0.1), transparent 34%),
+    radial-gradient(circle at top right, rgba(109, 60, 181, 0.08), transparent 34%),
+    linear-gradient(180deg, #0047AB 0%, #0047AB 100%) !important;
+}
+
+/* ============================================================
+   PAINEL ESQUERDO + CORREÇÃO DAS ABAS
+   ============================================================ */
+.sidebar-left {
+  position: fixed;
+  z-index: 18;
+  top: 0;
+  left: 0;
+  width: 64px;
+  height: 100vh;
+  padding: 16px 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  border-right: 1px solid var(--border-subtle);
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(14px);
+}
+.sidebar-logo {
+  width: 42px;
+  height: 42px;
+  border-radius: 16px;
+  display: grid;
+  place-items: center;
+  color: var(--accent);
+  background: rgba(0, 71, 171, 0.13);
+  border: 1px solid rgba(0, 71, 171, 0.35);
+  margin-bottom: 8px;
+}
+.sidebar-divider {
+  width: 32px;
+  height: 1px;
+  background: var(--border-subtle);
+  margin: 4px 0;
+}
+.panel-left {
+  position: fixed;
+  z-index: 17;
+  top: 14px;
+  left: 76px;
+  bottom: 14px;
+  width: clamp(420px, 36vw, 620px);
+  max-width: calc(100vw - 112px);
+  transform: translateX(-112%);
+  opacity: 0;
+  pointer-events: none;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.96);
+  box-shadow: var(--shadow);
+  transition: transform .22s ease, opacity .22s ease;
+}
+.panel-left.open { transform: translateX(0); opacity: 1; pointer-events: auto; }
+#panel-left-sections { height: 100%; min-height: 0; }
+#panel-left-sections .panel-section {
+  height: 100%;
+  min-height: 0;
+  display: none;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* Padroniza os 3 painéis da esquerda para o mesmo tamanho no shell principal. */
+#content-iniciativa .initiative-panel,
+#content-inimigos-left .enemy-panel,
+#content-personagens .char-panel {
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  height: 100% !important;
+  border-right: none !important;
+}
+
+/* A correção principal: as abas internas agora funcionam dentro do painel lateral,
+   com barra horizontal rolável e conteúdo isolado por seção. */
+.panel-left .left-tabs-menu {
+  position: static !important;
+  display: flex !important;
+  grid-template-columns: none !important;
+  gap: 8px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 9px;
+  margin: 0 0 14px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.92);
+  scroll-snap-type: x proximity;
+}
+.panel-left .left-tab-button {
+  flex: 0 0 auto;
+  min-width: max-content;
+  padding: 10px 13px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  background: rgba(228, 238, 250, 0.90);
+  color: var(--muted);
+  text-align: center;
+  white-space: nowrap;
+  font-weight: 800;
+  transition: transform .16s ease, border-color .16s ease, background .16s ease, color .16s ease;
+  scroll-snap-align: start;
+}
+.panel-left .left-tab-button:hover {
+  color: var(--text-primary);
+  transform: translateY(-1px);
+  border-color: rgba(0, 71, 171, 0.34);
+}
+.panel-left .left-tab-button.active {
+  color: var(--text-primary);
+  border-color: var(--border-strong);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.92), rgba(228, 238, 250, 0.95));
+  box-shadow: 0 0 18px rgba(0, 71, 171, 0.12);
+}
+.panel-left .left-tabs-content {
+  min-height: 0 !important;
+}
+.panel-left .left-tab-panel { display: none; }
+.panel-left .left-tab-panel.active { display: block; }
+
+/* Ajustes para os cards ficarem corretos em painel estreito. */
+.panel-left .left-quick-overview,
+.panel-left .left-mini-stats-row,
+.panel-left .left-grid.left-four-columns,
+.panel-left .four-columns {
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+}
+.panel-left .left-enemy-layout,
+.panel-left .left-character-layout {
+  grid-template-columns: 1fr !important;
+}
+.panel-left .left-enemy-list,
+.panel-left .left-character-list {
+  max-height: none;
+}
+.panel-left textarea {
+  width: 100%;
+  min-height: 140px;
+  resize: vertical;
+}
+
+/* Melhora a distribuicao das sub-abas para caber no painel integrado. */
+#content-inimigos-left .enemy-tabs,
+#content-personagens .char-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  overflow-x: visible;
+  padding-bottom: 0;
+}
+
+#content-inimigos-left .enemy-tab,
+#content-personagens .char-tab {
+  flex: 1 1 calc(33.333% - 6px);
+  min-width: 88px;
+  text-align: center;
+}
+
+/* Painel de iniciativa adaptado para abrir como aba lateral, não como página inteira. */
+#content-iniciativa .panel-header { justify-content: flex-start; }
+#content-iniciativa .entity-card { align-items: stretch; flex-wrap: nowrap; }
+#content-iniciativa .entity-image {
+  flex: 0 0 120px;
+  width: 120px;
+  min-height: 170px;
+  align-self: stretch;
+}
+#content-iniciativa .entity-image img {
+  width: 100%;
+  height: 100%;
+  min-height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+#content-iniciativa .main-area,
+#content-iniciativa .main-layout,
+#content-iniciativa .top-menu { all: unset; }
+#content-iniciativa .panel-footer { position: relative; }
+
+@media (max-width: 520px) {
+  #content-iniciativa .entity-card { flex-wrap: wrap; }
+  #content-iniciativa .entity-image {
+    flex-basis: 100%;
+    width: 100%;
+    height: 220px;
+    min-height: 220px;
+  }
+}
+
+@media (max-width: 900px) {
+  .sidebar-left { width: 56px; }
+  .panel-left {
+    left: 64px;
+    width: min(86vw, 460px);
+    max-width: calc(100vw - 72px);
+  }
+  .panel-left .left-quick-overview,
+  .panel-left .left-mini-stats-row,
+  .panel-left .left-grid.left-four-columns,
+  .panel-left .four-columns {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+/* Ícone oficial do projeto no topo da barra esquerda */
+.sidebar-logo img {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+  border-radius: 12px;
+}
+
+/* Botão/avatar da ficha pessoal na barra esquerda */
+.sidebar-left .profile-icon-btn {
+  padding: 0;
+  overflow: visible;
+  text-decoration: none;
+}
+
+.sidebar-left .sidebar-profile-avatar {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: block;
+  border: 2px solid var(--accent);
+  box-shadow: 0 0 10px rgba(0, 71, 171, 0.35);
+  overflow: hidden;
+  background: #0047AB;
+}
+
+.sidebar-left .sidebar-profile-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.sidebar-left .sidebar-profile-avatar .avatar-status {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  border: 2px solid #0047AB;
+  background: var(--success, #167A4B);
+}
+
+.sidebar-left .profile-icon-btn:hover .sidebar-profile-avatar,
+.sidebar-left .profile-icon-btn.active .sidebar-profile-avatar {
+  transform: scale(1.06);
+  box-shadow: 0 0 16px rgba(0, 71, 171, 0.65);
+}
+
+/* ============================================================
+   FIX: CARD ATIVO COM TAMANHO PADRÃO
+   Mantém o bloco da entidade ativa sempre na mesma altura, mesmo
+   quando o personagem possui/ não possui mana ou status diferentes.
+   ============================================================ */
+:root {
+  --initiative-active-card-height: 248px;
+  --initiative-active-image-width: 120px;
+  --initiative-info-gap: 8px;
+}
+
+.active-entity {
+  flex: 0 0 auto;
+}
+
+.entity-card {
+  height: var(--initiative-active-card-height);
+  min-height: var(--initiative-active-card-height);
+  max-height: var(--initiative-active-card-height);
+  display: flex;
+  align-items: stretch;
+  gap: 16px;
+  overflow: visible;
+}
+
+.entity-image {
+  flex: 0 0 var(--initiative-active-image-width);
+  width: var(--initiative-active-image-width);
+  height: 100%;
+  min-height: 0;
+  max-height: 100%;
+  align-self: stretch;
+}
+
+.entity-image img {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: cover;
+  object-position: center;
+}
+
+.entity-info {
+  height: 100%;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--initiative-info-gap);
+  overflow: visible;
+}
+
+.entity-header {
+  flex: 0 0 38px;
+  min-height: 38px;
+  max-height: 38px;
+  overflow: hidden;
+}
+
+.resource-bar {
+  flex: 0 0 26px;
+  min-height: 26px;
+  max-height: 26px;
+}
+
+.resource-bar.resource-placeholder {
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.attributes-strip {
+  flex: 0 0 28px;
+  min-height: 28px;
+  max-height: 28px;
+  overflow: hidden;
+  align-content: flex-start;
+}
+
+.attr-chip {
+  min-height: 24px;
+}
+
+.status-list {
+  flex: 0 0 42px;
+  min-height: 42px;
+  max-height: 42px;
+  overflow: visible;
+}
+
+.status-list > div {
+  min-height: 42px;
+}
+
+.status-tag {
+  min-height: 42px;
+  max-height: 42px;
+  overflow: hidden;
+}
+
+.status-tag > span:not(.status-desc) {
+  white-space: nowrap;
+}
+
+.status-tag .status-desc {
+  white-space: normal;
+}
+
+@media (max-width: 520px) {
+  :root {
+    --initiative-active-card-height: auto;
+  }
+
+  .entity-card {
+    height: auto;
+    min-height: 0;
+    max-height: none;
+  }
+
+  .entity-image {
+    height: 220px;
+    min-height: 220px;
+    max-height: 220px;
+  }
+}
+

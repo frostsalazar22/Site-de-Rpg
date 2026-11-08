@@ -1,58 +1,93 @@
-<link rel="stylesheet" href="{{ asset('css/pagina de biblioteca/menu.css') }}">
+<link rel="stylesheet" href="{{ asset('css/pagina de biblioteca/' . (data_get(session('user'), 'dark_mode', false) ? 'menu_escuro.css' : 'menu_claro.css')) }}">
+<link rel="stylesheet" href="{{ asset('css/theme-toggle/' . (data_get(session('user'), 'dark_mode', false) ? '_escuro.css' : '_claro.css')) }}">
+
+
+<!-- 
+<link rel="stylesheet" href="{{ asset('css/pagina de biblioteca/menu_claro.css') }}">
+-->
+
+<!-- 
+<link rel="stylesheet" href="{{ asset('css/pagina de biblioteca/menu_escuro.css') }}">
+-->
+
+
+
 
 <aside class="menu-lateral">
 
   <div class="menu-content">
 
- <a href="{{ route('opcoes') }}" class="menu-link" 
- style="text-decoration: none; display: block; width: 100%;">Voltar</a>
+  <a href="{{ route('opcoes') }}" class="menu-link menu-back">
+    <span aria-hidden="true">←</span>
+    <span>Voltar</span>
+  </a>
 
-
-  <h2>Guia RPG</h2>
+  <div class="menu-brand">
+    <span class="menu-brand-mark" aria-hidden="true">✦</span>
+    <h2>Guia RPG</h2>
+    <span class="menu-brand-subtitle">Biblioteca de entidades</span>
+  </div>
 
     <!-- MODO DE VISUALIZAÇÃO (DROPDOWN) -->
     <div class="view-dropdown">
-      <button class="view-dropdown-trigger" id="viewDropdownToggle">
-        Visualização
+      <button class="view-dropdown-trigger" id="viewDropdownToggle" type="button" aria-expanded="false" aria-controls="viewDropdown">
+        <span class="view-dropdown-label">Visualização: <strong id="viewModeLabel">Base</strong></span>
         <span class="arrow">▾</span>
       </button>
 
       <div class="view-dropdown-content" id="viewDropdown">
-        <button class="view-btn active" data-view="grid">⬛ Grid</button>
-        <button class="view-btn" data-view="list">📋 Lista</button>
-        <button class="view-btn" data-view="compact">📦 Compacto</button>
+        <button class="view-btn active" data-view="grid" data-label="Base" data-description="Mostra a descrição da entidade e o ícone que indica o tipo de entidade." title="Mostra a descrição da entidade e o ícone que indica o tipo de entidade." aria-pressed="true">
+          <span class="view-btn-name">⬛ Base</span>
+          <span class="view-btn-description">Descrição e indicador de tipo</span>
+        </button>
+        <button class="view-btn" data-view="list" data-label="Lista" data-description="Mostra as informações mais simples da entidade em formato de lista." title="Mostra as informações mais simples da entidade em formato de lista." aria-pressed="false">
+          <span class="view-btn-name">📋 Lista</span>
+          <span class="view-btn-description">Informações essenciais em lista</span>
+        </button>
+        <button class="view-btn" data-view="compact" data-label="Compacto" data-description="Mostra somente o nome e o ícone que indica o tipo de entidade." title="Mostra somente o nome e o ícone que indica o tipo de entidade." aria-pressed="false">
+          <span class="view-btn-name">📦 Compacto</span>
+          <span class="view-btn-description">Nome e indicador de tipo</span>
+        </button>
       </div>
     </div>
 
     <!-- FILTRO -->
     <label class="filter-label">Filtrar por tipo:</label>
-    <select class="filter-select">
-      <option>Todos</option>
-      <option>Player</option>
-      <option>Equipamento</option>
-      <option>Magia</option>
-      <option>Criatura</option>
+    <select class="filter-select" id="entityFilter" aria-label="Filtrar fichas por tipo">
+      <option value="todos">Todas as entidades</option>
+      <option value="personagem">Personagens</option>
+      <option value="equipamento">Equipamentos</option>
+      <option value="magia">Magias</option>
+      <option value="criatura">Criaturas</option>
+      <option value="habilidade">Habilidades</option>
+      <option value="cenario">Cenários</option>
     </select>
 
     <!-- BUSCA -->
     <label class="filter-label">Buscar:</label>
-    <input class="search-input" placeholder="Ex: Dragão">
+    <input class="search-input" id="entitySearch" type="search" placeholder="Ex: Dragão" autocomplete="off">
 
     <!-- NAVEGAÇÃO -->
     <nav class="menu-lista">
-      <a href="{{ route('biblioteca.create', 'personagem') }}" class="menu-link ativo">Personagens</a>
+      <a href="{{ route('biblioteca.create', 'personagem') }}" class="menu-link" data-entity-link="personagem">Personagens</a>
 
-      <a href="{{ route('biblioteca.create', 'equipamento') }}" class="menu-link">Equipamentos</a>
+      <a href="{{ route('biblioteca.create', 'equipamento') }}" class="menu-link" data-entity-link="equipamento">Equipamentos</a>
 
-      <a href="{{ route('biblioteca.create', 'magia') }}" class="menu-link">Magias</a>
+      <a href="{{ route('biblioteca.create', 'magia') }}" class="menu-link" data-entity-link="magia">Magias</a>
 
-      <a href="{{ route('biblioteca.create', 'criatura') }}" class="menu-link">Criaturas</a>
+      <a href="{{ route('biblioteca.create', 'criatura') }}" class="menu-link" data-entity-link="criatura">Criaturas</a>
 
-      <a href="{{ route('biblioteca.create', 'habilidade') }}" class="menu-link">Habilidades</a>
+      <a href="{{ route('biblioteca.create', 'habilidade') }}" class="menu-link" data-entity-link="habilidade">Habilidades</a>
 
-      <a href="{{ route('biblioteca.create', 'cenario') }}" class="menu-link">Cenários</a>
+      <a href="{{ route('biblioteca.create', 'cenario') }}" class="menu-link" data-entity-link="cenario">Cenários</a>
 
     </nav>
+
+    <!-- Apenas visual por enquanto; a troca de tema será implementada depois. -->
+    <button class="theme-toggle" id="themeToggle" type="button" aria-label="Trocar tema">
+      <span class="theme-toggle-icon" aria-hidden="true">☾</span>
+      <span class="theme-toggle-copy">Trocar tema</span>
+    </button>
 
 
 

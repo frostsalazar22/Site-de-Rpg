@@ -15,6 +15,7 @@ class Habilidade extends Model
         /* =========================
          * IMAGEM
          * ========================= */
+        'tipo_imagem',     // upload | link
         'imagem_tipo',     // arquivo | url
         'imagem_valor',    // caminho do arquivo ou URL
 

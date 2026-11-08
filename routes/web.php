@@ -22,6 +22,7 @@ use App\Http\Controllers\BibliotecaController;
 use App\Http\Controllers\FichaOfflineController;
 use App\Http\Controllers\PdfController;
 use App\Http\Controllers\PreferencesController;
+use App\Http\Controllers\PresenceController;
 
 
 
@@ -64,6 +65,7 @@ Route::post('/2fa/verify', [AuthController::class, 'verify2FA'])->name('verify.2
 
 // Logout
 Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+Route::post('/preferencias/tema', [PreferencesController::class, 'toggleTheme'])->name('preferences.theme');
 
 
 
@@ -93,16 +95,39 @@ Route::prefix('biblioteca')->name('biblioteca.')->group(function () {
 // ========================================
 // SIMULADOR
 // ========================================
-Route::get('/modosimulador', [SimuladorController::class, 'escolherModo'])->name('modosimulador');
-Route::get('/simulador', [SimuladorController::class, 'simulador'])->name('simulador');
-Route::get('/simulador/mestre', [SimuladorController::class, 'mestre'])->name('simulador.mestre');
-Route::get('/simulador/ficha', [SimuladorController::class, 'ficha'])->name('simulador.ficha');
+Route::get('/modosimulador', function () {
+    return view()->file(resource_path('views/pagina de modosimulador/index.blade.php'));
+})->name('modosimulador');
+
+Route::get('/sessao', [SimuladorController::class, 'session'])->name('session.select');
+Route::get('/arena', [SimuladorController::class, 'index'])->name('arena.index');
+Route::post('/arena/session-code', [SimuladorController::class, 'rememberSessionCode'])->name('arena.session-code');
+Route::get('/arena/ficha-pessoal', [\App\Http\Controllers\ArenaPersonalSheetController::class, 'index'])->name('arena.sheet');
+Route::get('/arena/ficha-pessoal/dados', [\App\Http\Controllers\ArenaPersonalSheetController::class, 'show'])->name('arena.sheet.data');
+Route::post('/arena/ficha-pessoal/acoes', [\App\Http\Controllers\ArenaPersonalSheetController::class, 'command'])->name('arena.sheet.command');
+
+// Aliases mantidos para links da versão anterior do seletor de modos.
+Route::get('/simulador', [SimuladorController::class, 'index'])->name('simulador');
+Route::get('/simulador/mestre', function () {
+    return redirect()->route('arena.index', ['role' => 'master']);
+})->name('simulador.mestre');
+
+Route::get('/presenca/salas', [PresenceController::class, 'rooms'])->name('presence.rooms');
+Route::post('/arena/rooms', [\App\Http\Controllers\ArenaRoomController::class, 'create'])->name('arena.rooms.create');
+Route::post('/arena/rooms/join', [\App\Http\Controllers\ArenaRoomController::class, 'join'])->middleware('throttle:20,1')->name('arena.rooms.join');
+Route::post('/arena/rooms/character', [\App\Http\Controllers\ArenaRoomController::class, 'selectCharacter'])->name('arena.rooms.character');
+Route::get('/arena/rooms/characters', [\App\Http\Controllers\ArenaRoomController::class, 'characters'])->name('arena.rooms.characters');
+Route::get('/arena/board', [\App\Http\Controllers\ArenaBoardController::class, 'show'])->name('arena.board');
+Route::post('/arena/board', [\App\Http\Controllers\ArenaBoardController::class, 'command']);
+Route::post('/presenca/heartbeat', [PresenceController::class, 'heartbeat'])->name('presence.heartbeat');
+Route::post('/presenca/leave', [PresenceController::class, 'leave'])->name('presence.leave');
 
 // ========================================
 // PERFIL DO USUÁRIO
 // ========================================
 Route::get('/perfil', [PerfilController::class, 'index'])->name('perfil');
 Route::post('/perfil/atualizar', [PerfilController::class, 'update'])->name('perfil.update');
+Route::post('/perfil/senha', [PerfilController::class, 'updatePassword'])->name('perfil.password.update');
 
 // ========================================
 // PREFERÊNCIAS DO USUÁRIO
@@ -310,3 +335,19 @@ Route::get('/api/criaturas/{id}', function ($id) {
         'descricao' => $criatura->aparencia
     ]);
 })->name('api.criatura');
+
+// Listar as fichas do usuário para o painel da Arena.
+Route::get('/api/fichas-usuario', function () {
+    $user = session('user');
+    if (!$user) {
+        return response()->json(['error' => 'Não autenticado'], 401);
+    }
+
+    $userId = $user['id'];
+
+    return response()->json([
+        'personagem' => \App\Models\Personagem::where('user_id', $userId)->get(),
+        'criatura' => \App\Models\Criatura::where('user_id', $userId)->get(),
+        'equipamento' => \App\Models\Equipamento::where('user_id', $userId)->get(),
+    ]);
+})->name('api.fichas.usuario');

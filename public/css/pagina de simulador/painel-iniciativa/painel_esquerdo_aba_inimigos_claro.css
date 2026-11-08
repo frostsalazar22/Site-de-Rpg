@@ -1,0 +1,230 @@
+/* ============================================================  PAINEL DE INIMIGOS — Arena RPG  Compatível com tema DarkBlue / WhiteRed (variáveis do painel_iniciativa.css)  ============================================================ */
+
+/* ---------- Fallback de variáveis (caso painel_iniciativa.css não esteja carregado) ---------- */
+:root { --bg-base: #F4F8FD; --bg-surface: #FFFFFF; --bg-elevated: #E4EEFA; --bg-card: #FFFFFF; --bg-hover: #E4EEFA; --border-subtle: rgba(11, 27, 51, 0.08); --border-medium: rgba(11, 27, 51, 0.08); --border-strong: rgba(11, 27, 51, 0.1); --accent: #0047AB; --accent-dim: #0047AB; --accent-glow: rgba(0, 71, 171, 0.15); --accent-glow-strong: rgba(0, 71, 171, 0.35); --text-primary: #0B1B33; --text-secondary: #4A5B75; --text-tertiary: #4A5B75; --danger: #B42335; --success: #167A4B; --warning: #8F6206; --radius-sm: 6px; --radius-md: 10px; --radius-lg: 14px; --radius-xl: 18px; --transition-fast: 0.15s cubic-bezier(0.4, 0, 0.2, 1); --transition-base: 0.25s cubic-bezier(0.4, 0, 0.2, 1); --shadow-sm: 0 1px 2px rgba(11, 27, 51, 0.22); --shadow-md: 0 4px 12px rgba(11, 27, 51, 0.22); --shadow-lg: 0 8px 24px rgba(11, 27, 51, 0.22); --shadow-glow: 0 0 20px var(--accent-glow); }
+
+[data-theme="whitered"] { --bg-base: #F4F8FD; --bg-surface: #FFFFFF; --bg-elevated: #E4EEFA; --bg-card: #FFFFFF; --bg-hover: #E4EEFA; --border-subtle: rgba(11, 27, 51, 0.08); --border-medium: rgba(11, 27, 51, 0.1); --border-strong: rgba(11, 27, 51, 0.15); --accent: #0047AB; --accent-dim: #0047AB; --accent-glow: rgba(0, 71, 171, 0.12); --accent-glow-strong: rgba(0, 71, 171, 0.3); --text-primary: #0B1B33; --text-secondary: #4A5B75; --text-tertiary: #4A5B75; --danger: #B42335; --success: #167A4B; --warning: #8F6206; --shadow-sm: 0 1px 2px rgba(11, 27, 51, 0.08); --shadow-md: 0 4px 12px rgba(11, 27, 51, 0.1); --shadow-lg: 0 8px 24px rgba(11, 27, 51, 0.12); --shadow-glow: 0 0 20px var(--accent-glow); }
+
+/* ============================================================  LAYOUT DO PAINEL  ============================================================ */
+.enemy-panel { width: 400px; min-width: 360px; max-width: 400px; background: var(--bg-surface); border-right: 1px solid var(--border-subtle); display: flex; flex-direction: column; overflow-y: auto; overflow-x: hidden; height: 100vh; font-family: "Inter", system-ui, -apple-system, sans-serif; font-size: 14px; line-height: 1.5; color: var(--text-primary); transition: background 0.3s ease, color 0.3s ease; }
+
+.enemy-panel-content { padding: 16px; display: flex; flex-direction: column; gap: 14px; }
+
+/* Scrollbar */
+.enemy-panel::-webkit-scrollbar { width: 5px; }
+.enemy-panel::-webkit-scrollbar-track { background: transparent; }
+.enemy-panel::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 10px; }
+.enemy-panel::-webkit-scrollbar-thumb:hover { background: var(--text-tertiary); }
+
+/* ============================================================  HEADER  ============================================================ */
+.enemy-panel-header { display: flex; align-items: center; gap: 12px; padding-bottom: 14px; border-bottom: 1px solid var(--border-subtle); }
+
+.enemy-back-btn { width: 32px; height: 32px; border-radius: var(--radius-sm); border: 1px solid var(--border-medium); background: var(--bg-elevated); color: var(--text-secondary); display: flex; align-items: center; justify-content: center; cursor: pointer; transition: var(--transition-fast); font-size: 1rem; }
+
+.enemy-back-btn:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-glow); }
+
+.enemy-panel-title { font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); }
+
+/* ============================================================  ABAS — Pills horizontais scrolláveis  ============================================================ */
+.enemy-tabs { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; scrollbar-width: none; }
+
+.enemy-tabs::-webkit-scrollbar { display: none; }
+
+.enemy-tab { flex-shrink: 0; padding: 7px 12px; border-radius: var(--radius-xl); border: 1px solid var(--border-subtle); background: var(--bg-elevated); color: var(--text-secondary); font-family: inherit; font-size: 0.72rem; font-weight: 600; cursor: pointer; transition: var(--transition-fast); white-space: nowrap; letter-spacing: 0.02em; }
+
+.enemy-tab:hover { background: var(--bg-hover); color: var(--text-primary); border-color: var(--border-medium); }
+
+.enemy-tab.active { background: var(--accent-glow); color: var(--accent); border-color: var(--accent-glow-strong); box-shadow: 0 0 10px var(--accent-glow); }
+
+/* ============================================================  CONTEÚDO DAS ABAS  ============================================================ */
+.enemy-tab-content { display: none; flex-direction: column; gap: 12px; animation: fadeIn 0.2s ease; }
+
+.enemy-tab-content.active { display: flex; }
+
+@keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+/* ============================================================  CARDS BASE  ============================================================ */
+.enemy-card { background: var(--bg-elevated); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); padding: 14px; transition: var(--transition-base); }
+
+.enemy-card:hover { border-color: var(--border-medium); box-shadow: var(--shadow-md); }
+
+.enemy-card-title { font-size: 0.7rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; color: var(--text-tertiary); margin-bottom: 10px; }
+
+/* ============================================================  RESUMO — Mini stats grid 2x2  ============================================================ */
+.enemy-quick-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+
+.enemy-stat-mini { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 10px 12px; text-align: center; transition: var(--transition-fast); }
+
+.enemy-stat-mini:hover { border-color: var(--border-medium); }
+
+.enemy-stat-mini .label { display: block; font-size: 0.6rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-tertiary); margin-bottom: 4px; }
+
+.enemy-stat-mini .value { display: block; font-size: 1.1rem; font-weight: 700; color: var(--accent); }
+
+.enemy-stat-mini .sub { display: block; font-size: 0.65rem; color: var(--text-tertiary); margin-top: 2px; }
+
+.enemy-stat-mini.warning .value { color: var(--warning); }
+.enemy-stat-mini.danger .value { color: var(--danger); }
+.enemy-stat-mini.success .value { color: var(--success); }
+
+/* ============================================================  OBJETIVOS  ============================================================ */
+.enemy-objective { display: flex; flex-direction: column; gap: 8px; padding: 10px 12px; background: var(--bg-card); border-radius: var(--radius-md); border-left: 3px solid var(--accent); }
+
+.enemy-objective .obj-tag { font-size: 0.6rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); }
+
+.enemy-objective .obj-title { font-size: 0.85rem; font-weight: 600; color: var(--text-primary); }
+
+.enemy-objective .obj-desc { font-size: 0.75rem; color: var(--text-secondary); line-height: 1.5; }
+
+/* Lista de info */
+.enemy-info-list { margin: 0; padding-left: 16px; color: var(--text-secondary); font-size: 0.8rem; line-height: 1.7; }
+
+.enemy-info-list li { margin-bottom: 4px; }
+.enemy-info-list strong { color: var(--text-primary); }
+
+/* Alerta mestre */
+.enemy-alert { background: rgba(143, 98, 6, 0.08); border: 1px solid rgba(143, 98, 6, 0.2); border-radius: var(--radius-md); padding: 12px; }
+
+.enemy-alert .alert-title { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--warning); margin-bottom: 6px; display: flex; align-items: center; gap: 6px; }
+
+.enemy-alert .alert-text { font-size: 0.8rem; color: var(--text-secondary); line-height: 1.5; margin: 0; }
+
+/* ============================================================  INIMIGOS — Lista de tokens  ============================================================ */
+.enemy-track { display: flex; gap: 8px; flex-wrap: wrap; padding: 10px; background: var(--bg-elevated); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); }
+
+.enemy-token { width: 44px; height: 44px; border-radius: 50%; overflow: hidden; border: 2px solid var(--border-medium); cursor: pointer; transition: var(--transition-fast); position: relative; flex-shrink: 0; display: grid; place-items: center; background: linear-gradient(135deg, #B42335, #0047AB); color: white; font-weight: 800; font-size: 0.85rem; }
+
+.enemy-token img { width: 100%; height: 100%; object-fit: cover; }
+
+.enemy-token:hover { border-color: var(--accent); transform: scale(1.12); box-shadow: 0 0 12px var(--accent-glow); z-index: 2; }
+
+.enemy-token.active { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-glow), 0 0 14px var(--accent-glow-strong); transform: scale(1.08); z-index: 2; }
+
+.enemy-token.active::after { content: ""; position: absolute; bottom: -3px; left: 50%; transform: translateX(-50%); width: 5px; height: 5px; background: var(--accent); border-radius: 50%; box-shadow: 0 0 6px var(--accent-glow-strong); }
+
+/* Perfil do inimigo */
+.enemy-profile { display: flex; flex-direction: column; gap: 12px; }
+
+.enemy-profile-header { display: flex; gap: 12px; align-items: center; }
+
+.enemy-profile-avatar { width: 64px; height: 64px; border-radius: var(--radius-md); border: 2px solid var(--border-strong); background: linear-gradient(135deg, #B42335, #0047AB); display: grid; place-items: center; font-size: 1.3rem; font-weight: 900; color: white; flex-shrink: 0; }
+
+.enemy-profile-avatar img { width: 100%; height: 100%; object-fit: cover; border-radius: inherit; }
+
+.enemy-profile-info { min-width: 0; }
+
+.enemy-profile-name { font-size: 1rem; font-weight: 700; color: var(--text-primary); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.enemy-profile-role { font-size: 0.7rem; color: var(--text-tertiary); font-weight: 500; text-transform: uppercase; letter-spacing: 0.06em; margin-top: 2px; }
+
+.enemy-profile-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+
+.enemy-profile-box { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 10px; }
+
+.enemy-profile-box .box-label { font-size: 0.6rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent); margin-bottom: 4px; }
+
+.enemy-profile-box .box-text { font-size: 0.75rem; color: var(--text-secondary); line-height: 1.5; margin: 0; }
+
+.enemy-profile-box.full-width { grid-column: 1 / -1; }
+
+.priority-high { color: var(--danger); font-weight: 600; }
+.priority-medium { color: var(--warning); font-weight: 600; }
+.priority-low { color: var(--success); font-weight: 600; }
+
+/* ============================================================  ROTEIRO — Timeline vertical  ============================================================ */
+.enemy-timeline { display: flex; flex-direction: column; gap: 10px; position: relative; }
+
+.enemy-timeline::before { content: ""; position: absolute; left: 15px; top: 8px; bottom: 8px; width: 2px; background: var(--border-medium); border-radius: 999px; }
+
+.enemy-timeline-item { position: relative; padding-left: 34px; }
+
+.enemy-timeline-item::before { content: ""; position: absolute; left: 9px; top: 6px; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); border: 2px solid var(--bg-surface); box-shadow: 0 0 0 2px var(--accent-glow); }
+
+.enemy-timeline-item.danger::before { background: var(--danger); box-shadow: 0 0 0 2px rgba(180, 35, 53, 0.2); }
+.enemy-timeline-item.warning::before { background: var(--warning); box-shadow: 0 0 0 2px rgba(143, 98, 6, 0.2); }
+
+.enemy-timeline-badge { display: inline-block; padding: 3px 8px; border-radius: 999px; background: var(--accent-glow); color: var(--accent); font-size: 0.6rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 4px; }
+
+.enemy-timeline-title { font-size: 0.85rem; font-weight: 600; color: var(--text-primary); margin-bottom: 4px; }
+
+.enemy-timeline-list { margin: 0; padding-left: 14px; color: var(--text-secondary); font-size: 0.78rem; line-height: 1.6; }
+
+.enemy-timeline-list li { margin-bottom: 2px; }
+
+/* ============================================================  NARRAÇÃO  ============================================================ */
+.enemy-quote { background: var(--bg-card); border: 1px solid var(--border-subtle); border-left: 3px solid var(--accent); border-radius: var(--radius-md); padding: 12px; transition: var(--transition-fast); }
+
+.enemy-quote:hover { border-color: var(--border-medium); transform: translateX(2px); }
+
+.enemy-quote .quote-tag { font-size: 0.6rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent); margin-bottom: 6px; }
+
+.enemy-quote .quote-text { font-size: 0.8rem; color: var(--text-secondary); line-height: 1.6; font-style: italic; margin: 0; }
+
+/* ============================================================  SEGREDOS  ============================================================ */
+.enemy-secret { background: var(--bg-card); border: 1px solid rgba(109, 60, 181, 0.2); border-radius: var(--radius-md); padding: 12px; transition: var(--transition-fast); }
+
+.enemy-secret:hover { border-color: rgba(109, 60, 181, 0.35); }
+
+.enemy-secret-header { display: flex; align-items: center; justify-content: space-between; cursor: pointer; gap: 8px; }
+
+.enemy-secret-label { display: inline-flex; align-items: center; gap: 6px; padding: 3px 8px; border-radius: 999px; background: rgba(109, 60, 181, 0.12); color: #0047AB; font-size: 0.6rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; }
+
+.enemy-secret-title { font-size: 0.85rem; font-weight: 600; color: var(--text-primary); margin: 8px 0 0; }
+
+.enemy-secret-toggle { background: none; border: none; color: var(--text-tertiary); cursor: pointer; font-size: 0.8rem; transition: var(--transition-fast); padding: 2px; }
+
+.enemy-secret-toggle:hover { color: var(--accent); }
+
+.enemy-secret-body { display: none; margin-top: 10px; flex-direction: column; gap: 8px; }
+
+.enemy-secret-body.open { display: flex; }
+
+.enemy-secret-section { padding: 8px 10px; background: var(--bg-elevated); border-radius: var(--radius-sm); border: 1px solid var(--border-subtle); }
+
+.enemy-secret-section .sec-label { font-size: 0.6rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent); margin-bottom: 2px; }
+
+.enemy-secret-section .sec-text { font-size: 0.75rem; color: var(--text-secondary); line-height: 1.5; margin: 0; }
+
+/* ============================================================  LOOT  ============================================================ */
+.enemy-loot-group { display: flex; flex-direction: column; gap: 6px; }
+
+.enemy-loot-group .loot-title { font-size: 0.7rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-tertiary); margin-bottom: 4px; }
+
+.enemy-loot-item { display: flex; align-items: center; gap: 10px; padding: 8px 10px; background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); cursor: pointer; transition: var(--transition-fast); }
+
+.enemy-loot-item:hover { border-color: var(--border-medium); background: var(--bg-hover); }
+
+.enemy-loot-item input[type="checkbox"] { width: 16px; height: 16px; accent-color: var(--accent); cursor: pointer; flex-shrink: 0; }
+
+.enemy-loot-item .loot-name { font-size: 0.8rem; color: var(--text-secondary); transition: var(--transition-fast); }
+
+.enemy-loot-item input:checked + .loot-name { color: var(--text-primary); text-decoration: line-through; opacity: 0.5; }
+
+.enemy-consequence { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 12px; }
+
+.enemy-consequence .cons-title { font-size: 0.7rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-tertiary); margin-bottom: 8px; }
+
+.enemy-consequence ul { margin: 0; padding-left: 16px; color: var(--text-secondary); font-size: 0.78rem; line-height: 1.6; }
+
+/* ============================================================  NOTAS  ============================================================ */
+.enemy-notes-label { font-size: 0.7rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent); margin-bottom: 8px; }
+
+.enemy-notes-textarea { width: 100%; min-height: 200px; resize: vertical; padding: 12px; border: 1px solid var(--border-subtle); border-radius: var(--radius-md); outline: none; background: var(--bg-card); color: var(--text-primary); font-family: inherit; font-size: 0.8rem; line-height: 1.5; transition: var(--transition-fast); }
+
+.enemy-notes-textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-glow); }
+
+.enemy-notes-textarea::placeholder { color: var(--text-tertiary); }
+
+.enemy-notes-footer { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; }
+
+.enemy-notes-footer .status { font-size: 0.7rem; color: var(--text-tertiary); }
+
+.enemy-notes-footer .clear-btn { padding: 6px 12px; border: 1px solid rgba(180, 35, 53, 0.25); border-radius: 999px; background: rgba(180, 35, 53, 0.08); color: var(--danger); font-family: inherit; font-size: 0.7rem; font-weight: 600; cursor: pointer; transition: var(--transition-fast); }
+
+.enemy-notes-footer .clear-btn:hover { background: rgba(180, 35, 53, 0.15); border-color: rgba(180, 35, 53, 0.4); }
+
+/* ============================================================  FOOTER  ============================================================ */
+.enemy-panel-footer { display: flex; align-items: center; justify-content: space-between; padding-top: 12px; border-top: 1px solid var(--border-subtle); margin-top: auto; }
+
+/* ============================================================  RESPONSIVIDADE  ============================================================ */
+@media (max-width: 768px) { .enemy-panel {   width: 100%;   min-width: unset;   border-right: none;   border-bottom: 1px solid var(--border-subtle); } }

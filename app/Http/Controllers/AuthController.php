@@ -56,7 +56,7 @@ class AuthController extends Controller
 
         $qrCodeUrl = $this->google2fa->getQRCodeUrl(
             config('app.name'),
-            $data['username'],
+            $data['nickname'],
             $data['two_factor_secret']
         );
 
@@ -75,11 +75,11 @@ class AuthController extends Controller
     public function handleRecover(Request $request)
     {
         $request->validate([
-            'username' => 'required|string',
+            'nickname' => 'required|string',
             'code' => 'required|digits:6',
             'new_password' => 'required|min:8|confirmed'
         ], [
-            'username.required' => 'Usuário é obrigatório.',
+            'nickname.required' => 'Nickname é obrigatório.',
             'code.required' => 'Código 2FA é obrigatório.',
             'code.digits' => 'Código deve ter 6 dígitos.',
             'new_password.required' => 'Nova senha é obrigatória.',
@@ -87,11 +87,13 @@ class AuthController extends Controller
             'new_password.confirmed' => 'Confirmação de senha não confere.'
         ]);
 
-        $user = User::where('username', $request->username)->first();
+        $user = User::where('nickname', $request->nickname)
+            ->orWhere('username', $request->nickname)
+            ->first();
 
         if (!$user || !$user->two_factor_secret) {
             return back()->withErrors([
-                'username' => 'Conta não encontrada ou 2FA não configurado.'
+                'nickname' => 'Conta não encontrada ou QR não configurado.'
             ]);
         }
 
@@ -123,20 +125,22 @@ class AuthController extends Controller
     public function handleLogin(Request $request)
     {
         $request->validate([
-            'username' => 'required|string',
+            'nickname' => 'required|string',
             'password' => 'required|min:6'
         ], [
-            'username.required' => 'Usuário é obrigatório.',
+            'nickname.required' => 'Nickname é obrigatório.',
             'password.required' => 'Senha é obrigatória.',
         ]);
 
-        $user = User::where('username', $request->username)->first();
+        $user = User::where('nickname', $request->nickname)
+            ->orWhere('username', $request->nickname)
+            ->first();
 
         if (!$user || !Hash::check($request->password, $user->password)) {
 
             return back()->withErrors([
-                'email' => 'Email ou senha incorretos.'
-            ])->withInput($request->only('email'));
+                'nickname' => 'Nickname ou senha incorretos.'
+            ])->withInput($request->only('nickname'));
         }
 
         /*
@@ -210,13 +214,13 @@ class AuthController extends Controller
     public function handleRegister(Request $request)
     {
         $request->validate([
-            'username' => 'required|min:3|unique:users|alpha_dash',
+            'nickname' => 'required|min:3|unique:users,nickname|alpha_dash',
             'password' => 'required|min:6|confirmed'
         ], [
-            'username.required' => 'Usuário é obrigatório.',
-            'username.min' => 'Usuário deve ter pelo menos 3 caracteres.',
-            'username.unique' => 'Este usuário já está registrado.',
-            'username.alpha_dash' => 'Usuário pode conter apenas letras, números, traços e underlines.',
+            'nickname.required' => 'Nickname é obrigatório.',
+            'nickname.min' => 'Nickname deve ter pelo menos 3 caracteres.',
+            'nickname.unique' => 'Este nickname já está registrado.',
+            'nickname.alpha_dash' => 'Nickname pode conter apenas letras, números, traços e underlines.',
             'password.confirmed' => 'Confirmação de senha não confere.'
         ]);
 
@@ -230,7 +234,8 @@ class AuthController extends Controller
         */
         session([
             'register_data' => [
-                'username' => $request->username,
+                'nickname' => $request->nickname,
+                'username' => $request->nickname,
                 'password' => Hash::make($request->password),
                 'two_factor_secret' => $secret
             ]
@@ -273,7 +278,8 @@ class AuthController extends Controller
         */
         $user = User::create([
             'name' => $data['username'], // Usar username como name também
-            'username' => $data['username'],
+            'username' => $data['nickname'],
+            'nickname' => $data['nickname'],
             'password' => $data['password'],
             'two_factor_secret' => $data['two_factor_secret'],
             'two_factor_confirmed_at' => now()
@@ -294,15 +300,14 @@ class AuthController extends Controller
 
     private function createUserSession($user)
     {
+        session()->regenerate();
+        session()->forget('arena');
         session([
             'user' => [
                 'id' => $user->id,
                 'name' => $user->name,
                 'username' => $user->username,
-                'email' => $user->email,
                 'nickname' => $user->nickname,
-                'bio' => $user->bio,
-                'phone' => $user->phone,
                 'avatar' => $user->avatar,
                 'role' => $user->role ?? 'jogador',
                 'notifications' => $user->notifications ?? true,
@@ -320,9 +325,15 @@ class AuthController extends Controller
 
     public function logout()
     {
-        session()->forget('user');
+        $userId = session('user.id');
+        if ($userId) {
+            User::whereKey($userId)->update(['current_session_code' => null]);
+        }
+
+        session()->invalidate();
+        session()->regenerateToken();
         session()->forget('2fa:user:id');
 
-        return redirect()->route('login')->with('success', 'Logout realizado com sucesso!');
+        return redirect()->route('informacoes')->with('success', 'Logout realizado com sucesso!');
     }
 }

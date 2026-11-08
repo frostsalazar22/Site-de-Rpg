@@ -1,0 +1,178 @@
+/* =============================================== */
+/* ============= PAINEL DE INTERAÇÃO - ABA DE MAPAS ============= */
+/* =============================================== */
+.mapas-container { background: linear-gradient(180deg, #FFFFFF, #F4F8FD); color: #0B1B33; padding: 12px; display: flex; flex-direction: column; gap: 8px; font-family: "Inter", sans-serif; font-size: 12px; overflow-y: auto; flex: 1; height: 100%; scrollbar-width: thin; scrollbar-color: #0047AB transparent; }
+
+.mapas-container::-webkit-scrollbar { width: 6px; }
+
+.mapas-container::-webkit-scrollbar-thumb { background: #0047AB; border-radius: 3px; }
+
+.mapas-container::-webkit-scrollbar-track { background: transparent; }
+
+/* Cabeçalho */
+.mapas-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; padding: 0 4px; }
+.mapas-header h2 { font-size: 1rem; color: #0047AB; font-weight: 600; display: flex; align-items: center; gap: 6px; }
+.mapas-header h2 i { font-size: 1.1rem; }
+.map-import-wrapper { position: relative; }
+.import-map-btn { background: rgba(0, 71, 171, 0.15); border: 1px solid rgba(0, 71, 171, 0.3); color: #0047AB; font-weight: 500; border-radius: 6px; padding: 6px 10px; display: flex; align-items: center; gap: 6px; cursor: pointer; transition: 0.3s; font-size: 0.8rem; }
+.import-map-btn:hover { background: rgba(0, 71, 171, 0.25); border-color: #0047AB; }
+.import-map-btn i { font-size: 0.9rem; }
+
+.import-map-menu { position: absolute; top: calc(100% + 6px); right: 0; z-index: 50; min-width: 170px; border-radius: 8px; background: #FFFFFF; border: 1px solid rgba(0, 71, 171, 0.25); box-shadow: 0 8px 24px rgba(11, 27, 51, 0.22); padding: 6px; display: flex; flex-direction: column; gap: 4px; }
+
+.import-map-menu button { width: 100%; border: none; border-radius: 6px; background: rgba(228, 238, 250, 0.75); color: #0B1B33; text-align: left; padding: 7px 8px; cursor: pointer; font-size: 0.78rem; display: flex; align-items: center; gap: 6px; }
+
+.import-map-menu button:hover { background: rgba(0, 71, 171, 0.15); color: #0047AB; }
+
+/* Tabs */
+.mapas-tabs { display: flex; gap: 6px; border-bottom: 1px solid #0047AB; margin-bottom: 8px; padding: 0 4px; }
+.mapas-tab-btn { background: none; border: none; color: #4A5B75; padding: 8px 12px; cursor: pointer; border-radius: 6px 6px 0 0; transition: all 0.25s ease; font-weight: 500; font-size: 0.85rem; }
+.mapas-tab-btn:hover { color: #0047AB; background: rgba(0, 71, 171, 0.1); }
+.mapas-tab-btn.active { background: rgba(0, 71, 171, 0.2); color: #0047AB; border-bottom: 2px solid #0047AB; }
+
+/* Conteúdo */
+.mapas-section { display: none; overflow-y: auto; flex: 1; gap: 8px; flex-direction: column; }
+.mapas-section.active { display: flex; animation: fadeIn 0.3s ease; }
+@keyframes fadeIn { from {   opacity: 0;   transform: translateY(6px); } to {   opacity: 1;   transform: translateY(0); } }
+
+/* Accordion/Dropdown Cards */
+.map-section-card { background: rgba(255, 255, 255, 0.92); border: 1px solid rgba(0, 71, 171, 0.2); border-radius: 8px; overflow: hidden; transition: all 0.25s ease; }
+
+.map-section-card h3 { color: #0047AB; font-weight: 600; margin: 0; font-size: 0.9rem; padding: 10px; background: rgba(0, 71, 171, 0.1); cursor: pointer; display: flex; justify-content: space-between; align-items: center; user-select: none; transition: all 0.25s ease; }
+
+.map-section-card h3:hover { background: rgba(0, 71, 171, 0.15); }
+
+.map-section-card h3::after { content: "▼"; font-size: 0.7rem; transition: transform 0.25s ease; display: inline-block; }
+
+.map-section-card.collapsed h3::after { transform: rotate(-90deg); }
+
+.map-section-card-content { padding: 10px; max-height: 500px; overflow: hidden; transition: max-height 0.25s ease, padding 0.25s ease; }
+
+.map-section-card.collapsed .map-section-card-content { max-height: 0; padding: 0 10px; }
+
+/* Mapa Atual */
+.map-current { display: flex; align-items: center; gap: 10px; }
+.map-current + label { margin-top: 12px; }
+.map-current img { width: 70px; height: 70px; border-radius: 8px; object-fit: cover; border: 1px solid rgba(0, 71, 171, 0.3); flex-shrink: 0; }
+.map-current div strong { color: #f8fafc; font-weight: 600; }
+.map-current p { color: #4A5B75; font-size: 0.75rem; margin: 2px 0 0; }
+
+/* Listas */
+.map-layers,
+.map-lights,
+.map-section-card ul { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 6px; }
+.map-layers li,
+.map-lights li,
+.map-section-card ul li { display: flex; justify-content: space-between; align-items: center; background: rgba(0, 71, 171, 0.03); border-radius: 6px; padding: 6px 8px; color: #0B1B33; font-size: 0.8rem; }
+.map-layers li:hover,
+.map-lights li:hover { background: rgba(0, 71, 171, 0.1); }
+.map-layers i,
+.map-lights i { margin-right: 6px; color: #0047AB; font-size: 0.85rem; }
+
+/* Checkboxes e inputs */
+.map-section-card input[type="checkbox"] { accent-color: #111111; cursor: pointer; width: 16px; height: 16px; }
+
+.map-section-card select { background: #F8FBFF; color: #0B1B33; border: 1px solid rgba(0, 71, 171, 0.2); border-radius: 4px; padding: 4px 8px; font-size: 0.75rem; cursor: pointer; transition: all 0.25s ease; width: 100%; margin-top: 4px; margin-bottom: 8px; }
+
+.map-section-card select:hover { border-color: #0047AB; }
+
+.map-section-card label { display: block; color: #4A5B75; font-size: 0.8rem; margin-top: 8px; margin-bottom: 4px; font-weight: 500; }
+
+/* Cores */
+.color-options { display: flex; gap: 8px; margin: 8px 0; }
+.color-swatch { width: 28px; height: 28px; border-radius: 6px; cursor: pointer; border: 1px solid rgba(11, 27, 51, 0.2); transition: all 0.25s ease; }
+.color-swatch:hover { border-color: #0047AB; transform: scale(1.1); }
+.color-swatch.selected { border-color: #0047AB; box-shadow: 0 0 0 2px rgba(0, 71, 171, 0.22); }
+.color-swatch.blue { background: #0047AB; }
+.color-swatch.gray { background: #0047AB; }
+.color-swatch.white { background: #FFFFFF; border: 1px solid #CBD7E6; }
+
+/* Zoom Controls */
+.zoom-controls { display: flex; align-items: center; gap: 8px; margin-top: 6px; }
+.zoom-btn { background: rgba(0, 71, 171, 0.15); border: 1px solid rgba(0, 71, 171, 0.3); color: #0047AB; border-radius: 4px; width: 28px; height: 28px; cursor: pointer; font-weight: bold; transition: all 0.25s ease; }
+.zoom-btn:hover { background: rgba(0, 71, 171, 0.3); }
+.zoom-controls span { color: #4A5B75; font-size: 0.8rem; }
+
+/* Ferramentas Grid */
+.tools-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; margin-top: 8px; }
+.tools-grid button { display: flex; align-items: center; justify-content: center; gap: 4px; padding: 6px 8px; border-radius: 6px; border: 1px solid rgba(0, 71, 171, 0.2); background: rgba(0, 71, 171, 0.1); color: #0047AB; cursor: pointer; font-size: 0.75rem; font-weight: 500; transition: all 0.2s ease; }
+.tools-grid button:hover { background: rgba(0, 71, 171, 0.2); border-color: #0047AB; }
+.tools-grid button.active { background: rgba(0, 71, 171, 0.25); border-color: #0047AB; color: #0B1B33; }
+.tools-grid i { font-size: 0.8rem; }
+
+/* Rodapé */
+.mapas-footer { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid rgba(0, 71, 171, 0.2); padding-top: 8px; font-size: 0.75rem; color: #4A5B75; margin-top: auto; padding: 8px 4px; gap: 8px; flex-wrap: wrap; }
+.mapas-footer span { display: flex; align-items: center; gap: 4px; }
+
+/* Tamanho personalizado do mapa */
+.map-size-custom-control {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 6px;
+  align-items: center;
+  margin: -2px 0 4px;
+}
+
+.map-section-card input[type="number"] {
+  width: 100%;
+  min-width: 0;
+  background: #0047AB;
+  color: #0B1B33;
+  border: 1px solid rgba(0, 71, 171, 0.2);
+  border-radius: 4px;
+  padding: 5px 8px;
+  font-size: 0.75rem;
+  outline: none;
+  transition: all 0.25s ease;
+}
+
+.map-section-card input[type="number"]:focus {
+  border-color: #0047AB;
+  box-shadow: 0 0 0 2px rgba(0, 71, 171, 0.16);
+}
+
+.map-size-custom-control button,
+.timeline-config-actions button {
+  background: rgba(0, 71, 171, 0.15);
+  border: 1px solid rgba(0, 71, 171, 0.3);
+  color: #0047AB;
+  border-radius: 4px;
+  padding: 5px 10px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.map-size-custom-control button:hover,
+.timeline-config-actions button:hover {
+  background: rgba(0, 71, 171, 0.26);
+  border-color: #0047AB;
+}
+
+.control-hint {
+  margin: 0 0 8px;
+  color: #0047AB;
+  font-size: 0.7rem;
+  line-height: 1.35;
+  opacity: 0.82;
+}
+
+/* Fonte visual dos Tokens */
+.token-term-note {
+  background: rgba(0, 71, 171, 0.08);
+  border: 1px solid rgba(0, 71, 171, 0.18);
+  border-radius: 6px;
+  padding: 8px;
+  color: #0047AB;
+}
+
+.token-source-summary {
+  margin-top: 8px !important;
+}
+
+.token-source-summary strong {
+  color: #0047AB;
+  font-size: 0.72rem;
+  text-align: right;
+}

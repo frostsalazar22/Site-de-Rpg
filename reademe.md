@@ -1,1 +1,0 @@
-php artisan serve --host=192.168.0.197 --port=8000

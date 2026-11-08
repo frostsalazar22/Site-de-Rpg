@@ -67,6 +67,7 @@ class UserController extends Controller
             'bio' => $user->bio,
             'phone' => $user->phone,
             'avatar' => $user->avatar,
+            'dark_mode' => $user->dark_mode,
         ]]);
 
         return redirect()->route('perfil')->with('success', 'Perfil atualizado com sucesso!');

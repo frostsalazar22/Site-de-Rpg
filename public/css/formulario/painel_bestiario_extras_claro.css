@@ -1,0 +1,68 @@
+/* =====================================================  PAINEL DE SELEÇÃO - NOVO DESIGN
+===================================================== */
+
+.config-panel { display: none; width: 100%; height: 100%; padding: 0; background: transparent; border: none; box-shadow: none; }
+
+.config-panel.active { display: flex; flex-direction: column; }
+
+/* =====================================================  CONTAINER DE FILTROS
+===================================================== */
+
+.config-filters-container { display: flex; flex-direction: column; gap: 12px; padding: 22px 20px; height: 100%; }
+
+.filters-header { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 6px; }
+
+.config-filters-title { text-align: center; font-size: 13px; font-weight: 600; letter-spacing: 0.22em; text-transform: uppercase; color: #b3122d; text-shadow: 0 0 12px rgba(179, 18, 45, 0.26); margin: 0; flex: 1; }
+
+.filter-count { font-size: 12px; font-weight: 600; color: #b3122d; background: rgba(179, 18, 45, 0.12); padding: 4px 8px; border-radius: 4px; white-space: nowrap; }
+
+/* =====================================================  LISTA (COM SCROLL)
+===================================================== */
+
+.config-filters-list { display: flex; flex-direction: column; gap: 10px; max-height: 280px; overflow-y: auto; padding-right: 6px; flex: 1; }
+
+/* =====================================================  SCROLLBAR – PREMIUM DARK
+===================================================== */
+
+.config-filters-list::-webkit-scrollbar { width: 6px; }
+
+.config-filters-list::-webkit-scrollbar-track { background: rgba(179, 18, 45, 0.08); border-radius: 10px; }
+
+.config-filters-list::-webkit-scrollbar-thumb { background: linear-gradient(180deg, #b3122d, #740a23); border-radius: 10px; box-shadow: 0 0 10px rgba(179, 18, 45, 0.30); }
+
+.config-filters-list::-webkit-scrollbar-thumb:hover { background: linear-gradient(180deg, #dc2342, #8f0d25); }
+
+/* =====================================================  ITEM DE SELEÇÃO
+===================================================== */
+
+.config-filter-item { position: relative; display: flex; align-items: center; justify-content: space-between; padding: 12px 14px; border-radius: 10px; cursor: pointer; background: linear-gradient(90deg, rgba(179, 18, 45, 0.06), rgba(0, 0, 0, 0)); transition: background 0.2s ease, box-shadow 0.2s ease, transform 0.15s ease; border: 1px solid transparent; }
+
+.config-filter-item:hover { background: linear-gradient(90deg, rgba(179, 18, 45, 0.12), rgba(0, 0, 0, 0)); box-shadow: inset 3px 0 0 rgba(179, 18, 45, 0.48); }
+
+/* =====================================================  TEXTO DO ITEM
+===================================================== */
+
+.config-filter-item .filter-label { font-size: 14px; letter-spacing: 0.05em; color: #241017; flex: 1; }
+
+/* =====================================================  CHECKBOX NATIVO (OCULTO)
+===================================================== */
+
+.config-filter-item input { display: none; }
+
+/* =====================================================  CHECK PERSONALIZADO
+===================================================== */
+
+.config-filter-item .custom-check { width: 20px; height: 20px; border-radius: 6px; background: radial-gradient(circle at top, #fff7f8, #ffe7eb); border: 1px solid rgba(179, 18, 45, 0.28); box-shadow: inset 0 0 8px rgba(89, 12, 28, 0.14),   0 0 10px rgba(179, 18, 45, 0.12); position: relative; flex-shrink: 0; transition: background 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease; }
+
+/* =====================================================  CHECK ATIVO
+===================================================== */
+
+.config-filter-item input:checked + .custom-check { background: radial-gradient(circle at top, #b3122d, #740a23); border-color: #e7aa16; box-shadow: 0 0 14px rgba(199, 139, 0, 0.42),   inset 0 0 6px rgba(89, 12, 28, 0.18); }
+
+/* =====================================================  ÍCONE DO CHECK
+===================================================== */
+
+.config-filter-item input:checked + .custom-check::after { content: "✦"; position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 12px; color: #ffffff; text-shadow: 0 0 8px rgba(255, 255, 255, 0.82); }
+
+/* Estilos adicionais para o modal */
+.config-modal { background: linear-gradient(180deg, #ffffff, #ffe7eb) !important; border: 1px solid rgba(179, 18, 45, 0.20) !important; border-radius: 14px !important; overflow: hidden !important; }

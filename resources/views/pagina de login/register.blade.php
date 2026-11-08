@@ -26,7 +26,7 @@
 
         <div class="auth-header">
             <h1>Criar Conta</h1>
-            <p>Etapa 1: Escolha seu usuário e senha</p>
+            <p>Etapa 1: Escolha seu nickname e senha</p>
         </div>
 
         @if($errors->any())
@@ -43,16 +43,16 @@
             @csrf
             
             <div class="form-group">
-                <label for="username">
+                <label for="nickname">
                     <span class="icon">👤</span>
-                    Usuário
+                    Nickname
                 </label>
                 <input 
                     type="text" 
-                    id="username"
-                    name="username" 
-                    placeholder="seu_usuario" 
-                    value="{{ old('username') }}"
+                    id="nickname"
+                    name="nickname" 
+                    placeholder="seu_nickname" 
+                    value="{{ old('nickname') }}"
                     required
                 >
                 <span class="hint">Apenas letras, números, - e _</span>

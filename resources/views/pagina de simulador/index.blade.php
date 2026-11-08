@@ -1,109 +1,80 @@
-@extends('layouts.simulador')
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="{{ data_get(session('user'), 'dark_mode', false) ? 'dark' : 'light' }}" data-dark-mode="{{ data_get(session('user'), 'dark_mode', false) ? 'true' : 'false' }}" data-authenticated="{{ session('user') ? 'true' : 'false' }}">
+<head>
+  <base href="{{ url('/') }}/" />
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="csrf-token" content="{{ csrf_token() }}" />
+  <title>Simulador de RPG</title>
 
-@section('body-class', 'rpg-container')
+  <link rel="icon" href="{{ asset('images/favicon.png') }}" />
+  <link rel="shortcut icon" href="{{ asset('images/favicon.png') }}" />
 
-@section('content')
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Inter:wght@300;400;500;600;700;800&display=swap" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
 
-    {{-- Painel de iniciativa --}}
-    @include('pagina de simulador.painel de iniciativa.index')
+  <link rel="stylesheet" href="{{ asset('css/theme-toggle/' . (data_get(session('user'), 'dark_mode', false) ? '_escuro.css' : '_claro.css')) }}" />
+  <link rel="stylesheet" href="{{ asset('css/pagina de simulador/painel-interacao/base_' . (data_get(session('user'), 'dark_mode', false) ? 'escuro' : 'claro') . '.css') }}?v=20261021-2" />
+  <link rel="stylesheet" href="{{ asset('css/pagina de simulador/painel-mapa/mapa_' . (data_get(session('user'), 'dark_mode', false) ? 'escuro' : 'claro') . '.css') }}?v=20261021-3" />
+  <link rel="stylesheet" href="{{ asset('css/pagina de simulador/painel-interacao/painel-direito_abas_' . (data_get(session('user'), 'dark_mode', false) ? 'escuro' : 'claro') . '.css') }}" />
+  <link rel="stylesheet" href="{{ asset('css/pagina de simulador/painel-iniciativa/painel-esquerdo_abas_' . (data_get(session('user'), 'dark_mode', false) ? 'escuro' : 'claro') . '.css') }}" />
+  <link rel="stylesheet" href="{{ asset('css/pagina de simulador/painel-interacao/painel_direito_aba_chat_' . (data_get(session('user'), 'dark_mode', false) ? 'escuro' : 'claro') . '.css') }}" />
+  <link rel="stylesheet" href="{{ asset('css/pagina de simulador/painel-interacao/painel_direito_aba_config_' . (data_get(session('user'), 'dark_mode', false) ? 'escuro' : 'claro') . '.css') }}" />
+  <link rel="stylesheet" href="{{ asset('css/pagina de simulador/painel-interacao/painel_direito_aba_fichas_' . (data_get(session('user'), 'dark_mode', false) ? 'escuro' : 'claro') . '.css') }}" />
+  <link rel="stylesheet" href="{{ asset('css/pagina de simulador/painel-interacao/painel_direito_aba_mapas_' . (data_get(session('user'), 'dark_mode', false) ? 'escuro' : 'claro') . '.css') }}?v=20261021-2" />
+  <link rel="stylesheet" href="{{ asset('css/pagina de simulador/painel-interacao/modal_selecao_mapa_' . (data_get(session('user'), 'dark_mode', false) ? 'escuro' : 'claro') . '.css') }}" />
+  <link rel="stylesheet" href="{{ asset('css/pagina de simulador/painel-interacao/painel_direito_aba_musica_' . (data_get(session('user'), 'dark_mode', false) ? 'escuro' : 'claro') . '.css') }}" />
+  <link rel="stylesheet" href="{{ asset('css/pagina de simulador/painel-iniciativa/painel_esquerdo_aba_iniciativa_' . (data_get(session('user'), 'dark_mode', false) ? 'escuro' : 'claro') . '.css') }}" />
+  <link rel="stylesheet" href="{{ asset('css/pagina de simulador/painel-iniciativa/painel_esquerdo_aba_inimigos_' . (data_get(session('user'), 'dark_mode', false) ? 'escuro' : 'claro') . '.css') }}" />
+  <link rel="stylesheet" href="{{ asset('css/pagina de simulador/painel-iniciativa/painel_esquerdo_aba_personagens_' . (data_get(session('user'), 'dark_mode', false) ? 'escuro' : 'claro') . '.css') }}" />
+  <link rel="stylesheet" href="{{ asset('css/pagina de simulador/painel-mapa/Card informativo basico_' . (data_get(session('user'), 'dark_mode', false) ? 'escuro' : 'claro') . '.css') }}" />
+  <link rel="stylesheet" href="{{ asset('css/pagina de simulador/painel-mapa/LInha do tempo_' . (data_get(session('user'), 'dark_mode', false) ? 'escuro' : 'claro') . '.css') }}" />
 
-    {{-- MAPA (contém o include dos totens internamente) --}}
-    @include('pagina de simulador.painel de mapa.index')
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <script>
+    window.ARENA_SERVER_ROLE = @json($role);
+    window.ARENA_CONTEXT = @json($arenaContext);
+    window.ARENA_ROUTES = {
+      session: @json(route('session.select')),
+      board: @json(route('arena.board', [], false)),
+      presenceHeartbeat: @json(route('presence.heartbeat', [], false)),
+      presenceLeave: @json(route('presence.leave', [], false))
+    };
+  </script>
+  <script src="{{ asset('js/pagina de simulador/config_sessao.js') }}"></script>
+  <div class="arena-container" id="arena-root">
+    <div id="left-shell">
+      @include('pagina de simulador.painel-iniciativa.painel-esquerdo-abas')
+    </div>
+    <div id="map-shell">
+      @include('pagina de simulador.painel-mapa.mapa-central')
+    </div>
+    <div id="right-shell">
+      @include('pagina de simulador.painel-interacao.painel-direito-abas')
+    </div>
+  </div>
 
-    {{-- Painel de interações / ações --}}
-    @include('pagina de simulador.painel de interacao.index')
+  @include('pagina de simulador.painel-interacao.modal-selecao-mapa')
+  @include('pagina de simulador.painel-mapa.card-informativo-basico')
 
-@endsection
+  <noscript>Ative o JavaScript no navegador para usar a Arena RPG.</noscript>
 
-@push('styles')
-    <link rel="stylesheet" href="{{ asset('css/pagina%20de%20simulador/layout_mestre_simulador.css') }}">
-@endpush
-
-@push('scripts')
-    {{-- Game State Manager - deve ser carregado primeiro --}}
-    <script src="{{ asset('js/pagina%20de%20simulador/game-state-manager.js') }}"></script>
-    
-    {{-- Iniciativa - carrega ANTES do mapa para estar pronto quando totens forem registrados --}}
-    <script src="{{ asset('js/pagina%20de%20simulador/painel%20de%20iniciativa/iniciativa.js') }}"></script>
-    
-    {{-- Mapa - registra totens no GSM, que emite evento para iniciativa sincronizar --}}
-    <script type="module" src="{{ asset('js/pagina%20de%20simulador/painel%20de%20mapa/mapa/mapa.js') }}"></script>
-
-    {{-- System Tester - ferramenta de diagnóstico --}}
-    <script src="{{ asset('js/pagina%20de%20simulador/system-tester.js') }}"></script>
-
-    {{-- DEBUG: Verificar integração GameStateManager + SessionManager --}}
-    <script>
-        console.log('[DEBUG] 🎮 Verificando GameStateManager...');
-        
-        // Aguardar GameStateManager estar completamente inicializado
-        setTimeout(() => {
-            if (window.GameStateManager) {
-                const GSM = window.GameStateManager;
-                
-                console.log('[DEBUG] ✅ GameStateManager carregado e inicializado');
-                console.log('[DEBUG] 📊 Estado da sessão GSM:', {
-                    sessionCode: GSM.getSessionCode(),
-                    userRole: GSM.getUserRole(),
-                    userName: GSM.getUserName(),
-                    isMaster: GSM.isMaster(),
-                    sessionData: GSM.getSessionData()
-                });
-                
-                // Monitorar eventos
-                GSM.on('entityAdded', (entity) => {
-                    console.log('[DEBUG] ➕ Entidade adicionada:', entity.name, entity.id);
-                });
-                
-                GSM.on('initiativeChanged', (order) => {
-                    console.log('[DEBUG] 📋 Ordem de iniciativa alterada:', order);
-                });
-                
-                GSM.on('activeEntityChanged', (entityId) => {
-                    console.log('[DEBUG] 🎯 Entidade ativa alterada:', entityId);
-                });
-                
-                // Monitor de SessionManager
-                window.addEventListener('sessionManagerReady', (e) => {
-                    console.log('[DEBUG] 🔗 SessionManager integrado com GSM');
-                    console.log('[DEBUG] Session data comparison:', {
-                        gsm: GSM.getSessionData(),
-                        sessionManager: e.detail.getSessionData()
-                    });
-                });
-                
-                // Verificar se dados da sessão estão corretos
-                if (!GSM.getSessionCode()) {
-                    console.warn('[DEBUG] ⚠️ Código de sessão não encontrado no GSM');
-                }
-                if (!GSM.getUserRole()) {
-                    console.warn('[DEBUG] ⚠️ Papel do usuário não encontrado no GSM');
-                }
-                
-                // Executar teste automático após inicialização
-                setTimeout(() => {
-                    if (window.SystemTester) {
-                        console.log('[DEBUG] 🧪 Executando teste automático...');
-                        window.SystemTester.testFullSystem();
-                    }
-                }, 1000);
-                
-            } else {
-                console.error('[DEBUG] ❌ GameStateManager não carregado!');
-            }
-        }, 500);
-        
-        // Instruções para o usuário
-        setTimeout(() => {
-            console.log('');
-            console.log('🔧 [DEBUG] INSTRUÇÕES DE DEBUG:');
-            console.log('  1. Para testar tudo: SystemTester.testFullSystem()');
-            console.log('  2. Para corrigir automaticamente: SystemTester.autoFix()');
-            console.log('  3. Para abrir aba sessão: TabFixer.openSession()');
-            console.log('  4. Para ver estado do GSM: GameStateManager.getSessionData()');
-            console.log('  5. Para ver estado do SM: SessionManager?.getSessionData()');
-            console.log('');
-        }, 2000);
-        }, 500);
-    </script>
-@endpush
+  <script src="{{ asset('js/pagina de simulador/painel-interacao/arena_reference_database.js') }}"></script>
+  <script src="{{ asset('js/pagina de simulador/painel-mapa/arena_state.js') }}?v=20261016-1"></script>
+  <script src="{{ asset('js/pagina de simulador/painel-mapa/LInha do tempo.js') }}"></script>
+  <script src="{{ asset('js/pagina de simulador/painel-mapa/Card informativo basico.js') }}"></script>
+  <script src="{{ asset('js/pagina de simulador/painel-interacao/main.js') }}?v=20261015-2"></script>
+  <script src="{{ asset('js/pagina de simulador/painel-interacao/aba_chat.js') }}"></script>
+  <script src="{{ asset('js/pagina de simulador/painel-interacao/aba_config.js') }}?v=20261015-2"></script>
+  <script src="{{ asset('js/pagina de simulador/painel-interacao/aba_fichas.js') }}?v=20261015-2"></script>
+  <script src="{{ asset('js/pagina de simulador/painel-interacao/aba_mapas.js') }}?v=20261023-2"></script>
+  <script src="{{ asset('js/pagina de simulador/painel-interacao/modal_selecao_mapa.js') }}"></script>
+  <script src="{{ asset('js/pagina de simulador/painel-interacao/aba_musicas.js') }}"></script>
+  <script src="{{ asset('js/pagina de simulador/arena_network.js') }}?v=20261023-2"></script>
+  <script src="{{ asset('js/thema/thema.js') }}"></script>
+</body>
+</html>

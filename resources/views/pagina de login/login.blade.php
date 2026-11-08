@@ -26,20 +26,20 @@
             @csrf
             
             <div class="form-group">
-                <label for="username">
+                <label for="nickname">
                     <span class="icon">👤</span>
-                    Usuário
+                    Nickname
                 </label>
                 <input 
                     type="text" 
-                    id="username"
-                    name="username" 
-                    placeholder="seu_usuario" 
-                    value="{{ old('username') }}"
+                    id="nickname"
+                    name="nickname" 
+                    placeholder="seu_nickname" 
+                    value="{{ old('nickname') }}"
                     required
                     autofocus
                 >
-                @error('username')
+                @error('nickname')
                     <span class="error">{{ $message }}</span>
                 @enderror
             </div>
@@ -73,6 +73,8 @@
                 <span class="arrow">→</span>
             </button>
         </form>
+
+        @include('pagina de login.Temporario')
 
         <div class="auth-footer">
             <p>Não tem conta? <a href="{{ route('register') }}">Criar conta</a></p>

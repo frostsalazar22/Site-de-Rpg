@@ -1,6 +1,5 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
-
+<html lang="pt-BR" data-theme="{{ data_get(session('user'), 'dark_mode', false) ? 'dark' : 'light' }}" data-dark-mode="{{ data_get(session('user'), 'dark_mode', false) ? 'true' : 'false' }}" data-authenticated="true">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,84 +7,28 @@
   <title>Circuito RPG - Perfil</title>
   <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{{ asset('css/pagina de perfil/pagina_perfil.css') }}">
+  <link rel="stylesheet" href="{{ asset('css/theme-toggle/' . (data_get(session('user'), 'dark_mode', false) ? '_escuro.css' : '_claro.css')) }}">
+  <script src="{{ asset('js/thema/thema.js') }}" defer></script>
 </head>
-
 <body>
   <div class="container">
     <header>
-      <div class="back-link">
-        <a href="{{ route('opcoes') }}">← Voltar às Opções</a>
-      </div>
+      <div class="back-link"><a href="{{ route('opcoes') }}">← Voltar às Opções</a></div>
+      <button class="theme-toggle profile-theme-toggle" id="themeToggle" type="button" aria-label="Trocar tema"><span class="theme-toggle-icon">☾</span><span class="theme-toggle-copy">Trocar tema</span></button>
       <div class="profile-icon">👤</div>
-      <h1>{{ $user->name ?? 'Usuário' }}</h1>
-      <p>{{ $user->nickname ?? 'Aventureiro' }}</p>
+      <h1>{{ $user->nickname ?: $user->username ?: 'Aventureiro' }}</h1>
+      <p>{{ '@' . ($user->nickname ?: $user->username ?: 'aventureiro') }}</p>
     </header>
 
-    <!-- Mensagens de sucesso -->
-    @if (session('success'))
-      <div class="alert alert-success">
-        ✓ {{ session('success') }}
-      </div>
-    @endif
+    @if (session('success'))<div class="alert alert-success">✓ {{ session('success') }}</div>@endif
+    @if ($errors->any())<div class="alert alert-error">@foreach ($errors->all() as $error)<p>{{ $error }}</p>@endforeach</div>@endif
 
-    <!-- NAV -->
     <nav>
-      <a href="#" class="active" data-section="info">Informações Pessoais</a>
-      <a href="#" data-section="stats">Estatísticas</a>
+      <a href="#" class="active" data-section="stats">Estatísticas</a>
       <a href="#" data-section="config">Configurações</a>
     </nav>
 
-    <!-- SEÇÃO: INFORMAÇÕES PESSOAIS -->
-    <div id="info" class="section active">
-      <h2>Informações Pessoais</h2>
-      
-      <form action="{{ route('perfil.update') }}" method="POST">
-        @csrf
-        
-        <label for="username">Nome de Usuário</label>
-        <input 
-          type="text" 
-          id="username" 
-          name="name" 
-          value="{{ old('name', $user->name ?? '') }}"
-          required
-        >
-        @error('name')
-          <span class="error">{{ $message }}</span>
-        @enderror
-
-        <label for="email">Email</label>
-        <input 
-          type="email" 
-          id="email" 
-          value="{{ $user->email ?? '' }}"
-          disabled
-        >
-        <small>Email não pode ser alterado</small>
-
-        <label for="bio">Biografia</label>
-        <textarea 
-          id="bio" 
-          name="bio" 
-          maxlength="500"
-          onkeyup="updateCharCount(this)"
-        >{{ old('bio', $user->bio ?? '') }}</textarea>
-        <div class="character-count">
-          <span id="charCount">{{ strlen($user->bio ?? '') }}</span> / 500 caracteres
-        </div>
-        @error('bio')
-          <span class="error">{{ $message }}</span>
-        @enderror
-
-        <div class="buttons">
-          <button type="submit" class="save">Salvar Alterações</button>
-          <button type="reset" class="cancel">Cancelar</button>
-        </div>
-      </form>
-    </div>
-
-    <!-- SEÇÃO: ESTATÍSTICAS -->
-    <div id="stats" class="section">
+    <div id="stats" class="section active">
       <h2>Estatísticas</h2>
       <div class="stats">
         <p>Membro desde: <strong>{{ $user->created_at ? $user->created_at->format('d/m/Y') : now()->format('d/m/Y') }}</strong></p>
@@ -100,99 +43,58 @@
       </div>
     </div>
 
-    <!-- SEÇÃO: CONFIGURAÇÕES -->
     <div id="config" class="section">
       <h2>Configurações</h2>
-      
       <form action="{{ route('perfil.update') }}" method="POST">
         @csrf
-        
-        <label for="name">Nome</label>
-        <input 
-          type="text" 
-          id="name" 
-          name="name" 
-          value="{{ old('name', $user->name ?? '') }}"
-          required
-        >
-        @error('name')
-          <span class="error">{{ $message }}</span>
-        @enderror
-
         <label for="nickname">Apelido / Nickname</label>
-        <input 
-          type="text" 
-          id="nickname" 
-          name="nickname" 
-          value="{{ old('nickname', $user->nickname ?? '') }}"
-        >
-        @error('nickname')
-          <span class="error">{{ $message }}</span>
-        @enderror
-
-        <label for="emailConfig">Email</label>
-        <input 
-          type="email" 
-          id="emailConfig" 
-          value="{{ $user->email ?? '' }}"
-          disabled
-        >
-        <small>Email não pode ser alterado nesta versão</small>
-
-        <label for="phone">Telefone</label>
-        <input 
-          type="text" 
-          id="phone" 
-          name="phone" 
-          placeholder="(11) 99999-9999"
-          value="{{ old('phone', $user->phone ?? '') }}"
-        >
-        @error('phone')
-          <span class="error">{{ $message }}</span>
-        @enderror
-
-        <div class="buttons">
-          <button type="submit" class="save">Salvar Alterações</button>
-          <button type="reset" class="cancel">Cancelar</button>
-        </div>
+        <input type="text" id="nickname" name="nickname" value="{{ old('nickname', $user->nickname ?: $user->username) }}" required>
+        @error('nickname')<span class="error">{{ $message }}</span>@enderror
+        <div class="buttons"><button type="submit" class="save">Salvar Alterações</button><button type="reset" class="cancel">Cancelar</button></div>
       </form>
 
-      <!-- Logout -->
-      <div class="logout-section">
-        <h3>Desconectar</h3>
-        <form action="{{ route('logout') }}" method="POST" style="display: inline;">
+      <div class="security-card">
+        <h3>QR de segurança</h3>
+        @if ($qrCodeUrl)
+          <p>Use este QR no aplicativo autenticador. O código de 6 dígitos pode ser usado para trocar sua senha sem informar a senha atual.</p>
+          <div class="qr-wrapper"><img src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&data={{ urlencode($qrCodeUrl) }}" alt="QR Code do autenticador"></div>
+          <div class="secret-row"><label for="two-factor-secret">Chave manual</label><div class="copy-control"><input type="text" id="two-factor-secret" value="{{ $user->two_factor_secret }}" readonly><button type="button" class="copy-btn" id="copy-two-factor-secret">Copiar</button></div></div>
+        @else
+          <p>O QR de segurança ainda não está configurado.</p>
+        @endif
+      </div>
+
+      <div class="security-card">
+        <h3>Alterar senha</h3>
+        <p>Informe a senha atual ou o código de 6 dígitos gerado pelo QR.</p>
+        <form action="{{ route('perfil.password.update') }}" method="POST">
           @csrf
-          <button type="submit" class="logout-btn">Fazer Logout</button>
+          <label for="current_password">Senha atual (opcional se usar o QR)</label>
+          <input type="password" id="current_password" name="current_password" autocomplete="current-password">
+          @error('current_password')<span class="error">{{ $message }}</span>@enderror
+          <label for="two_factor_code">Código do QR / Autenticador</label>
+          <input type="text" id="two_factor_code" name="two_factor_code" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" placeholder="000000">
+          @error('two_factor_code')<span class="error">{{ $message }}</span>@enderror
+          <label for="password">Nova senha</label>
+          <input type="password" id="password" name="password" minlength="6" required autocomplete="new-password">
+          <label for="password_confirmation">Confirmar nova senha</label>
+          <input type="password" id="password_confirmation" name="password_confirmation" minlength="6" required autocomplete="new-password">
+          @error('password')<span class="error">{{ $message }}</span>@enderror
+          <div class="buttons"><button type="submit" class="save">Atualizar senha</button></div>
         </form>
       </div>
+
+      <div class="logout-section"><h3>Desconectar</h3><form action="{{ route('logout') }}" method="POST" style="display: inline;">@csrf<button type="submit" class="logout-btn">Fazer Logout</button></form></div>
     </div>
   </div>
 
-  <!-- JS PARA TROCAR AS SEÇÕES -->
   <script>
-    const navLinks = document.querySelectorAll("nav a");
-    const sections = document.querySelectorAll(".section");
-    
-    navLinks.forEach(link => {
-      link.addEventListener("click", (e) => {
-        e.preventDefault();
-        // Remove a classe "active" de todos os botões
-        navLinks.forEach(item => item.classList.remove("active"));
-        link.classList.add("active");
-        // Esconde todas as seções
-        sections.forEach(section => section.classList.remove("active"));
-        // Mostra a seção correspondente
-        const target = link.getAttribute("data-section");
-        document.getElementById(target).classList.add("active");
-      });
-    });
-
-    // Atualizar contador de caracteres
-    function updateCharCount(textarea) {
-      const count = textarea.value.length;
-      document.getElementById('charCount').textContent = count;
-    }
+    const copyButton = document.getElementById('copy-two-factor-secret');
+    const secretInput = document.getElementById('two-factor-secret');
+    copyButton?.addEventListener('click', async () => { await navigator.clipboard.writeText(secretInput.value); copyButton.textContent = 'Copiado!'; setTimeout(() => copyButton.textContent = 'Copiar', 1800); });
+    const navLinks = document.querySelectorAll('nav a');
+    const sections = document.querySelectorAll('.section');
+    navLinks.forEach(link => link.addEventListener('click', event => { event.preventDefault(); navLinks.forEach(item => item.classList.remove('active')); link.classList.add('active'); sections.forEach(section => section.classList.remove('active')); document.getElementById(link.dataset.section).classList.add('active'); }));
   </script>
 </body>
-
 </html>

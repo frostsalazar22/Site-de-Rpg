@@ -35,9 +35,9 @@
                 </label>
                 <input 
                     type="text" 
-                    id="username"
-                    name="username" 
-                    placeholder="seu_usuario" 
+                    id="nickname"
+                    name="nickname" 
+                    placeholder="seu_nickname" 
                     required
                     autofocus
                 >
@@ -114,7 +114,7 @@
     const inputs = document.querySelectorAll('.code-digit');
     const fullCodeInput = document.getElementById('full-code');
     const submitBtn = document.getElementById('btn-submit');
-    const emailInput = document.getElementById('username');
+    const nicknameInput = document.getElementById('nickname');
     const passwordInput = document.getElementById('new_password');
     const confirmInput = document.getElementById('new_password_confirmation');
 
@@ -122,7 +122,7 @@
         const code = Array.from(inputs).map(i => i.value).join('');
         fullCodeInput.value = code;
         const isValid = code.length === 6 && 
-                       emailInput.value && 
+                       nicknameInput.value && 
                        passwordInput.value.length >= 8 &&
                        passwordInput.value === confirmInput.value;
         submitBtn.disabled = !isValid;
@@ -154,7 +154,7 @@
         });
     });
 
-    [emailInput, passwordInput, confirmInput].forEach(input => {
+    [nicknameInput, passwordInput, confirmInput].forEach(input => {
         input.addEventListener('input', checkForm);
     });
 </script>

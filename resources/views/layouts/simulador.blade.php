@@ -1,8 +1,9 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-theme="{{ data_get(session('user'), 'dark_mode', false) ? 'dark' : 'light' }}" data-dark-mode="{{ data_get(session('user'), 'dark_mode', false) ? 'true' : 'false' }}">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>@yield('title', 'Simulador de RPG')</title>
 
     <!-- Evita FOUC: marca documento como carregando até o loader aplicar overrides -->
@@ -41,6 +42,7 @@
 
     <script src="{{ asset('js/pagina%20de%20simulador/funcao%20de%20loader/scale-fix.js') }}"></script>
     <script src="{{ asset('js/pagina%20de%20simulador/funcao%20de%20loader/css-loader.js') }}"></script>
+    <script src="{{ asset('js/thema/thema.js') }}"></script>
 
     @stack('scripts')
 </body>

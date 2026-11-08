@@ -3,25 +3,31 @@
 @section('title', 'Ficha Offline - Circuito RPG')
 
 @section('css')
-    <link rel="stylesheet" href="{{ asset('css/ficha-offline/ficha-offline.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/ficha-offline/' . (data_get(session('user'), 'dark_mode', false) ? 'ficha-offline_escuro.css' : 'ficha-offline_claro.css')) }}">
+    <link rel="stylesheet" href="{{ asset('css/theme-toggle/' . (data_get(session('user'), 'dark_mode', false) ? '_escuro.css' : '_claro.css')) }}">
 @endsection
 
 @section('content')
 
-<!-- Botão principal -->
-<div class="center">
-    <button class="open-panel">Criar ficha offline (sem login)</button>
-</div>
-
-<!-- Painel -->
-<div class="panel">
-
-    <!-- BOTÃO VOLTAR -->
+<main class="ficha-page">
     <a href="{{ route('informacoes') }}" class="btn-voltar" aria-label="Voltar">
-        ←
+        <span aria-hidden="true">←</span>
+        <span>Voltar</span>
     </a>
 
-    <h2>Criação de Ficha Offline</h2>
+    <button class="theme-toggle ficha-theme-toggle" id="themeToggle" type="button" aria-label="Trocar tema">
+        <span class="theme-toggle-icon" aria-hidden="true">☾</span>
+        <span class="theme-toggle-copy">Trocar tema</span>
+    </button>
+
+    <section class="panel" aria-labelledby="titulo-ficha">
+    <header class="panel-header">
+        <span class="panel-eyebrow">FERRAMENTA SEM LOGIN</span>
+        <h1 id="titulo-ficha">Criação de Ficha <span>Offline</span></h1>
+        <p>Monte uma ficha rapidamente por descrição ou preencha cada atributo manualmente.</p>
+    </header>
+
+    <div class="panel-body">
 
     <!-- Seletor de Entidade -->
     <label>Tipo de Ficha</label>
@@ -181,47 +187,9 @@
         </form>
     </div>
 
-</div>
-
-</div>
-
-<style>
-    .btn-voltar {
-        position: fixed;
-        top: 24px;
-        left: 24px;
-        width: 44px;
-        height: 44px;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 1.4rem;
-        color: #eaeaea;
-        text-decoration: none;
-        background: rgba(255, 255, 255, 0.03);
-        border-radius: 50%;
-        backdrop-filter: blur(6px);
-        border: 1px solid rgba(255, 255, 255, 0.08);
-        transition: background 0.3s ease, transform 0.2s ease;
-        z-index: 1000;
-    }
-
-    .btn-voltar:hover {
-        background: rgba(255, 255, 255, 0.08);
-        transform: translateX(-2px);
-    }
-
-    fieldset {
-        border: 1px solid rgba(255, 255, 255, 0.1);
-        padding: 15px;
-        margin-bottom: 20px;
-        border-radius: 8px;
-    }
-
-    legend {
-        padding: 0 8px;
-    }
-</style>
+    </div>
+    </section>
+</main>
 
 <script>
 /* =====================================
@@ -253,11 +221,11 @@ function updateEntityFields() {
 
     // Mostrar/esconder fieldsets
     document.querySelectorAll('fieldset[data-entity]').forEach(fieldset => {
-        fieldset.style.display = fieldset.dataset.entity === selectedEntity ? 'block' : 'none';
+        fieldset.style.display = fieldset.dataset.entity === selectedEntity ? 'grid' : 'none';
     });
 
     // Mostrar/esconder campos individuais
-    document.querySelectorAll('[data-entity]').forEach(field => {
+    document.querySelectorAll('input[data-entity], textarea[data-entity], select[data-entity]').forEach(field => {
         if (field.dataset.entity === selectedEntity) {
             field.style.display = 'block';
         } else {
@@ -518,4 +486,3 @@ if (btnExportar) {
 </script>
 
 @endsection
-

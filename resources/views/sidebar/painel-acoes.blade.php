@@ -1,4 +1,11 @@
-<link rel="stylesheet" href="{{ asset('css/formulario/painel_acoes_simples.css') }}">
+
+<link rel="stylesheet" href="{{ asset('css/formulario/' . (data_get(session('user'), 'dark_mode', false) ? 'painel_acoes_simples_escuro.css' : 'painel_acoes_simples_claro.css')) }}">
+
+
+<!-- 
+<link rel="stylesheet" href="{{ asset('css/formulario/painel_acoes_simples_claro.css') }}"> 
+<link rel="stylesheet" href="{{ asset('css/formulario/painel_acoes_simples_escuro.css') }}">
+-->
 
 <nav class="acoes-panel">
     {{-- BOTÕES COMUNS --}}

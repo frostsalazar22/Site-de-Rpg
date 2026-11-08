@@ -1,5 +1,18 @@
-<link rel="stylesheet" href="{{ asset('css/formulario/painel_bestiario.css') }}">
-<link rel="stylesheet" href="{{ asset('css/formulario/painel_bestiario_extras.css') }}">
+<link rel="stylesheet" href="{{ asset('css/formulario/' . (data_get(session('user'), 'dark_mode', false) ? 'painel_bestiario_escuro.css' : 'painel_bestiario_claro.css')) }}"> 
+<link rel="stylesheet" href="{{ asset('css/formulario/' . (data_get(session('user'), 'dark_mode', false) ? 'painel_bestiario_extras_escuro.css' : 'painel_bestiario_extras_claro.css')) }}">
+
+<!-- 
+<link rel="stylesheet" href="{{ asset('css/formulario/painel_bestiario_claro.css') }}"> 
+<link rel="stylesheet" href="{{ asset('css/formulario/painel_bestiario_extras_claro.css') }}">
+
+
+<link rel="stylesheet" href="{{ asset('css/formulario/painel_bestiario_escuro.css') }}">
+<link rel="stylesheet" href="{{ asset('css/formulario/painel_bestiario_extras_escuro.css') }}">
+
+-->
+
+
+
 
 {{-- ================= SIDEBAR DIREITA ================= --}}
 <aside class="panel sidebar-direita">

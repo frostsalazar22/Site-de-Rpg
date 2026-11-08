@@ -320,7 +320,7 @@ function formatarPreco($preco) {
           <!-- Stats principais -->
           <div class="mechanics-stats">
             @if($equipamento->bonus)
-            <div class="stat-tile">
+            <div class="stat-tile stat-tile--long">
               <small>Bônus</small>
               <strong class="danger-text" style="white-space: pre-line;">{{ $equipamento->bonus }}</strong>
             </div>

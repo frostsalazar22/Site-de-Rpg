@@ -1,0 +1,130 @@
+/* ==================== PAINEL DE AÇÕES SIMPLIFICADO ==================== */
+.acoes-panel {
+  display: flex;
+  flex-direction: column;
+  list-style: none;
+  padding: 8px 0;
+  margin: 0;
+  height: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
+  gap: 0;
+}
+
+/* ==================== BOTÃO/ITEM ==================== */
+.acao-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 12px;
+  background: transparent;
+  color: #241017;
+  text-decoration: none;
+  border: none;
+  border-left: 3px solid transparent;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-size: 12px;
+  text-align: left;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.acao-btn:hover {
+  background: rgba(179, 18, 45, 0.07);
+  border-left-color: #b3122d;
+  padding-left: 10px;
+}
+
+/* Ícone */
+.acao-btn-icon {
+  display: inline-block;
+  font-size: 15px;
+  min-width: 18px;
+  text-align: center;
+  flex-shrink: 0;
+}
+
+/* Texto */
+.acao-btn-text {
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 12px;
+}
+
+/* ==================== DIVISOR ==================== */
+.acoes-divisor {
+  border: none;
+  height: 1px;
+  background: rgba(179, 18, 45, 0.16);
+  margin: 6px 0;
+}
+
+/* ==================== BOTÃO ESPECIAL - EXCLUSÃO ==================== */
+.acao-excluir {
+  border-left-color: transparent;
+}
+
+.acao-excluir:hover {
+  background: rgba(179, 18, 45, 0.1);
+  border-left-color: #b3122d;
+  color: #b3122d;
+}
+
+/* ==================== BOTÃO ESPECIAL - CREATE ==================== */
+.acao-create {
+  border-left-color: transparent;
+  font-weight: 500;
+}
+
+.acao-create:hover {
+  background: rgba(22, 132, 91, 0.1);
+  border-left-color: #16845b;
+  color: #16845b;
+}
+
+/* ==================== BOTÃO ESPECIAL - UPDATE ==================== */
+.acao-update {
+  border-left-color: transparent;
+  font-weight: 500;
+}
+
+.acao-update:hover {
+  background: rgba(35, 104, 189, 0.1);
+  border-left-color: #2368bd;
+  color: #2368bd;
+}
+
+/* ==================== BOTÃO ESPECIAL - PDF ==================== */
+.acao-pdf {
+  border-left-color: transparent;
+  font-weight: 500;
+}
+
+.acao-pdf:hover {
+  background: rgba(199, 139, 0, 0.12);
+  border-left-color: #c78b00;
+  color: #c78b00;
+}
+
+/* ==================== SCROLLBAR ==================== */
+.acoes-panel::-webkit-scrollbar {
+  width: 6px;
+}
+
+.acoes-panel::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.acoes-panel::-webkit-scrollbar-thumb {
+  background: rgba(179, 18, 45, 0.16);
+  border-radius: 3px;
+}
+
+.acoes-panel::-webkit-scrollbar-thumb:hover {
+  background: rgba(179, 18, 45, 0.28);
+}

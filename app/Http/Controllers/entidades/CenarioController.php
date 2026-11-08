@@ -94,17 +94,17 @@ class CenarioController extends Controller
 
             // IMAGEM
             'imagem_tipo' => 'nullable|in:arquivo,url',
-            'imagem_arquivo' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
-            'imagem_url' => 'nullable|url',
+            'imagem_upload' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
+            'imagem_link' => 'nullable|url',
         ]);
 
         // Processar imagem
         if ($request->filled('imagem_tipo')) {
-            if ($request->imagem_tipo === 'arquivo' && $request->hasFile('imagem_arquivo')) {
-                $data['imagem_valor'] = $request->file('imagem_arquivo')->store('cenarios', 'public');
+            if ($request->imagem_tipo === 'arquivo' && $request->hasFile('imagem_upload')) {
+                $data['imagem_valor'] = $request->file('imagem_upload')->store('cenarios', 'public');
                 $data['imagem_tipo'] = 'arquivo';
-            } elseif ($request->imagem_tipo === 'url' && $request->filled('imagem_url')) {
-                $data['imagem_valor'] = $request->imagem_url;
+            } elseif ($request->imagem_tipo === 'url' && $request->filled('imagem_link')) {
+                $data['imagem_valor'] = $request->imagem_link;
                 $data['imagem_tipo'] = 'url';
             }
         }

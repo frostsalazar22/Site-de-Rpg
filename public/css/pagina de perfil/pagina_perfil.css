@@ -42,6 +42,12 @@ header p { color: var(--muted); font-size: 14px; }
 .back-link a { color: var(--muted); text-decoration: none; }
 .back-link a:hover { color: #fff; }
 
+.profile-theme-toggle {
+  position: absolute;
+  left: 22px;
+  top: 18px;
+}
+
 /* ---------- Navegação com indicador ---------- */
 nav { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 18px 0 6px; padding-bottom: 8px; border-bottom: 1.6px solid rgba(255, 255, 255, 0.1); }
 nav a { position: relative; padding: 12px 8px; text-align: center; color: #cbd5e1; text-decoration: none; font-weight: 600; border-radius: 12px; transition: color 0.25s ease, transform 0.2s ease, background 0.25s ease; white-space: nowrap; }
@@ -110,9 +116,11 @@ select:focus-visible { outline: 2px solid color-mix(in srgb, var(--secondary) 65
 /* <= 560px: navegação vira carrossel horizontal, botões em 1 coluna,  link "voltar" abaixo do título para não sobrepor */
 @media (max-width: 560px) { .container {   margin: 22px auto;   padding: 18px;   padding-left: max(16px, env(safe-area-inset-left));   padding-right: max(16px, env(safe-area-inset-right)); }
  .back-link {   position: static;   display: block;   margin-bottom: 10px;   text-align: left; }
+ .profile-theme-toggle { position: static; margin-bottom: 12px; }
  .profile-icon {   width: 80px;   height: 80px;   font-size: 46px; } header h1 {   font-size: 22px; } header p {   font-size: 12px; }
  /* Tabs como lista rolável horizontal (sem quebrar layout) */ nav {   display: flex;   gap: 10px;   overflow-x: auto;   padding-bottom: 10px;   scrollbar-width: thin;   -webkit-overflow-scrolling: touch;   border-bottom: 1.6px solid rgba(255, 255, 255, 0.1); } nav a {   flex: 0 0 auto;   padding: 10px 12px;   min-width: max-content;   scroll-snap-align: start; } nav::-webkit-scrollbar {   height: 6px; }
  .buttons {   grid-template-columns: 1fr; }
+ .copy-control { grid-template-columns: 1fr; }
  .stats {   display: block; /* uma coluna para leitura fácil */ } }
 
 /* <= 380px: compacta ainda mais */
@@ -202,6 +210,28 @@ textarea:invalid {
   transform: translateY(0);
 }
 
+/* ========== SEGURANCA DA CONTA ========== */
+.security-card {
+  margin-top: 24px;
+  padding: 18px;
+  background: var(--card-bg);
+  border: 1px solid var(--card-brd);
+  border-radius: 14px;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.04), 0 10px 24px rgba(0, 0, 0, 0.25);
+}
+
+.security-card h3 { margin: 0 0 8px; font-size: 16px; }
+.security-card p { margin: 0 0 14px; color: var(--muted); line-height: 1.5; }
+.qr-wrapper { display: grid; place-items: center; width: fit-content; margin: 16px auto; padding: 10px; background: #fff; border-radius: 10px; }
+.qr-wrapper img { display: block; width: 220px; height: 220px; }
+.secret-row { margin-top: 12px; }
+.secret-row label { margin-top: 0; }
+.copy-control { display: grid; grid-template-columns: 1fr auto; gap: 8px; }
+.copy-control input { min-width: 0; }
+.copy-btn { padding: 0 14px; border: 0; border-radius: 10px; color: #fff; background: linear-gradient(135deg, var(--secondary), var(--primary)); cursor: pointer; font-weight: 700; }
+.copy-btn:hover { filter: brightness(1.1); }
+.security-card small { margin-top: 8px; }
+
 /* ========== SMALL TEXT ========== */
 small {
   display: block;
@@ -210,3 +240,28 @@ small {
   margin-top: 4px;
 }
 
+.session-code-profile {
+  margin-top: 22px;
+  padding: 14px 16px;
+  border: 1px solid var(--card-brd);
+  border-radius: 12px;
+  background: var(--card-bg);
+}
+
+.session-code-profile label {
+  margin-top: 0;
+}
+
+.session-code-value {
+  margin-top: 8px;
+  color: var(--primary);
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.session-code-value.is-empty {
+  color: var(--muted);
+  font-size: 14px;
+  letter-spacing: normal;
+}

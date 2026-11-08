@@ -1146,7 +1146,7 @@ if (window.PainelReferenceLoaded) {
         radioUrl.checked = true;
         radioUrl.dispatchEvent(new Event('change', { bubbles: true }));
       }
-      if (setFormValue(form, 'imagem_url', entity.imagem_valor)) fieldsSet++;
+      if (setFormValue(form, 'imagem_link', entity.imagem_valor)) fieldsSet++;
     }
 
     // ===== CÓPIA BASEADA NA CATEGORIA =====

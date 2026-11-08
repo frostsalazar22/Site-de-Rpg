@@ -1,9 +1,9 @@
 document.addEventListener("DOMContentLoaded", () => {
-  // Procurar por radios de tipo_imagem (pode estar em múltiplos formulários)
-  const radios = document.querySelectorAll('input[name="tipo_imagem"]');
+  // Procurar por radios de imagem_tipo (mesmo padrão usado em todas as entidades)
+  const radios = document.querySelectorAll('input[name="imagem_tipo"]');
   
   if (radios.length === 0) {
-    console.warn('[imagem-toggle] Nenhum radio encontrado com name="tipo_imagem"');
+    console.warn('[imagem-toggle] Nenhum radio encontrado com name="imagem_tipo"');
     return;
   }
 
@@ -27,20 +27,20 @@ document.addEventListener("DOMContentLoaded", () => {
 
     // Listener para mudança
     radio.addEventListener("change", () => {
-      if (radio.value === "upload") {
+      if (radio.value === "arquivo") {
         uploadBox.classList.remove("hidden");
         linkBox.classList.add("hidden");
-        console.log('[imagem-toggle] Modo: upload');
-      } else if (radio.value === "link") {
+        console.log('[imagem-toggle] Modo: arquivo');
+      } else if (radio.value === "url") {
         linkBox.classList.remove("hidden");
         uploadBox.classList.add("hidden");
-        console.log('[imagem-toggle] Modo: link');
+        console.log('[imagem-toggle] Modo: url');
       }
     });
   });
 
   // Inicializar estado correto no carregamento
-  const checkedRadio = document.querySelector('input[name="tipo_imagem"]:checked');
+  const checkedRadio = document.querySelector('input[name="imagem_tipo"]:checked');
   if (checkedRadio) {
     checkedRadio.dispatchEvent(new Event('change', { bubbles: true }));
   }

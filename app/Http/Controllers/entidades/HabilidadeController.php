@@ -36,6 +36,12 @@ class HabilidadeController extends Controller
     // Salva uma nova Habilidade
     public function store(Request $request)
     {
+        if ($request->filled('tipo_imagem') && !$request->filled('imagem_tipo')) {
+            $request->merge([
+                'imagem_tipo' => $request->tipo_imagem === 'upload' ? 'arquivo' : ($request->tipo_imagem === 'link' ? 'url' : $request->tipo_imagem),
+            ]);
+        }
+
         $data = $request->validate([
             // IDENTIFICAÇÃO
             'nome' => 'required|string|max:255',
@@ -97,19 +103,19 @@ class HabilidadeController extends Controller
             'impacto_ambiente' => 'nullable|string',
 
             // IMAGEM
-            'tipo_imagem' => 'nullable|in:upload,link',
+            'imagem_tipo' => 'nullable|in:arquivo,url',
             'imagem_upload' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
             'imagem_link' => 'nullable|url',
         ]);
 
         // Processar imagem
-        if ($request->filled('tipo_imagem')) {
-            if ($request->tipo_imagem === 'upload' && $request->hasFile('imagem_upload')) {
+        if ($request->filled('imagem_tipo')) {
+            if ($request->imagem_tipo === 'arquivo' && $request->hasFile('imagem_upload')) {
                 $data['imagem_valor'] = $request->file('imagem_upload')->store('habilidades', 'public');
-                $data['tipo_imagem'] = 'upload';
-            } elseif ($request->tipo_imagem === 'link' && $request->filled('imagem_link')) {
+                $data['imagem_tipo'] = 'arquivo';
+            } elseif ($request->imagem_tipo === 'url' && $request->filled('imagem_link')) {
                 $data['imagem_valor'] = $request->imagem_link;
-                $data['tipo_imagem'] = 'link';
+                $data['imagem_tipo'] = 'url';
             }
         }
 
@@ -159,6 +165,12 @@ class HabilidadeController extends Controller
     // Atualiza a Habilidade
     public function update(Request $request, Habilidade $habilidade)
     {
+        if ($request->filled('tipo_imagem') && !$request->filled('imagem_tipo')) {
+            $request->merge([
+                'imagem_tipo' => $request->tipo_imagem === 'upload' ? 'arquivo' : ($request->tipo_imagem === 'link' ? 'url' : $request->tipo_imagem),
+            ]);
+        }
+
         $data = $request->validate([
             // IDENTIFICAÇÃO
             'nome' => 'required|string|max:255',
@@ -220,14 +232,14 @@ class HabilidadeController extends Controller
             'impacto_ambiente' => 'nullable|string',
 
             // IMAGEM
-            'tipo_imagem' => 'nullable|in:upload,link',
+            'imagem_tipo' => 'nullable|in:arquivo,url',
             'imagem_upload' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
             'imagem_link' => 'nullable|url',
         ]);
         
         // Processar imagem
-        if ($request->filled('tipo_imagem')) {
-            if ($request->tipo_imagem === 'upload' && $request->hasFile('imagem_upload')) {
+        if ($request->filled('imagem_tipo')) {
+            if ($request->imagem_tipo === 'arquivo' && $request->hasFile('imagem_upload')) {
                 // Remove imagem anterior se era arquivo
                 if ($habilidade->imagem_valor && $habilidade->imagem_tipo === 'arquivo') {
                     Storage::disk('public')->delete($habilidade->imagem_valor);
@@ -235,7 +247,7 @@ class HabilidadeController extends Controller
 
                 $data['imagem_valor'] = $request->file('imagem_upload')->store('habilidades', 'public');
                 $data['imagem_tipo'] = 'arquivo';
-            } elseif ($request->tipo_imagem === 'link' && $request->filled('imagem_link')) {
+            } elseif ($request->imagem_tipo === 'url' && $request->filled('imagem_link')) {
                 // Remove imagem anterior se era arquivo
                 if ($habilidade->imagem_valor && $habilidade->imagem_tipo === 'arquivo') {
                     Storage::disk('public')->delete($habilidade->imagem_valor);

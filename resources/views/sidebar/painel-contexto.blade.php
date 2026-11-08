@@ -1,4 +1,16 @@
-<link rel="stylesheet" href="{{ asset('css/formulario/painel_contexto.css') }}">
+<link rel="stylesheet" href="{{ asset('css/formulario/' . (data_get(session('user'), 'dark_mode', false) ? 'painel_contexto_escuro.css' : 'painel_contexto_claro.css')) }}"> 
+
+<!-- 
+<link rel="stylesheet" href="{{ asset('css/formulario/painel_contexto_claro.css') }}"> 
+
+<link rel="stylesheet" href="{{ asset('css/formulario/painel_contexto_escuro.css') }}">
+
+-->
+
+
+
+
+
 
 <aside class="panel panel-contexto">
 

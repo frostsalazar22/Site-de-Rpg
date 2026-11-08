@@ -1,0 +1,17 @@
+.panel-contexto { position: fixed; right: 0; top: 0; bottom: 0; width: 20%; background: var(--bg-panel, #ffffff); border-left: 1px solid rgba(179, 18, 45, 0.20); display: flex; flex-direction: column; overflow: hidden; z-index: 1100; font-family: "Segoe UI", system-ui, sans-serif; color: var(--text, #241017); }
+
+/* Tabs */
+.contexto-tabs { display: flex; border-bottom: 1px solid rgba(179, 18, 45, 0.20); background: var(--bg-toolbar, #fff7f8); flex-shrink: 0; padding: 0; margin: 0; }
+
+.contexto-tab { flex: 1; padding: 12px 10px; background: none; border: none; color: #735560; font-size: 12px; cursor: pointer; transition: all 0.2s ease; white-space: nowrap; text-overflow: ellipsis; overflow: hidden; }
+
+.contexto-tab:hover { background: rgba(179, 18, 45, 0.06); color: #241017; }
+
+.contexto-tab.ativo { color: #ffffff; border-bottom: 2px solid #b3122d; background: rgba(179, 18, 45, 0.10); }
+
+/* Conteúdo */
+.contexto-conteudo { flex: 1; overflow: hidden; display: flex; flex-direction: column; }
+
+.contexto-painel { display: none; width: 100%; height: 100%; overflow-y: auto; overflow-x: hidden; }
+
+.contexto-painel.ativo { display: flex; flex-direction: column; width: 100%; height: 100%; overflow-y: auto; overflow-x: hidden; }

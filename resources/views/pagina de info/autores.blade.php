@@ -7,7 +7,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" integrity="sha512-iecdLmaskl7CVkqkXNQ/ZH/XLlvWZOJyj7Yy7tcenmpD1ypASozpmT/E0iPtmFIB46ZmdtAc9eNBvH0H/ZpiBw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
-<link rel="stylesheet" href="{{ asset('css/pagina de info/pagina_autores_corrigido.css') }}">
+  <!-- <link rel="stylesheet" href="{{ asset('css/pagina de info/pagina_autores_escuro.css') }}"> -->
+<link rel="stylesheet" href="{{ asset('css/pagina de info/' . (data_get(session('user'), 'dark_mode', false) ? 'pagina_autores_escuro.css' : 'pagina_autores_claro.css')) }}">
 @endsection
 
 @section('content')
@@ -30,14 +31,9 @@
     <div class="title-wrapper">
       <span class="section-kicker">EQUIPE DE DESENVOLVIMENTO</span>
       <h1 class="section-title">
-        <span class="title-line">Autor do</span>
-        <span class="accent title-accent">Projeto</span>
+        <span class="title-line">Autor do <span class="accent title-accent">Projeto</span></span>
       </h1>
     </div>
-    <p class="section-subtitle">
-        Perfil do criador e painel lateral com as referências utilizadas no desenvolvimento.
-      <span class="subtitle-decoration"></span>
-    </p>
   </section>
 
   <!-- Main Content -->

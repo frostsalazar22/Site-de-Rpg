@@ -1,4 +1,4 @@
-<link rel="stylesheet" href="{{ asset('css/formulario/painel_reference.css') }}">
+<link rel="stylesheet" href="{{ asset('css/formulario/' . (data_get(session('user'), 'dark_mode', false) ? 'painel_reference_escuro.css' : 'painel_reference_claro.css')) }}"> 
 
 <aside class="reference-panel">
 

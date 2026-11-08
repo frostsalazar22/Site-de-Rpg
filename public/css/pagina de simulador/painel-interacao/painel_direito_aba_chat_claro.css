@@ -1,0 +1,45 @@
+/* =============================================== */
+/* ============= PAINEL DE INTERAÇÃO - ABA-CHAT ============= */
+/* =============================================== */
+
+/* ABA DE CHAT — Frost RPG System */
+.chat-window { display: flex; flex-direction: column; height: 100%; width: 100%; background: #F4F8FD; border-radius: 0px; overflow: hidden; position: relative; }
+
+/* ÁREA DAS MENSAGENS */
+.chat-messages { flex: 1; overflow-y: auto; padding: 12px; display: flex; flex-direction: column; gap: 8px; scrollbar-width: thin; scrollbar-color: #0047AB #0047AB; min-height: 0; }
+.chat-messages::-webkit-scrollbar { width: 6px; }
+.chat-messages::-webkit-scrollbar-thumb { background: #0047AB; border-radius: 10px; }
+
+/* MENSAGEM */
+.message { display: flex; align-items: flex-start; gap: 8px; margin: 0; }
+.message.dice-roll { justify-content: center; }
+
+/* Avatar */
+.avatar { width: calc(38px * var(--ui-scale)); height: calc(38px * var(--ui-scale)); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; color: #fff; font-size: 0.8rem; background: #0047AB; box-shadow: 0 0 8px rgba(11, 27, 51, 0.22); flex-shrink: 0; }
+
+/* Bolha */
+.bubble { background: #FFFFFF; padding: calc(12px * var(--ui-scale)) calc(14px * var(--ui-scale)); border-radius: 14px; max-width: 85%; box-shadow: 0 0 8px rgba(11, 27, 51, 0.22); display: flex; flex-direction: column; }
+.bubble.player { background: #E4EEFA; }
+.bubble.gm { border: 1px solid #0047AB; background: #FFFFFF; }
+.bubble.dice { border: 1px solid #0047AB; background: rgba(0, 71, 171, 0.1); color: #0047AB; text-align: left; box-shadow: 0 0 10px rgba(0, 71, 171, 0.3); border-radius: 12px; padding: 14px; }
+
+/* Nome, texto e hora */
+.bubble .name { font-weight: 600; color: #0047AB; margin-bottom: 4px; font-size: 0.85rem; }
+.bubble .text { color: #0B1B33; font-size: 0.9rem; line-height: 1.4; }
+.bubble.dice .text strong { color: #0047AB; }
+.bubble .time { color: #0047AB; font-size: 0.7rem; margin-top: 6px; align-self: flex-end; }
+
+/* CAMPO DE ENTRADA */
+.chat-input { background: #FFFFFF; border-top: 1px solid rgba(11, 27, 51, 0.12); padding: 8px 10px; display: flex; flex-direction: column; gap: 4px; z-index: 10; box-shadow: 0 -4px 10px rgba(11, 27, 51, 0.22); flex-shrink: 0; min-height: auto; }
+
+/* Linha principal */
+.input-row { display: flex; align-items: center; gap: 8px; }
+.input-row input { flex: 1; background: #F8FBFF; border: none; border-radius: 10px; padding: calc(12px * var(--ui-scale)); color: #0B1B33; font-size: 0.9rem; outline: none; min-width: 0; }
+.input-row input::placeholder { color: #0047AB; }
+.input-row .send-btn { background: #0047AB; color: #FFFFFF; border: none; border-radius: 10px; padding: calc(12px * var(--ui-scale)) calc(14px * var(--ui-scale)); cursor: pointer; font-size: 1.1rem; transition: background 0.3s; flex-shrink: 0; }
+.input-row .send-btn:hover { background: #0047AB; }
+
+/* Ícones */
+.icons { display: flex; justify-content: left; gap: 8px; flex-wrap: wrap; }
+.icons button { background: transparent; border: none; color: #0047AB; font-size: 1rem; cursor: pointer; transition: color 0.3s; padding: 0; flex-shrink: 0; }
+.icons button:hover { color: #0047AB; }

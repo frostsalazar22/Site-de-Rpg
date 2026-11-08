@@ -1,4 +1,5 @@
-<link rel="stylesheet" href="{{ asset('css/pagina de biblioteca/painel_resumo.css') }}">
+<link rel="stylesheet" href="{{ asset('css/pagina de biblioteca/' . (data_get(session('user'), 'dark_mode', false) ? 'painel_resumo_escuro.css' : 'painel_resumo_claro.css')) }}">
+
 
 <aside class="painel-resumo">
 
@@ -12,33 +13,51 @@
             @endphp
 
             <div class="resumo-card blue">
-                <span class="value">{{ $counts['personagens'] ?? 0 }}</span>
-                <span class="label">Personagens</span>
+                <div class="resumo-card-copy">
+                    <span class="value stat-value" data-key="personagens">{{ $counts['personagens'] ?? 0 }}</span>
+                    <span class="label">Personagens</span>
+                </div>
+                <img class="resumo-entity-icon" src="{{ asset('imagens/personagens.png') }}" alt="" aria-hidden="true">
             </div>
 
             <div class="resumo-card green">
-                <span class="value">{{ $counts['equipamentos'] ?? 0 }}</span>
-                <span class="label">Equipamentos</span>
+                <div class="resumo-card-copy">
+                    <span class="value stat-value" data-key="equipamentos">{{ $counts['equipamentos'] ?? 0 }}</span>
+                    <span class="label">Equipamentos</span>
+                </div>
+                <img class="resumo-entity-icon" src="{{ asset('imagens/equipamentos.png') }}" alt="" aria-hidden="true">
             </div>
 
             <div class="resumo-card purple">
-                <span class="value">{{ $counts['magias'] ?? 0 }}</span>
-                <span class="label">Magias</span>
+                <div class="resumo-card-copy">
+                    <span class="value stat-value" data-key="magias">{{ $counts['magias'] ?? 0 }}</span>
+                    <span class="label">Magias</span>
+                </div>
+                <img class="resumo-entity-icon" src="{{ asset('imagens/magias.png') }}" alt="" aria-hidden="true">
             </div>
 
             <div class="resumo-card red">
-                <span class="value">{{ $counts['criaturas'] ?? 0 }}</span>
-                <span class="label">Criaturas</span>
+                <div class="resumo-card-copy">
+                    <span class="value stat-value" data-key="criaturas">{{ $counts['criaturas'] ?? 0 }}</span>
+                    <span class="label">Criaturas</span>
+                </div>
+                <img class="resumo-entity-icon" src="{{ asset('imagens/criaturas.png') }}" alt="" aria-hidden="true">
             </div>
 
             <div class="resumo-card red">
-                <span class="value">{{ $counts['habilidades'] ?? 0 }}</span>
-                <span class="label">Habilidades</span>
+                <div class="resumo-card-copy">
+                    <span class="value stat-value" data-key="habilidades">{{ $counts['habilidades'] ?? 0 }}</span>
+                    <span class="label">Habilidades</span>
+                </div>
+                <img class="resumo-entity-icon" src="{{ asset('imagens/habilidades.png') }}" alt="" aria-hidden="true">
             </div>
 
             <div class="resumo-card red">
-                <span class="value">{{ $counts['cenarios'] ?? 0 }}</span>
-                <span class="label">Cenários</span>
+                <div class="resumo-card-copy">
+                    <span class="value stat-value" data-key="cenarios">{{ $counts['cenarios'] ?? 0 }}</span>
+                    <span class="label">Cenários</span>
+                </div>
+                <img class="resumo-entity-icon" src="{{ asset('imagens/cenarios.png') }}" alt="" aria-hidden="true">
             </div>
 
         </div>
