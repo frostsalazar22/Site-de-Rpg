@@ -93,7 +93,12 @@ async function joinByCode() {
   try {
     const invitedRoom = new URLSearchParams(window.location.search).get('room');
     const data = await post(window.ARENA_ROUTES.join, { code, room_id: state.targetRoom?.id || invitedRoom || null });
-    state.session = data.room; state.characters = data.characters; state.character = null;
+    state.session = data.room; state.characters = data.characters || []; state.character = null;
+    state.role = data.role === 'master' ? 'master' : 'player';
+    if (state.role === 'master') {
+      showSuccess('Sessao do mestre', 'Esta conta criou a mesa e entrara como mestre, controlando o simulador.', 'Mestre');
+      return;
+    }
     goToCharacterSelect();
   } catch (error) { showToast(error.message); }
   finally { $('btn-join-session').disabled = false; }
@@ -128,7 +133,12 @@ async function selectCharacter() {
   if (!state.session) return;
   $('btn-select-char').disabled = true;
   try {
-    await post(window.ARENA_ROUTES.character, { room_id: state.session.id, character: state.character?.id || null });
+    const data = await post(window.ARENA_ROUTES.character, { room_id: state.session.id, character: state.character?.id || null });
+    if (data.role === 'master') {
+      state.role = 'master'; state.character = null;
+      showSuccess('Sessao do mestre', 'Esta conta criou a mesa e entrara como mestre, controlando o simulador.', 'Mestre');
+      return;
+    }
     showSuccess(state.character ? 'Personagem selecionado' : 'Acesso autorizado',
       state.character ? 'Você está pronto para a aventura' : 'Aguarde o mestre atribuir seu personagem na mesa', 'Jogador');
   } catch (error) { showToast(error.message); }

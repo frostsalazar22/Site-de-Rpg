@@ -3,18 +3,26 @@ setlocal
 cd /d "%~dp0"
 set "PHP_BIN="
 set "PHP_RUNNER="
-where herd >nul 2>nul
-if not errorlevel 1 (
-  set "PHP_BIN=herd"
-  set "PHP_RUNNER=herd"
+rem Prefere o PHP 8.2 incluido no projeto. O CLI do Herd depende do app desktop aberto.
+if exist "%~dp0.runtime\php82\php.exe" (
+  set "PHP_BIN=%~dp0.runtime\php82\php.exe"
   goto :php_ready
 )
 where php >nul 2>nul
-if not errorlevel 1 set "PHP_BIN=php"
-if defined PHP_BIN goto :php_ready
-if exist ".runtime\php82\php.exe" set "PHP_BIN=%~dp0.runtime\php82\php.exe"
+if not errorlevel 1 (
+  set "PHP_BIN=php"
+  goto :php_ready
+)
+where herd >nul 2>nul
+if not errorlevel 1 (
+  call herd php -v >nul 2>nul
+  if not errorlevel 1 (
+    set "PHP_RUNNER=herd"
+    goto :php_ready
+  )
+)
 if not defined PHP_BIN (
-  echo PHP nao encontrado. Habilite o PHP 8.2 ou superior no PATH ou o CLI do Laravel Herd.
+  echo PHP nao encontrado ou indisponivel. Use o PHP incluido em .runtime, habilite o PHP no PATH ou inicie o Laravel Herd.
   goto :failed
 )
 :php_ready

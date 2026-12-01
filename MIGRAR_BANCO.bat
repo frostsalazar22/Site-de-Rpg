@@ -2,20 +2,33 @@
 setlocal
 cd /d "%~dp0"
 
-rem Detecta o runner de PHP (prioriza Laravel Herd)
-set "PHP_CMD="
-where herd >nul 2>nul && set "PHP_CMD=herd php"
-if not defined PHP_CMD (
-	where php >nul 2>nul && set "PHP_CMD=php"
+rem Prefere o PHP 8.2 incluido no projeto. O CLI do Herd depende do app desktop aberto.
+set "PHP_BIN="
+set "PHP_RUNNER="
+if exist "%~dp0.runtime\php82\php.exe" (
+	set "PHP_BIN=%~dp0.runtime\php82\php.exe"
+	goto :php_ready
 )
-
-if not defined PHP_CMD (
-	echo Nao foi encontrado 'herd' nem 'php' no PATH.
-	echo Abra o Laravel Herd e habilite o CLI, ou adicione o PHP ao PATH.
+where php >nul 2>nul
+if not errorlevel 1 (
+	set "PHP_BIN=php"
+	goto :php_ready
+)
+where herd >nul 2>nul
+if not errorlevel 1 (
+	call herd php -v >nul 2>nul
+	if not errorlevel 1 (
+		set "PHP_RUNNER=herd"
+		goto :php_ready
+	)
+)
+if not defined PHP_BIN (
+	echo PHP nao encontrado ou indisponivel. Use o PHP incluido em .runtime, habilite o PHP no PATH ou inicie o Laravel Herd.
 	pause
 	exit /b 1
 )
 
+:php_ready
 rem Este projeto usa o MySQL iniciado pelo DBngin, nao SQLite.
 findstr /R /B /C:"DB_CONNECTION=mysql" ".env" >nul
 if errorlevel 1 (
@@ -26,11 +39,11 @@ if errorlevel 1 (
 )
 
 echo Limpando o cache de configuracao...
-%PHP_CMD% artisan config:clear
+call :run_php artisan config:clear
 if errorlevel 1 goto :failed
 
 echo Rodando migrations no MySQL configurado no .env...
-%PHP_CMD% artisan migrate --force
+call :run_php artisan migrate --force
 set "EXITCODE=%ERRORLEVEL%"
 
 if not "%EXITCODE%"=="0" (
@@ -50,3 +63,11 @@ echo.
 echo Nao foi possivel ler a configuracao do Laravel.
 pause
 exit /b 1
+
+:run_php
+if "%PHP_RUNNER%"=="herd" (
+	herd php %*
+) else (
+	"%PHP_BIN%" %*
+)
+exit /b %ERRORLEVEL%

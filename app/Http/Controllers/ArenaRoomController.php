@@ -41,9 +41,11 @@ final class ArenaRoomController extends Controller
         abort_if($board->mode === 'alone' && $board->master_user_id !== $userId, 403, 'Esta sessão é individual.');
         $access->admit($request, $board);
         User::whereKey($userId)->update(['current_session_code' => $board->session_code]);
+        $role = $board->master_user_id === $userId ? 'master' : 'player';
+        $characters = $role === 'master' ? [] : $access->characters($board, $userId);
         return response()->json(['room' => ['id' => $board->public_id, 'name' => $board->name,
             'number' => '#'.$board->id, 'code' => $board->session_code, 'mode' => $board->mode],
-            'characters' => $access->characters($board, $userId)])->header('Cache-Control', 'no-store');
+            'role' => $role, 'characters' => $characters])->header('Cache-Control', 'no-store');
     }
 
     public function characters(Request $request, ArenaAccess $access): JsonResponse
@@ -51,8 +53,9 @@ final class ArenaRoomController extends Controller
         $data = $request->validate(['room_id' => 'required|uuid']);
         $board = ArenaBoard::where('public_id', $data['room_id'])->firstOrFail();
         abort_unless($access->allowed($request, $board), 403, 'Entre nesta sala usando o código de acesso.');
-        return response()->json(['characters' => $access->characters($board,
-            (int) $request->session()->get('user.id'))])->header('Cache-Control', 'no-store');
+        $userId = (int) $request->session()->get('user.id');
+        $characters = $board->master_user_id === $userId ? [] : $access->characters($board, $userId);
+        return response()->json(['characters' => $characters])->header('Cache-Control', 'no-store');
     }
 
     public function selectCharacter(Request $request, ArenaAccess $access): JsonResponse
@@ -60,13 +63,17 @@ final class ArenaRoomController extends Controller
         $data = $request->validate(['room_id' => 'required|uuid', 'character' => 'nullable|string|max:110']);
         $board = ArenaBoard::where('public_id', $data['room_id'])->firstOrFail();
         abort_unless($access->allowed($request, $board), 403, 'Informe o código da sessão antes de escolher um personagem.');
+        $userId = (int) $request->session()->get('user.id');
+        if ($board->master_user_id === $userId) {
+            return response()->json(['ok' => true, 'role' => 'master']);
+        }
         $selected = null;
         if (!empty($data['character'])) {
-            $selected = collect($access->characters($board, (int) $request->session()->get('user.id')))->firstWhere('id', $data['character']);
+            $selected = collect($access->characters($board, $userId))->firstWhere('id', $data['character']);
             abort_unless($selected, 422, 'Escolha um personagem da sua conta ou atribuído a você. Inimigos não são jogáveis.');
         }
         app(\App\Services\ArenaPersonalSheets::class)->select($request, $board, $selected);
         $request->session()->put('arena.characters.'.$board->id, $selected);
-        return response()->json(['ok' => true]);
+        return response()->json(['ok' => true, 'role' => 'player']);
     }
 }

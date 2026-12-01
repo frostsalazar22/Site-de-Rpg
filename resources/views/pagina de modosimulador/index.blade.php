@@ -7,7 +7,7 @@
 <title>RPG - Selecao de Personagem e Sessao</title>
 
 <link rel="icon" href="{{ asset('images/favicon.png') }}">
-<link rel="stylesheet" href="{{ asset('css/pagina de simulador/menu de seleçao/menu de seleçao_escuro.css') }}?v=20261023-2">
+<link rel="stylesheet" href="{{ asset('css/pagina de simulador/menu de seleçao/menu de seleçao_escuro.css') }}?v=20261122-1">
 </head>
 <body>
 
@@ -188,7 +188,7 @@
 
 <script>window.ARENA_RESUME = @json($resumeRoom ?? null); window.ARENA_ROUTES = { arena: @json(route('arena.index', [], false)), rooms: @json(route('presence.rooms', [], false)), create: @json(route('arena.rooms.create', [], false)), join: @json(route('arena.rooms.join', [], false)), characters: @json(route('arena.rooms.characters', [], false)), character: @json(route('arena.rooms.character', [], false)) };</script>
 <script src="{{ asset('js/pagina de simulador/config_sessao.js') }}"></script>
-<script src="{{ asset('js/pagina de simulador/menu de seleçao/menu de seleçao.js') }}?v=20261023-2"></script>
+<script src="{{ asset('js/pagina de simulador/menu de seleçao/menu de seleçao.js') }}?v=20261122-1"></script>
 
 </body>
 </html>
